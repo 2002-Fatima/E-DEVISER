@@ -2689,15 +2689,13 @@
 }
 .what-we-build .wwb-method-rail span {
   inset-block-start: 0;
-  width: 100%;
+  width: 30%;
   height: 100%;
   border-radius: 0;
   background: var(--gradient-brand);
   box-shadow: 0 0 12px color-mix(in srgb, var(--brand-teal) 35%, transparent);
-  transform: scaleX(.1667);
-  transform-origin: left center;
-  animation: none;
-  transition: transform 4.8s linear;
+  transform: translateX(-110%);
+  animation: wwb-method-rail-sweep 2.4s linear infinite;
 }
 .what-we-build .wwb-method-select {
   display: block;
@@ -2747,7 +2745,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .what-we-build .wwb-method-rail span,
+  .what-we-build .wwb-method-rail span {
+    animation: none;
+    transform: none;
+  }
   .what-we-build .wwb-method-step {
     transition: none;
   }
@@ -2784,4 +2785,10 @@
 }
 .what-we-build .wwb-method-toggle[hidden] {
   display: none;
+}
+
+
+@keyframes wwb-method-rail-sweep {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(360%); }
 }
