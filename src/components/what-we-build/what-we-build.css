@@ -2939,7 +2939,7 @@
 
 /* Final methodology polish: align the rail to node centres and keep every visual frame consistent. */
 .what-we-build .wwb-method-rail {
-  top: 1.275rem;
+  top: calc(var(--space-1) + 1.275rem);
   inset-inline-start: calc(var(--space-1) + 1.275rem);
   inset-inline-end: calc((100% - 5 * var(--space-6)) / 6 - var(--space-1) - 1.275rem);
 }
