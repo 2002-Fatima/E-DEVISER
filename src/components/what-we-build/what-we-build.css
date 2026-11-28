@@ -2790,5 +2790,5 @@
 
 @keyframes wwb-method-rail-sweep {
   from { transform: translateX(-110%); }
-  to { transform: translateX(360%); }
+  to { transform: translateX(333.333%); }
 }
