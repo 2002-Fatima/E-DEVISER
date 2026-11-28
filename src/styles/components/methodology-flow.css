@@ -866,12 +866,12 @@
 
 @keyframes methodology-rail-sweep {
   from { transform: translateX(-110%); }
-  to { transform: translateX(470%); }
+  to { transform: translateX(364%); }
 }
 
 @keyframes methodology-rail-sweep-vertical {
   from { transform: translateY(-110%); }
-  to { transform: translateY(360%); }
+  to { transform: translateY(257%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
