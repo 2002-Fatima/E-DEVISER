@@ -133,7 +133,6 @@
     const controls = Array.from(track.querySelectorAll<HTMLButtonElement>('[data-wwb-method-select]'));
     const toggle = section?.querySelector<HTMLButtonElement>('[data-wwb-method-toggle]');
     const toggleLabel = section?.querySelector<HTMLElement>('[data-wwb-method-toggle-label]');
-    const rail = track.querySelector<HTMLElement>('.wwb-method-rail span');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const abort = new AbortController();
     let active = 0;
