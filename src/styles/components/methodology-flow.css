@@ -639,12 +639,11 @@
 }
 
 .methodology-sequence::after {
-  width: 80%;
+  width: 22%;
   background: var(--gradient-brand);
-  transform: scaleX(var(--methodology-progress-factor, 0));
-  transform-origin: left center;
+  transform: translateX(0);
   box-shadow: 0 0 14px color-mix(in srgb, var(--brand-teal) 28%, transparent);
-  transition: transform 4.8s linear;
+  animation: methodology-rail-sweep 2.4s linear infinite;
 }
 
 .methodology-sequence-step {
@@ -726,8 +725,11 @@
   }
 
   .methodology-sequence::after {
-    transform: scaleY(var(--methodology-progress-factor, 0));
-    transform-origin: top center;
+    inset-inline-start: 1.05rem;
+    width: 2px;
+    height: 28%;
+    transform: translateY(0);
+    animation-name: methodology-rail-sweep-vertical;
   }
 
   .methodology-sequence-step {
@@ -763,8 +765,8 @@
   }
 
   .methodology-sequence::after {
-    transform: scaleX(1);
-    transition: none;
+    animation: none;
+    transform: none;
   }
 
   .methodology-flow .methodology-constellation {
@@ -858,5 +860,22 @@
     align-items: center;
     gap: var(--space-4);
     text-align: start;
+  }
+}
+
+
+@keyframes methodology-rail-sweep {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(470%); }
+}
+
+@keyframes methodology-rail-sweep-vertical {
+  from { transform: translateY(-110%); }
+  to { transform: translateY(360%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .methodology-sequence::after {
+    animation: none;
   }
 }
