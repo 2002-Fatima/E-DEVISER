@@ -152,7 +152,6 @@
         else stage.removeAttribute('aria-current');
       });
       controls.forEach((control, i) => control.setAttribute('aria-pressed', String(i === index)));
-      if (rail) rail.style.transform = 'scaleX(' + ((index + 1) / stages.length) + ')';
       track.dataset.activeIndex = String(index);
     };
     const schedule = () => {
