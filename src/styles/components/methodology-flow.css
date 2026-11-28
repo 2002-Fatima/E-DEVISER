@@ -940,3 +940,204 @@
     color: var(--color-text-inverse-subtle);
   }
 }
+
+
+/* Homepage methodology: purpose-built tablet and mobile compositions. */
+@media (min-width: 40.01rem) and (max-width: 56.25rem) {
+  .methodology-sequence {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-5);
+    padding-block: var(--space-2) 0;
+  }
+
+  .methodology-sequence::before,
+  .methodology-sequence::after {
+    display: none;
+  }
+
+  .methodology-sequence-step {
+    align-items: center;
+    min-width: 0;
+  }
+
+  .methodology-step-button {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    column-gap: var(--space-3);
+    min-height: 2.75rem;
+    text-align: start;
+  }
+
+  .methodology-step-button .methodology-sequence-number {
+    grid-column: 1;
+    grid-row: 1;
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .methodology-step-button .methodology-sequence-title {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    text-align: start;
+    font-size: var(--text-xs);
+    line-height: 1.35;
+  }
+
+  .methodology-sequence-description {
+    display: none;
+  }
+
+  .methodology-cosmos {
+    height: clamp(13rem, 24vw, 16rem);
+    margin-inline: calc(var(--gutter) * -0.12);
+  }
+
+  .methodology-transcript {
+    grid-template-columns: minmax(3.5rem, auto) minmax(0, 1fr) auto;
+    gap: var(--space-4);
+    min-height: 7rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .methodology-flow {
+    padding-block-start: var(--space-2);
+  }
+
+  .methodology-sequence {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-block-start: 0;
+    margin-block-end: var(--space-2);
+  }
+
+  .methodology-sequence::before,
+  .methodology-sequence::after {
+    display: block;
+    inset-inline-start: 1.125rem;
+    inset-block-start: 1.125rem;
+    inset-block-end: 1.125rem;
+    width: 1px;
+    height: auto;
+  }
+
+  .methodology-sequence::before {
+    background: var(--color-border-inverse-strong);
+  }
+
+  .methodology-sequence::after {
+    transform: scaleY(var(--methodology-progress-factor, .1667));
+    transform-origin: top center;
+  }
+
+  .methodology-sequence-step {
+    display: block;
+    min-width: 0;
+    padding-block-end: var(--space-1);
+  }
+
+  .methodology-step-button {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+    justify-items: start;
+    column-gap: var(--space-4);
+    row-gap: var(--space-1);
+    min-height: 2.75rem;
+    text-align: start;
+  }
+
+  .methodology-step-button .methodology-sequence-number {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+  }
+
+  .methodology-step-button .methodology-sequence-title {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    padding-block-start: var(--space-1);
+    text-align: start;
+    font-size: var(--text-sm);
+    line-height: 1.35;
+    letter-spacing: 0.015em;
+    overflow-wrap: normal;
+  }
+
+  .methodology-sequence-description {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 38rem;
+    color: var(--color-text-inverse-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-regular);
+    line-height: 1.55;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .methodology-sequence-step[aria-current="step"] .methodology-sequence-description {
+    color: var(--color-text-inverse);
+  }
+
+  .methodology-sequence-step[data-progress-state="complete"] .methodology-sequence-description {
+    color: var(--color-text-inverse-subtle);
+  }
+
+  .methodology-cosmos {
+    height: 8.75rem;
+    margin-block: var(--space-4) var(--space-2);
+    margin-inline: calc(var(--space-5) * -1);
+    -webkit-mask-image: linear-gradient(90deg, transparent, var(--brand-ink) 4%, var(--brand-ink) 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, var(--brand-ink) 4%, var(--brand-ink) 96%, transparent);
+  }
+
+  .methodology-cosmos-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The timeline already carries every stage description; keep only its compact controls here. */
+  .methodology-transcript {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 0;
+    margin-block-start: var(--space-2);
+    padding-block: var(--space-3);
+  }
+
+  .methodology-transcript-index {
+    grid-column: 1;
+    align-self: center;
+    padding: 0;
+    font-size: var(--text-xs);
+  }
+
+  .methodology-transcript-content,
+  .methodology-transcript-signal {
+    display: none;
+  }
+
+  .methodology-autoplay-toggle {
+    grid-column: 2;
+    min-height: 2.25rem;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .methodology-sequence::after {
+    transition: none;
+  }
+}
