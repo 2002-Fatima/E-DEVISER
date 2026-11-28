@@ -2785,3 +2785,48 @@
 .what-we-build .wwb-method-toggle[hidden] {
   display: none;
 }
+
+
+/* Completed stages remain visible; upcoming stages keep a quiet numbered presence. */
+.what-we-build .wwb-method-step[data-progress-state="complete"] {
+  opacity: .72;
+}
+
+.what-we-build .wwb-method-step[data-progress-state="complete"] > p:last-of-type,
+.what-we-build .wwb-method-step[data-progress-state="complete"] .wwb-method-visual {
+  display: block;
+}
+
+.what-we-build .wwb-method-step[data-progress-state="upcoming"] > p:last-of-type,
+.what-we-build .wwb-method-step[data-progress-state="upcoming"] .wwb-method-visual {
+  display: none;
+}
+
+.what-we-build .wwb-method-step[data-progress-state="complete"] .wwb-method-node {
+  border-color: color-mix(in srgb, var(--brand-teal) 42%, var(--color-border-inverse-strong));
+  box-shadow: 0 0 0 .3rem color-mix(in srgb, var(--brand-teal) 6%, transparent);
+}
+
+.what-we-build .wwb-method-step[data-progress-state="complete"] h3 {
+  color: var(--color-text-inverse-muted);
+}
+
+.what-we-build .wwb-method-step[data-progress-state="active"] {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .what-we-build .wwb-method-step {
+    grid-template-columns: 2.55rem minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+
+  .what-we-build .wwb-method-select {
+    grid-row: 1 / span 3;
+  }
+
+  .what-we-build .wwb-method-step[data-progress-state="complete"] > p:last-of-type,
+  .what-we-build .wwb-method-step[data-progress-state="complete"] .wwb-method-visual {
+    grid-column: 2;
+  }
+}
