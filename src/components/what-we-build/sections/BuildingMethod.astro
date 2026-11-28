@@ -147,7 +147,7 @@
         stage.dataset.progressState = i < index ? 'complete' : i === index ? 'active' : 'upcoming';
       });
       controls.forEach((control, i) => control.setAttribute('aria-pressed', String(i === index)));
-      if (rail) rail.style.transform = 'scaleX(' + ((index + 1) / stages.length) + ')';
+      if (rail) rail.style.setProperty('--wwb-method-progress', String((index + 1) / stages.length));
       track.dataset.activeIndex = String(index);
     };
     const schedule = () => {
