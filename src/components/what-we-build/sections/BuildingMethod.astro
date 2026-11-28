@@ -18,7 +18,6 @@
 
       <article class="wwb-method-step wwb-method-step-1" data-wwb-method-step="0" aria-current="step">
         <button class="wwb-method-select" type="button" data-wwb-method-select="0" aria-pressed="true" aria-label="Show stage 01"><div class="wwb-method-node"><span>01</span><i></i></div></button>
-        <p class="wwb-method-index">STAGE 01</p>
         <h3>PROBLEM</h3>
         <p>We start with the problem—not a predetermined technology or solution.</p>
         <div class="wwb-method-visual wwb-method-visual--problem" aria-hidden="true">
@@ -32,7 +31,6 @@
 
       <article class="wwb-method-step wwb-method-step-2" data-wwb-method-step="1">
         <button class="wwb-method-select" type="button" data-wwb-method-select="1" aria-pressed="false" aria-label="Show stage 02"><div class="wwb-method-node"><span>02</span><i></i></div></button>
-        <p class="wwb-method-index">STAGE 02</p>
         <h3>UNDERSTAND</h3>
         <p>We immerse ourselves in the problem to understand its real context.</p>
         <div class="wwb-method-visual wwb-method-visual--understand" aria-hidden="true">
@@ -47,7 +45,6 @@
 
       <article class="wwb-method-step wwb-method-step-3" data-wwb-method-step="2">
         <button class="wwb-method-select" type="button" data-wwb-method-select="2" aria-pressed="false" aria-label="Show stage 03"><div class="wwb-method-node"><span>03</span><i></i></div></button>
-        <p class="wwb-method-index">STAGE 03</p>
         <h3>DESIGN</h3>
         <p>We translate insights into a solution approach designed around the problem, not the tech.</p>
         <div class="wwb-method-visual wwb-method-visual--design" aria-hidden="true">
@@ -61,7 +58,6 @@
 
       <article class="wwb-method-step wwb-method-step-4" data-wwb-method-step="3">
         <button class="wwb-method-select" type="button" data-wwb-method-select="3" aria-pressed="false" aria-label="Show stage 04"><div class="wwb-method-node"><span>04</span><i></i></div></button>
-        <p class="wwb-method-index">STAGE 04</p>
         <h3>BUILD</h3>
         <p>We build with the right mix of capabilities—whatever the problem actually requires.</p>
         <div class="wwb-method-visual wwb-method-visual--build" aria-hidden="true">
@@ -76,7 +72,6 @@
 
       <article class="wwb-method-step wwb-method-step-5" data-wwb-method-step="4">
         <button class="wwb-method-select" type="button" data-wwb-method-select="4" aria-pressed="false" aria-label="Show stage 05"><div class="wwb-method-node"><span>05</span><i></i></div></button>
-        <p class="wwb-method-index">STAGE 05</p>
         <h3>SOLVE</h3>
         <p>We deliver a working solution that people can use in the real world.</p>
         <div class="wwb-method-visual wwb-method-visual--solve" aria-hidden="true">
@@ -90,7 +85,6 @@
 
       <article class="wwb-method-step wwb-method-step-6" data-wwb-method-step="5">
         <button class="wwb-method-select" type="button" data-wwb-method-select="5" aria-pressed="false" aria-label="Show stage 06"><div class="wwb-method-node"><span>06</span><i></i></div></button>
-        <p class="wwb-method-index">STAGE 06</p>
         <h3>MEASURE</h3>
         <p>We measure what matters and learn what needs to improve next.</p>
         <div class="wwb-method-visual wwb-method-visual--measure" aria-hidden="true">
@@ -150,9 +144,10 @@
       stages.forEach((stage, i) => {
         if (i === index) stage.setAttribute('aria-current', 'step');
         else stage.removeAttribute('aria-current');
+        stage.dataset.progressState = i < index ? 'complete' : i === index ? 'active' : 'upcoming';
       });
       controls.forEach((control, i) => control.setAttribute('aria-pressed', String(i === index)));
-      if (rail) rail.style.transform = 'scaleX(' + ((index + 1) / stages.length) + ')';
+      if (rail) rail.style.setProperty('--wwb-method-progress', String((index + 1) / stages.length));
       track.dataset.activeIndex = String(index);
     };
     const schedule = () => {

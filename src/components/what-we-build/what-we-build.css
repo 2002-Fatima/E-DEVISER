@@ -2785,3 +2785,196 @@
 .what-we-build .wwb-method-toggle[hidden] {
   display: none;
 }
+
+
+/* Completed stages remain visible; upcoming stages keep a quiet numbered presence. */
+.what-we-build .wwb-method-step[data-progress-state="complete"] {
+  opacity: .72;
+}
+
+.what-we-build .wwb-method-step[data-progress-state="complete"] > p:last-of-type,
+.what-we-build .wwb-method-step[data-progress-state="complete"] .wwb-method-visual {
+  display: block;
+}
+
+.what-we-build .wwb-method-step[data-progress-state="upcoming"] > p:last-of-type,
+.what-we-build .wwb-method-step[data-progress-state="upcoming"] .wwb-method-visual {
+  display: none;
+}
+
+.what-we-build .wwb-method-step[data-progress-state="complete"] .wwb-method-node {
+  border-color: color-mix(in srgb, var(--brand-teal) 42%, var(--color-border-inverse-strong));
+  box-shadow: 0 0 0 .3rem color-mix(in srgb, var(--brand-teal) 6%, transparent);
+}
+
+.what-we-build .wwb-method-step[data-progress-state="complete"] h3 {
+  color: var(--color-text-inverse-muted);
+}
+
+.what-we-build .wwb-method-step[data-progress-state="active"] {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .what-we-build .wwb-method-step {
+    grid-template-columns: 2.55rem minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+
+  .what-we-build .wwb-method-select {
+    grid-row: 1 / span 3;
+  }
+
+  .what-we-build .wwb-method-step[data-progress-state="complete"] > p:last-of-type,
+  .what-we-build .wwb-method-step[data-progress-state="complete"] .wwb-method-visual {
+    grid-column: 2;
+  }
+}
+
+
+/* Mobile methodology refinement: keep stage labels clear and restore the vertical progress rail. */
+@media (max-width: 640px) {
+  .what-we-build .wwb-method-track {
+    padding-inline-start: 0;
+  }
+
+  .what-we-build .wwb-method-rail {
+    display: block;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    inset-inline-start: 1.12rem;
+    inset-inline-end: auto;
+    width: 1px;
+    height: auto;
+    background: var(--color-border-inverse-strong);
+  }
+
+  .what-we-build .wwb-method-rail span {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: scaleY(var(--wwb-method-progress, .1667));
+    transform-origin: top center;
+    transition: transform 4.8s linear;
+    background: var(--gradient-brand);
+  }
+
+  .what-we-build .wwb-method-step {
+    grid-template-columns: 2.55rem minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-items: start;
+  }
+
+  .what-we-build .wwb-method-select {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    justify-self: center;
+    position: relative;
+    z-index: 2;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+  }
+
+  .what-we-build .wwb-method-step h3 {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    margin: var(--space-1) 0 var(--space-2);
+    line-height: 1.35;
+    overflow-wrap: normal;
+  }
+
+  .what-we-build .wwb-method-step > p:last-of-type,
+  .what-we-build .wwb-method-step .wwb-method-visual {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .what-we-build .wwb-method-step .wwb-method-visual {
+    width: 100%;
+  }
+
+  .what-we-build .wwb-method-step[data-progress-state="complete"] .wwb-method-visual--problem {
+    display: grid;
+  }
+}
+
+/* Keep the Problem constellation structurally consistent when it becomes a completed stage. */
+.what-we-build .wwb-method-visual--problem {
+  display: grid;
+  isolation: isolate;
+}
+
+.what-we-build .method-problem-fragment {
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  margin: 0;
+}
+
+.what-we-build .method-problem-fragment--one {
+  transform: translate(-2.6rem, -1.1rem) rotate(35deg);
+}
+
+.what-we-build .method-problem-fragment--two {
+  transform: translate(.8rem, .4rem) rotate(-28deg);
+}
+
+.what-we-build .method-problem-fragment--three {
+  transform: translate(-.3rem, -1.5rem) rotate(18deg);
+}
+
+.what-we-build .method-problem-core {
+  position: relative;
+  z-index: 1;
+}
+
+.what-we-build .wwb-method-visual--problem b {
+  z-index: 2;
+}
+
+
+/* Final methodology polish: align the rail to node centres and keep every visual frame consistent. */
+.what-we-build .wwb-method-rail {
+  top: calc(var(--space-1) + 1.275rem);
+  inset-inline-start: calc(var(--space-1) + 1.275rem);
+  inset-inline-end: calc((100% - 5 * var(--space-6)) / 6 - var(--space-1) - 1.275rem);
+}
+
+.what-we-build .wwb-method-rail span {
+  transform: scaleX(var(--wwb-method-progress, .1667));
+  transform-origin: left center;
+  transition: transform 4.8s linear;
+}
+
+.what-we-build .wwb-method-select {
+  margin-bottom: var(--space-3);
+}
+
+.what-we-build .wwb-method-visual--problem {
+  display: grid;
+  height: 8.4rem;
+}
+
+@media (max-width: 640px) {
+  .what-we-build .wwb-method-rail {
+    top: 1.125rem;
+    inset-inline-start: 1.125rem;
+    inset-inline-end: auto;
+    bottom: 1.25rem;
+    width: 1px;
+    height: auto;
+  }
+
+  .what-we-build .wwb-method-rail span {
+    transform: scaleY(var(--wwb-method-progress, .1667));
+    transform-origin: top center;
+  }
+
+  .what-we-build .wwb-method-select {
+    margin: 0;
+  }
+}

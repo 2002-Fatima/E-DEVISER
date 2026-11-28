@@ -12,6 +12,7 @@ const flowSteps = methodologySteps;
         <button class="methodology-step-button" type="button" data-methodology-select aria-pressed={index === 0 ? 'true' : 'false'} aria-label={`Show stage ${step.number}: ${step.title}`}>
           <span class="methodology-sequence-number">{step.number}</span>
           <span class="methodology-sequence-title">{step.title}</span>
+          <span class="methodology-sequence-description">{step.description}</span>
         </button>
       </li>
     ))}
@@ -199,6 +200,7 @@ const flowSteps = methodologySteps;
       steps.forEach((step, stepIndex) => {
         if (stepIndex === nextIndex) step.setAttribute('aria-current', 'step');
         else step.removeAttribute('aria-current');
+        step.dataset.progressState = stepIndex < nextIndex ? 'complete' : stepIndex === nextIndex ? 'active' : 'upcoming';
       });
       selectButtons.forEach((button, buttonIndex) => button.setAttribute('aria-pressed', String(buttonIndex === nextIndex)));
 
