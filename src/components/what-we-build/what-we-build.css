@@ -2935,3 +2935,46 @@
 .what-we-build .wwb-method-visual--problem b {
   z-index: 2;
 }
+
+
+/* Final methodology polish: align the rail to node centres and keep every visual frame consistent. */
+.what-we-build .wwb-method-rail {
+  top: 1.125rem;
+  inset-inline-start: 1.25rem;
+  inset-inline-end: 1.25rem;
+}
+
+.what-we-build .wwb-method-rail span {
+  transform: scaleX(var(--wwb-method-progress, .1667));
+  transform-origin: left center;
+  transition: transform 4.8s linear;
+}
+
+.what-we-build .wwb-method-select {
+  margin-bottom: var(--space-3);
+}
+
+.what-we-build .wwb-method-visual--problem {
+  display: grid;
+  height: 8.4rem;
+}
+
+@media (max-width: 640px) {
+  .what-we-build .wwb-method-rail {
+    top: 1.125rem;
+    inset-inline-start: 1.125rem;
+    inset-inline-end: auto;
+    bottom: 1.25rem;
+    width: 1px;
+    height: auto;
+  }
+
+  .what-we-build .wwb-method-rail span {
+    transform: scaleY(var(--wwb-method-progress, .1667));
+    transform-origin: top center;
+  }
+
+  .what-we-build .wwb-method-select {
+    margin: 0;
+  }
+}
