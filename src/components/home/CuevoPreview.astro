@@ -52,7 +52,7 @@ import { site } from '../../content/site';
 
       <div class="home-cuevo-visual">
         <div class="cuevo-product-stage" aria-label="CUEVO student learning platform preview">
-          <figure class="cuevo-dashboard" id="cuevo-dashboard-stage">
+          <figure class="cuevo-dashboard" id="cuevo-dashboard-stage" role="tabpanel" aria-labelledby="cuevo-tab-outcomes">
             <div class="cuevo-dashboard-frame" data-cuevo-frame>
               <img
                 src="/product/cuevo/student-dashboard.webp"
@@ -98,12 +98,14 @@ import { site } from '../../content/site';
             tablist.dataset.initialized = 'true';
             const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[data-cuevo-tab]'));
             const image = tablist.parentElement?.querySelector<HTMLImageElement>('[data-cuevo-frame] img');
+            const panel = tablist.parentElement?.querySelector<HTMLElement>('#cuevo-dashboard-stage');
             const select = (tab: HTMLButtonElement, moveFocus = false) => {
               tabs.forEach((item) => {
                 const selected = item === tab;
                 item.setAttribute('aria-selected', String(selected));
                 item.tabIndex = selected ? 0 : -1;
               });
+              panel?.setAttribute('aria-labelledby', tab.id);
               const region = regions[tab.dataset.cuevoTab as CuevoTab];
               if (image && region) {
                 const shiftX = (50 - region.x) * (region.scale - 1);
