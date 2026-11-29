@@ -1,4 +1,6 @@
 ---
+import { companyBeliefs } from '../../content/company';
+
 const teamPrinciples = [
   ['Curiosity', 'We question assumptions, get close to the details, and stay open to changing our minds when the evidence tells us to.'],
   ['Ownership', 'We care about the problem beyond the brief and take responsibility for making the work better.'],
@@ -35,11 +37,9 @@ const teamPrinciples = [
         <p>These are not slogans for the wall. They are the questions we return to when deciding what deserves our time, attention, and effort.</p>
       </div>
       <ol class="team-beliefs">
-        <li><h3>Problem before technology.</h3><p>Start with what needs solving—not what technology happens to be fashionable.</p></li>
-        <li><h3>Depth before assumptions.</h3><p>The better we understand a problem, the better we can understand what deserves to be built.</p></li>
-        <li><h3>Build to learn.</h3><p>Ideas become useful when they meet reality.</p></li>
-        <li><h3>Outcomes over outputs.</h3><p>What changes matters more than what we produce.</p></li>
-        <li><h3>Stay curious.</h3><p>The next important problem may come from somewhere we didn't expect.</p></li>
+        {companyBeliefs.map((belief) => (
+          <li><h3>{belief.title}</h3><p>{belief.description}</p></li>
+        ))}
       </ol>
     </div>
   </section>
