@@ -59,6 +59,7 @@ const { inline = false } = Astro.props;
       ? particleHero
       : particleHero.querySelector<HTMLElement>('.particle-word-stage');
     const toggle = particleHero.querySelector<HTMLButtonElement>('[data-particle-toggle]');
+    const inlinePunctuation = inline ? particleHero.nextElementSibling as HTMLElement | null : null;
     const context = canvas?.getContext('2d');
 
     if (canvas && fallback && wordStage && context && (inline || toggle)) {
@@ -105,7 +106,9 @@ const { inline = false } = Astro.props;
         return (spreadBits(xBits) | (spreadBits(yBits) << 1)) >>> 0;
       };
 
-      const MAX_PARTICLES = 1800;
+      const MAX_PARTICLES = 850;
+      const MAX_MOBILE_PARTICLES = 650;
+      const MAX_PIXEL_RATIO = 1.25;
       const UNIFORM_WORD_SIZE = true;
       const HEX_ROW_RATIO = 0.8660254;
       const HEX_DENSITY = 1.1547005;
@@ -121,7 +124,7 @@ const { inline = false } = Astro.props;
         if (!probeContext) return size;
         probeContext.font = fontFor(size, weight);
         const measured = probeContext.measureText(word).width;
-        const maxTextWidth = width * 0.88;
+        const maxTextWidth = width * (inline ? 0.92 : 0.88);
         return measured > maxTextWidth ? size * (maxTextWidth / measured) : size;
       };
 
@@ -133,12 +136,12 @@ const { inline = false } = Astro.props;
         if (!maskContext) return undefined;
         maskContext.scale(pixelRatio, pixelRatio);
         maskContext.fillStyle = 'white';
-        maskContext.textAlign = 'center';
+        maskContext.textAlign = inline ? 'left' : 'center';
         maskContext.textBaseline = 'alphabetic';
         maskContext.font = fontFor(size, weight);
         const metrics = maskContext.measureText(word);
         const baseline = (height + metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
-        maskContext.fillText(word, width / 2, baseline);
+        maskContext.fillText(word, inline ? 0 : width / 2, baseline);
         return { data: maskContext.getImageData(0, 0, mask.width, mask.height).data, width: mask.width, height: mask.height, pixelRatio };
       };
 
@@ -194,7 +197,7 @@ const { inline = false } = Astro.props;
         if (!bounds.width || !bounds.height) return;
         width = bounds.width;
         height = bounds.height;
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
         canvas.width = Math.round(width * pixelRatio);
         canvas.height = Math.round(height * pixelRatio);
         context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
@@ -207,8 +210,8 @@ const { inline = false } = Astro.props;
         const masks = words.map((word, index) => rasterizeWord(word, UNIFORM_WORD_SIZE ? uniformSize : fitted[index], weight, pixelRatio));
         if (masks.some((mask) => !mask)) { particleCount = 0; particleHero.classList.remove('is-ready'); return; }
         const readyMasks = masks as WordMask[];
-        const targetPitch = Math.min(3, Math.max(1.7, uniformSize * 0.036));
-        const maxParticles = width < 420 ? 1400 : MAX_PARTICLES;
+        const targetPitch = Math.min(4.8, Math.max(3.4, uniformSize * 0.055));
+        const maxParticles = width < 420 ? MAX_MOBILE_PARTICLES : MAX_PARTICLES;
         particleCount = Math.min(maxParticles, Math.round((Math.max(...readyMasks.map(inkArea)) * HEX_DENSITY) / (targetPitch * targetPitch)));
         const built = particleCount ? readyMasks.map((mask) => buildWordPoints(mask, particleCount)) : [];
         if (!particleCount || built.some((word) => !word.points.length)) { particleCount = 0; particleHero.classList.remove('is-ready'); return; }
@@ -247,7 +250,7 @@ const { inline = false } = Astro.props;
           const opacityGroup = variation < 0.2 ? 0 : variation < 0.72 ? 1 : 2;
           particleGroups[opacityGroup].push(index);
           radiusVariation[index] = 0.85 + variation * 0.3;
-          if (index % 19 === 0) highlightIndices.push(index);
+          if (index % 31 === 0) highlightIndices.push(index);
           const angle = variation * Math.PI * 2;
           const magnitude = (1.5 + variation * 2.25) * driftScale;
           driftVectors[index] = { x: Math.cos(angle) * magnitude, y: Math.sin(angle) * magnitude };
@@ -271,8 +274,15 @@ const { inline = false } = Astro.props;
         const destination = shapes[toIndex];
         const baseRadius = 0.55 * (shapePitch[fromIndex] + (shapePitch[toIndex] - shapePitch[fromIndex]) * progress);
 
+        if (inlinePunctuation) {
+          const fromWidth = context.measureText(words[fromIndex]).width;
+          const toWidth = context.measureText(words[toIndex]).width;
+          const visibleWordWidth = fromWidth + (toWidth - fromWidth) * progress;
+          inlinePunctuation.style.marginInlineStart = `${visibleWordWidth - width}px`;
+        }
+
         context.globalCompositeOperation = 'screen';
-        context.globalAlpha = 0.2;
+        context.globalAlpha = 0.14;
         context.beginPath();
         for (const index of highlightIndices) {
           const start = source[index];
@@ -358,6 +368,17 @@ const { inline = false } = Astro.props;
 
       const listenerController = new AbortController();
       const listenerOptions = { signal: listenerController.signal };
+      let dprQuery: MediaQueryList | undefined;
+      const watchPixelRatio = () => {
+        dprQuery?.removeEventListener('change', handleDprChange);
+        dprQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+        dprQuery.addEventListener('change', handleDprChange, listenerOptions);
+      };
+      const handleDprChange = () => {
+        rebuildShapes();
+        watchPixelRatio();
+      };
+      watchPixelRatio();
       const resizeObserver = new ResizeObserver(rebuildShapes);
       resizeObserver.observe(wordStage);
       window.addEventListener('resize', rebuildShapes, { passive: true, ...listenerOptions });
