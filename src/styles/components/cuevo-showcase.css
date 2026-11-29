@@ -24,6 +24,11 @@
 .cuevo-device img{display:block;width:100%;height:auto;object-fit:contain}
 .cuevo-device--tablet{inset-inline-start:-3%;inset-block-end:-12%;width:29%}
 .cuevo-device--phone{inset-inline-end:-2%;inset-block-end:-10%;width:18%}
+.cuevo-stage-note{position:absolute;z-index:3;display:grid;gap:var(--space-1);max-width:11rem;padding:var(--space-2) var(--space-3);border:1px solid color-mix(in srgb,var(--brand-blue) 16%,transparent);border-radius:var(--radius-md);background:color-mix(in srgb,var(--brand-white) 94%,transparent);box-shadow:var(--shadow-sm)}
+.cuevo-stage-note span{color:var(--primary-700);font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.06em}
+.cuevo-stage-note strong{color:var(--brand-navy);font-family:var(--font-display);font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1.35}
+.cuevo-stage-note--top{inset-block-start:5%;inset-inline-end:2%}
+.cuevo-stage-note--bottom{inset-block-end:5%;inset-inline-start:2%}
 .cuevo-foundations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);margin-block-start:var(--space-4);padding:var(--space-1);border:1px solid color-mix(in srgb,var(--brand-navy) 10%,transparent);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--brand-white) 92%,var(--color-surface-soft))}
 .cuevo-foundation{display:grid;min-width:0;min-height:4.25rem;justify-items:center;align-content:center;gap:var(--space-2);padding:var(--space-3) var(--space-2);border:1px solid transparent;border-radius:var(--radius-md);background:transparent;color:var(--brand-navy);cursor:pointer;text-align:center;transition:background var(--transition-interactive),border-color var(--transition-interactive),box-shadow var(--transition-interactive)}
 .cuevo-foundation svg{width:1.35rem;height:1.35rem;stroke:var(--primary-700)}
@@ -32,5 +37,5 @@
 .cuevo-foundation:focus-visible{outline:3px solid var(--primary-700);outline-offset:3px}
 @media(max-width:62rem){.home-cuevo-layout{grid-template-columns:minmax(0,1fr) minmax(19rem,.95fr);gap:var(--space-8)}}
 @media(max-width:48rem){.home-cuevo-layout{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}.home-cuevo-copy,.home-cuevo-visual{grid-column:1;grid-row:auto}.home-cuevo-copy{max-width:44rem}.cuevo-product-stage{width:100%;aspect-ratio:3/2}.cuevo-device--tablet{inset-inline-start:-1%;inset-block-end:-8%;width:25%}.cuevo-device--phone{inset-inline-end:-1%;inset-block-end:-7%;width:16%}.cuevo-foundations{gap:2px}.cuevo-foundation{min-height:4.5rem;padding:var(--space-2) var(--space-1)}.cuevo-foundation strong{font-size:var(--text-xs)}}
-@media(max-width:30rem){.cuevo-story-copy h2{font-size:var(--text-hero-mobile)}.cuevo-story-action{align-items:flex-start;flex-direction:column;gap:var(--space-3)}.cuevo-device{display:none}.cuevo-foundation{min-height:4.25rem}.cuevo-foundation strong{font-size:var(--text-xs)}}
+@media(max-width:30rem){.cuevo-stage-note{display:none}.cuevo-story-copy h2{font-size:var(--text-hero-mobile)}.cuevo-story-action{align-items:flex-start;flex-direction:column;gap:var(--space-3)}.cuevo-device{display:none}.cuevo-foundation{min-height:4.25rem}.cuevo-foundation strong{font-size:var(--text-xs)}}
 @media(prefers-reduced-motion:reduce){.cuevo-dashboard img,.cuevo-foundation{transition:none}}
