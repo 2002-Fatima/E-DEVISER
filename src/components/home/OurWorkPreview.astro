@@ -133,6 +133,8 @@ import Button from '../ui/Button.astro';
 
   .home-work-editorial {
     display: grid;
+    width: 100%;
+    min-width: 0;
     grid-template-columns: minmax(0, 1.02fr) minmax(19rem, .78fr);
     align-items: stretch;
     gap: clamp(var(--space-6), 4vw, var(--space-18));
@@ -143,7 +145,10 @@ import Button from '../ui/Button.astro';
   .home-work-cover {
     position: relative;
     display: flex;
+    width: 100%;
+    max-width: 100%;
     min-width: 0;
+    box-sizing: border-box;
     min-height: 42rem;
     flex-direction: column;
     justify-content: space-between;
@@ -512,7 +517,7 @@ import Button from '../ui/Button.astro';
 
   @media (max-width: 48rem) {
     .home-work-content { padding-block: var(--space-14); }
-    .home-work-editorial { grid-template-columns: 1fr; }
+    .home-work-editorial { grid-template-columns: minmax(0, 1fr); }
     .home-work-cover {
       min-height: min(42rem, 145vw);
       aspect-ratio: 4 / 5;
