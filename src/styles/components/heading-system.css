@@ -1,0 +1,168 @@
+/*
+ * Shared editorial heading system.
+ * Aligns section introductions to a consistent responsive grid without
+ * flattening page-specific visual treatments.
+ */
+
+.section-heading:has(.section-heading-description),
+.team-experience .team-section-heading,
+.contact-experience .contact-section-heading,
+.company-experience .company-section-heading,
+.company-overview .company-section-heading,
+.our-work-section-heading.our-work-section-heading,
+.home-methodology-section .home-methodology-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(15rem, 0.72fr);
+  align-items: end;
+  column-gap: clamp(var(--space-6), 5vw, var(--space-16));
+  row-gap: var(--space-4);
+}
+
+.section-heading:has(.section-heading-description) > .eyebrow,
+.team-experience .team-section-heading > div:first-child,
+.contact-experience .contact-section-heading > div:first-child,
+.company-experience .company-section-heading > div:first-child,
+.company-overview .company-section-heading > div:first-child,
+.our-work-section-heading.our-work-section-heading > div:first-child {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.section-heading:has(.section-heading-description) > h2,
+.team-experience .team-section-heading h2,
+.contact-experience .contact-section-heading h2,
+.company-experience .company-section-heading h2,
+.company-overview .company-section-heading h2,
+.our-work-section-heading.our-work-section-heading h2 {
+  max-width: 19ch;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+.section-heading:has(.section-heading-description) > .section-heading-description,
+.team-experience .team-section-heading > p,
+.contact-experience .contact-section-heading > p,
+.company-experience .company-section-heading > p,
+.company-overview .company-section-heading > p,
+.our-work-section-heading.our-work-section-heading > p,
+.home-methodology-section .home-methodology-heading > p {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+  min-width: 0;
+  max-width: 46ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.section-heading:has(.section-heading-description) > .section-heading-description {
+  margin-block-start: 0;
+}
+
+.team-experience .team-story-grid,
+.team-experience .team-leadership,
+.company-overview .company-founder-grid,
+.company-overview .company-two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(var(--space-6), 5vw, var(--space-16));
+}
+
+.team-experience .team-leadership,
+.company-overview .company-founder-grid {
+  grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr);
+}
+
+.team-experience .team-section-label,
+.company-overview .company-section-label {
+  min-width: 0;
+}
+
+.team-experience .team-section-label > span,
+.company-overview .company-section-label > span {
+  margin-block-start: var(--space-6);
+}
+
+.team-experience .team-story-grid > *,
+.team-experience .team-leadership > *,
+.team-experience .team-section-heading > *,
+.contact-experience .contact-section-heading > *,
+.company-overview .company-section-heading > *,
+.company-overview .company-founder-grid > *,
+.our-work-section-heading.our-work-section-heading > *,
+.home-methodology-section .home-methodology-heading > * {
+  min-width: 0;
+}
+
+.team-experience :is(h1, h2),
+.contact-experience :is(h1, h2),
+.company-overview :is(h1, h2),
+.company-experience :is(h1, h2) {
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+@media (max-width: 48rem) {
+  .section-heading:has(.section-heading-description),
+  .team-experience .team-section-heading,
+  .contact-experience .contact-section-heading,
+  .company-experience .company-section-heading,
+  .company-overview .company-section-heading,
+  .our-work-section-heading.our-work-section-heading,
+  .home-methodology-section .home-methodology-heading,
+  .team-experience .team-story-grid,
+  .team-experience .team-leadership,
+  .company-overview .company-founder-grid,
+  .company-overview .company-two-column {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-4);
+  }
+
+  .section-heading:has(.section-heading-description) > .section-heading-description,
+  .team-experience .team-section-heading > p,
+  .contact-experience .contact-section-heading > p,
+  .company-experience .company-section-heading > p,
+  .company-overview .company-section-heading > p,
+  .our-work-section-heading.our-work-section-heading > p,
+  .home-methodology-section .home-methodology-heading > p {
+    grid-column: 1;
+    grid-row: auto;
+    max-width: 58ch;
+  }
+
+  .team-experience .team-section-heading > div:first-child,
+  .contact-experience .contact-section-heading > div:first-child,
+  .company-experience .company-section-heading > div:first-child,
+  .company-overview .company-section-heading > div:first-child,
+  .our-work-section-heading.our-work-section-heading > div:first-child {
+    grid-column: 1;
+  }
+
+  .team-experience .team-section-label > span,
+  .company-overview .company-section-label > span {
+    margin-block-start: var(--space-2);
+  }
+}
+
+@media (max-width: 40rem) {
+  .section-heading:has(.section-heading-description) > h2,
+  .team-experience .team-section-heading h2,
+  .contact-experience .contact-section-heading h2,
+  .company-experience .company-section-heading h2,
+  .company-overview .company-section-heading h2,
+  .our-work-section-heading.our-work-section-heading h2,
+  .home-methodology-section .home-methodology-heading h2 {
+    max-width: 17ch;
+  }
+
+  .section-heading:has(.section-heading-description) > .section-heading-description,
+  .team-experience .team-section-heading > p,
+  .contact-experience .contact-section-heading > p,
+  .company-experience .company-section-heading > p,
+  .company-overview .company-section-heading > p,
+  .our-work-section-heading.our-work-section-heading > p,
+  .home-methodology-section .home-methodology-heading > p {
+    max-width: 100%;
+  }
+}
