@@ -1,0 +1,150 @@
+/*
+ * Shared editorial heading system.
+ * Establishes one responsive alignment logic for section introductions across
+ * the site while leaving each page's visual treatment and section rhythm intact.
+ */
+
+:where(.section-heading:has(.section-heading-description),
+  .team-section-heading,
+  .contact-section-heading,
+  .company-section-heading,
+  .our-work-section-heading,
+  .home-methodology-heading) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(15rem, 0.72fr);
+  align-items: end;
+  column-gap: clamp(var(--space-6), 5vw, var(--space-16));
+  row-gap: var(--space-4);
+}
+
+:where(.section-heading:has(.section-heading-description),
+  .team-section-heading,
+  .contact-section-heading,
+  .company-section-heading,
+  .our-work-section-heading,
+  .home-methodology-heading) > :first-child {
+  min-width: 0;
+}
+
+:where(.section-heading:has(.section-heading-description)) > .eyebrow,
+:where(.team-section-heading, .contact-section-heading, .company-section-heading, .our-work-section-heading) > div:first-child {
+  grid-column: 1;
+}
+
+:where(.section-heading:has(.section-heading-description)) > h2,
+:where(.team-section-heading, .contact-section-heading, .company-section-heading, .our-work-section-heading) > div:first-child > :is(h1, h2, h3) {
+  max-width: 19ch;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+.section-heading:has(.section-heading-description) > .section-heading-description,
+.team-section-heading > p,
+.contact-section-heading > p,
+.company-section-heading > p,
+.our-work-section-heading > p,
+.home-methodology-heading > p {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+  min-width: 0;
+  max-width: 46ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.section-heading:has(.section-heading-description) > .section-heading-description {
+  margin-block-start: 0;
+}
+
+:where(.team-story-grid, .team-leadership, .company-founder-grid, .company-two-column) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(var(--space-6), 5vw, var(--space-16));
+}
+
+:where(.team-leadership, .company-founder-grid) {
+  grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr);
+}
+
+:where(.team-leadership, .company-founder-grid) :is(.team-section-label, .company-section-label) {
+  min-width: 0;
+}
+
+.team-section-label > span,
+.company-section-label > span {
+  margin-block-start: var(--space-6);
+}
+
+:where(.team-story-grid, .team-leadership, .team-section-heading, .contact-section-heading,
+  .company-section-heading, .company-founder-grid, .company-two-column,
+  .our-work-section-heading, .home-methodology-heading, .home-founder-layout) > * {
+  min-width: 0;
+}
+
+:where(.team-experience, .contact-experience, .company-experience, .company-team, .company-careers) h1,
+:where(.team-experience, .contact-experience, .company-experience, .company-team, .company-careers) h2 {
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+:where(.team-experience, .contact-experience, .company-experience, .company-team, .company-careers) h2 {
+  max-width: 20ch;
+}
+
+@media (max-width: 48rem) {
+  :where(.section-heading:has(.section-heading-description),
+    .team-section-heading,
+    .contact-section-heading,
+    .company-section-heading,
+    .our-work-section-heading,
+    .home-methodology-heading,
+    .team-story-grid,
+    .team-leadership,
+    .company-founder-grid,
+    .company-two-column) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-4);
+  }
+
+  .section-heading:has(.section-heading-description) > .section-heading-description,
+  .team-section-heading > p,
+  .contact-section-heading > p,
+  .company-section-heading > p,
+  .our-work-section-heading > p,
+  .home-methodology-heading > p {
+    grid-column: 1;
+    grid-row: auto;
+    max-width: 58ch;
+  }
+
+  :where(.team-section-heading, .contact-section-heading, .company-section-heading, .our-work-section-heading) > div:first-child {
+    grid-column: 1;
+  }
+
+  .team-section-label > span,
+  .company-section-label > span {
+    margin-block-start: var(--space-2);
+  }
+}
+
+@media (max-width: 40rem) {
+  :where(.section-heading:has(.section-heading-description),
+    .team-section-heading,
+    .contact-section-heading,
+    .company-section-heading,
+    .our-work-section-heading,
+    .home-methodology-heading) h2 {
+    max-width: 17ch;
+  }
+
+  :where(.section-heading:has(.section-heading-description)) > .section-heading-description,
+  .team-section-heading > p,
+  .contact-section-heading > p,
+  .company-section-heading > p,
+  .our-work-section-heading > p,
+  .home-methodology-heading > p {
+    max-width: 100%;
+  }
+}
