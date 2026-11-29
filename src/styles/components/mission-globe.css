@@ -6,6 +6,18 @@
   border-block: 1px solid var(--color-border);
   background: var(--gradient-pattern-light);
 }
+.home-mission-section::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--brand-blue) 42%, transparent) 1px, transparent 1.7px);
+  background-size: 14px 14px;
+  content: "";
+  opacity: 0.07;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, black 0%, transparent 14%, transparent 86%, black 100%);
+}
+.home-mission-section > section { position: relative; z-index: 1; }
 
 .home-mission-layout {
   display: grid;
@@ -45,9 +57,14 @@
 }
 
 .home-mission-number {
-  color: var(--text-on-light-link);
-  background: none;
-  -webkit-text-fill-color: currentColor;
+  display: inline-block;
+  color: var(--primary-700);
+  background: linear-gradient(100deg, var(--primary-700), var(--brand-navy));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(3.25rem, 7.5vw, 7rem);
+  line-height: 0.98;
 }
 
 .home-mission-highlight {
@@ -103,6 +120,17 @@
 }
 
 .mission-globe-art,
+.mission-great-circle-arcs path {
+  stroke-dasharray: 6 10;
+  stroke-dashoffset: 100;
+  animation: mission-arc-travel 7s linear infinite;
+}
+.mission-great-circle-arcs path:nth-child(2) { animation-delay: -1.2s; }
+.mission-great-circle-arcs path:nth-child(3) { animation-delay: -2.4s; }
+.mission-great-circle-arcs path:nth-child(4) { animation-delay: -3.6s; }
+.mission-great-circle-arcs path:nth-child(5) { animation-delay: -4.8s; }
+.mission-great-circle-arcs path:nth-child(6) { animation-delay: -6s; }
+
 .mission-globe-canvas {
   position: absolute;
   inset: 0;
@@ -389,6 +417,15 @@
   border: 0;
 }
 
+@keyframes mission-arc-travel {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes mission-runway-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 @keyframes mission-core-pulse {
   0% { opacity: 0.62; transform: scale(0.9); }
   70%, 100% { opacity: 0; transform: scale(1.32); }
@@ -523,11 +560,61 @@
     transform: none;
   }
 
-  .mission-globe-core__halo {
+  .mission-globe-core__halo,
+  .mission-great-circle-arcs path {
     animation: none;
+    stroke-dashoffset: 0;
+  }
+  .home-mission-runway-track span {
+    animation: none;
+    transform: scaleX(1);
   }
 }
 
+
+.home-mission-runway {
+  margin-block-start: var(--space-7);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+}
+.home-mission-runway-track {
+  height: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--brand-blue) 14%, var(--color-surface-soft));
+}
+.home-mission-runway-track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary-700), var(--brand-teal));
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+.home-mission-runway ol {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  list-style: none;
+}
+.home-mission-runway li:last-child { color: var(--primary-700); font-weight: var(--weight-bold); }
+
+@supports (animation-timeline: view()) {
+  .home-mission-runway-track span {
+    animation: mission-runway-fill 1ms linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 65%;
+  }
+}
+@supports not (animation-timeline: view()) {
+  .home-mission-runway-track span { transform: scaleX(1); }
+}
 
 .home-mission-stats {
   display: grid;

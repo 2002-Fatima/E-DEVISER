@@ -22,6 +22,7 @@
         <stop offset=".22" stop-color="var(--brand-teal)" stop-opacity=".42"/>
         <stop offset="1" stop-color="var(--brand-teal)" stop-opacity="0"/>
       </radialGradient>
+      <linearGradient id="mission-route-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--brand-blue)"/><stop offset="1" stop-color="var(--brand-teal-light)"/></linearGradient>
       <clipPath id="mission-globe-clip"><circle cx="320" cy="320" r="214"/></clipPath>
       <filter id="mission-soft-glow" x="-100%" y="-100%" width="300%" height="300%">
         <feGaussianBlur stdDeviation="5" result="blur"/>
@@ -49,13 +50,13 @@
         <path d="M411 376 429 369 445 378 449 395 435 405 419 398Z"/>
       </g>
       <path d="M340 307c19-13 39-16 59-7 12 6 19 17 21 30-13 16-30 24-50 23-18-1-30-13-37-28Z" fill="url(#mission-gulf-glow)" filter="url(#mission-soft-glow)"/>
-      <g fill="none" stroke="var(--brand-teal-light)" stroke-linecap="round" filter="url(#mission-soft-glow)">
-        <path d="M348 327Q355 301 384 313" stroke-width="2.1" opacity=".9"/>
-        <path d="M369 315Q383 300 395 317" stroke-width="1.8" opacity=".9"/>
-        <path d="M389 321Q399 310 410 326" stroke-width="1.8" opacity=".85"/>
-        <path d="M354 337Q378 353 398 337" stroke-width="1.7" opacity=".82"/>
-        <path d="M384 313Q405 298 419 318" stroke-width="1.5" opacity=".8"/>
-        <path d="M363 344Q385 369 416 348" stroke-width="1.4" opacity=".76"/>
+      <g class="mission-great-circle-arcs" fill="none" stroke="url(#mission-route-gradient)" stroke-linecap="round" filter="url(#mission-soft-glow)">
+        <path d="M348 327 Q365 294 369 315" stroke-width="2.1"/>
+        <path d="M369 315 Q382 293 389 321" stroke-width="1.8"/>
+        <path d="M389 321 Q411 299 414 330" stroke-width="1.8"/>
+        <path d="M348 327 Q370 360 384 344" stroke-width="1.7"/>
+        <path d="M384 344 Q402 365 401 343" stroke-width="1.5"/>
+        <path d="M401 343 Q426 342 414 330" stroke-width="1.4"/>
       </g>
       <g fill="var(--brand-teal-light)" stroke="var(--brand-teal)" stroke-width="2" filter="url(#mission-soft-glow)">
         <circle cx="348" cy="327" r="4"/><circle cx="369" cy="315" r="3.4"/>
