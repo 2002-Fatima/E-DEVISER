@@ -214,7 +214,7 @@ const { inline = false } = Astro.props;
         if (!particleCount || built.some((word) => !word.points.length)) { particleCount = 0; particleHero.classList.remove('is-ready'); return; }
         shapes = built.map((word) => word.points);
         shapePitch = built.map((word) => word.pitch);
-        context.font = fontFor(uniformSize, weight) "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif`;
+        context.font = fontFor(uniformSize, weight);
         const gradientWidth = inline
           ? width
           : Math.min(width * 0.88, Math.max(...words.map((word) => context.measureText(word).width)));
@@ -252,9 +252,6 @@ const { inline = false } = Astro.props;
           const magnitude = (1.5 + variation * 2.25) * driftScale;
           driftVectors[index] = { x: Math.cos(angle) * magnitude, y: Math.sin(angle) * magnitude };
         }
-        particleHero.classList.add('is-ready');
-        drawFrame(phaseElapsed);
-      };
         particleHero.classList.add('is-ready');
         drawFrame(phaseElapsed);
       };
