@@ -1,0 +1,326 @@
+.measure-signal {
+  fill: none;
+  stroke: var(--brand-white);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url("#methodology-soft-bloom");
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: methodology-signal-draw var(--motion-draw) var(--ease-emphasized) infinite;
+}
+
+.measure-sweep {
+  stroke: url("#methodology-spectrum");
+  stroke-width: 1;
+  opacity: 0.76;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: methodology-orbit-spin var(--motion-sweep) var(--ease-linear) infinite;
+}
+
+.measure-point {
+  fill: var(--brand-white);
+  filter: url("#methodology-bloom");
+}
+
+.methodology-flow-dust circle {
+  fill: var(--color-brand-end);
+  opacity: 0.6;
+  filter: url("#methodology-soft-bloom");
+  animation: methodology-grain-pulse var(--motion-ambient) var(--ease-standard) infinite alternate;
+}
+
+.methodology-flow-dust circle:nth-child(2n) { animation-delay: -2s; }
+
+.methodology-traveller {
+  fill: var(--brand-white);
+  filter: url("#methodology-bloom");
+}
+
+.methodology-traveller--two { fill: var(--color-brand-end); }
+.methodology-traveller--three { fill: url("#methodology-spectrum"); }
+
+.methodology-sequence {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.methodology-sequence-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  text-align: start;
+  opacity: 0.48;
+  transition: opacity var(--motion-slower) var(--ease-emphasized);
+}
+
+.methodology-sequence-step[aria-current="step"] {
+  opacity: 1;
+}
+
+.methodology-sequence-number {
+  flex: 0 0 auto;
+  color: var(--color-brand-middle);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.04em;
+  transition: color var(--motion-slower) var(--ease-emphasized), text-shadow var(--motion-slower) var(--ease-emphasized);
+}
+
+.methodology-sequence-step[aria-current="step"] .methodology-sequence-number {
+  color: var(--color-brand-end);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--brand-teal) 32%, transparent);
+}
+
+.methodology-sequence-title {
+  max-width: 14ch;
+  color: var(--color-text-inverse-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.045em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  transition: color var(--motion-slower) var(--ease-emphasized), text-shadow var(--motion-slower) var(--ease-emphasized);
+}
+
+.methodology-sequence-step[aria-current="step"] .methodology-sequence-title {
+  color: var(--brand-white);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--brand-blue) 32%, transparent), 0 0 26px color-mix(in srgb, var(--brand-teal) 20%, transparent);
+}
+
+.methodology-transcript {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.18fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: 8.25rem;
+  margin-block-start: var(--space-6);
+  padding-block: var(--space-6);
+  border-block: 1px solid var(--color-border-inverse);
+  background: transparent;
+}
+
+.methodology-transcript-index {
+  align-self: start;
+  padding-block-start: var(--space-2);
+  color: var(--color-brand-end);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+}
+
+.methodology-transcript-index i {
+  color: var(--color-text-inverse-subtle);
+  font-style: normal;
+  padding-inline: 0.25em;
+}
+
+.methodology-transcript-content {
+  min-width: 0;
+  transition: opacity var(--motion-base) var(--ease-standard), filter var(--motion-base) var(--ease-standard), transform var(--motion-slow) var(--ease-emphasized);
+}
+
+.methodology-transcript-content h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.methodology-transcript-content p {
+  max-width: 66ch;
+  margin: 0;
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-body-large);
+  line-height: var(--leading-body);
+}
+
+.methodology-flow.is-transitioning .methodology-transcript-content {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 12px, 0);
+}
+
+.methodology-transcript-signal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 2.5rem;
+  opacity: 0.72;
+}
+
+.methodology-transcript-signal span {
+  display: block;
+  width: 2px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--brand-teal) 28%, transparent);
+  animation: methodology-signal-bars var(--motion-signal) var(--ease-standard) infinite alternate;
+}
+
+.methodology-transcript-signal span:nth-child(2) { height: 22px; animation-delay: -0.3s; }
+.methodology-transcript-signal span:nth-child(3) { height: 16px; animation-delay: -0.6s; }
+.methodology-transcript-signal span:nth-child(4) { height: 28px; animation-delay: -0.9s; }
+.methodology-transcript-signal span:nth-child(5) { height: 9px; animation-delay: -0.45s; }
+
+@keyframes methodology-problem-float {
+  from { transform: translate3d(-2px, 2px, 0) rotate(-2deg); }
+  to { transform: translate3d(3px, -4px, 0) rotate(2deg); }
+}
+
+@keyframes methodology-shard-drift {
+  from { transform: translate3d(-3px, 2px, 0) rotate(-4deg); }
+  to { transform: translate3d(4px, -3px, 0) rotate(5deg); }
+}
+
+@keyframes methodology-grain-pulse {
+  from { opacity: 0.28; }
+  to { opacity: 0.9; }
+}
+
+@keyframes methodology-contour-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes methodology-core-breathe {
+  from { opacity: 0.52; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes methodology-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes methodology-dash-flow {
+  to { stroke-dashoffset: -88; }
+}
+
+@keyframes methodology-signal-draw {
+  0%, 12% { stroke-dashoffset: 220; opacity: 0.3; }
+  58%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes methodology-signal-bars {
+  from { transform: scaleY(0.42); opacity: 0.42; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@media (max-width: 56.25rem) {
+  .methodology-cosmos {
+    height: 17rem;
+    margin-inline: calc(var(--gutter) * -0.15);
+  }
+
+  .methodology-sequence {
+    gap: var(--space-2);
+    margin-block-start: 0;
+  }
+
+  .methodology-sequence-title {
+    font-size: var(--text-micro);
+    letter-spacing: 0.015em;
+  }
+
+  .methodology-transcript {
+    grid-template-columns: minmax(3.5rem, auto) minmax(0, 1fr) auto;
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 40rem) {
+  .methodology-cosmos {
+    height: 12rem;
+    margin-inline: calc(var(--space-5) * -1);
+  }
+
+  .methodology-sequence {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-1);
+    margin-block-start: 0;
+  }
+
+  .methodology-sequence-step {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--space-1);
+    text-align: center;
+  }
+
+  .methodology-sequence-number {
+    font-size: var(--text-micro);
+  }
+
+  .methodology-sequence-title {
+    max-width: 100%;
+    font-size: var(--text-micro);
+    letter-spacing: 0;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .methodology-transcript {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-3);
+    margin-block-start: var(--space-5);
+    padding-block: var(--space-5);
+  }
+
+  .methodology-transcript-index {
+    grid-column: 1 / -1;
+  }
+
+  .methodology-transcript-content h3 {
+    font-size: var(--text-h4);
+  }
+
+  .methodology-transcript-content p {
+    font-size: var(--text-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .methodology-constellation,
+  .methodology-sequence-step,
+  .methodology-sequence-number,
+  .methodology-sequence-title,
+  .methodology-transcript-content {
+    transition: none;
+  }
+
+  .methodology-constellation--problem,
+  .problem-shard,
+  .problem-grain,
+  .understand-contour,
+  .design-shell,
+  .design-core,
+  .build-helix,
+  .build-nodes circle,
+  .solution-orbit,
+  .measure-outer,
+  .methodology-flow-dust circle,
+  .methodology-traveller,
+  .measure-signal,
+  .measure-sweep,
+  .methodology-transcript-signal span {
+    animation: none;
+  }
+
+  .methodology-traveller { display: none; }
+}
+

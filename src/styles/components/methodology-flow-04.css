@@ -1,0 +1,374 @@
+/* Homepage methodology: purpose-built tablet and mobile compositions. */
+@media (min-width: 40.01rem) and (max-width: 56.25rem) {
+  .methodology-sequence {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-5);
+    padding-block: var(--space-2) 0;
+  }
+
+  .methodology-sequence::before,
+  .methodology-sequence::after {
+    display: none;
+  }
+
+  .methodology-sequence-step {
+    align-items: center;
+    min-width: 0;
+  }
+
+  .methodology-step-button {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    column-gap: var(--space-3);
+    min-height: 2.75rem;
+    text-align: start;
+  }
+
+  .methodology-step-button .methodology-sequence-number {
+    grid-column: 1;
+    grid-row: 1;
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .methodology-step-button .methodology-sequence-title {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    text-align: start;
+    font-size: var(--text-xs);
+    line-height: 1.35;
+  }
+
+  .methodology-sequence-description {
+    display: none;
+  }
+
+  .methodology-cosmos {
+    height: clamp(13rem, 24vw, 16rem);
+    margin-inline: calc(var(--gutter) * -0.12);
+  }
+
+  .methodology-transcript {
+    grid-template-columns: minmax(3.5rem, auto) minmax(0, 1fr) auto;
+    gap: var(--space-4);
+    min-height: 7rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .methodology-flow {
+    padding-block-start: var(--space-2);
+  }
+
+  .methodology-sequence {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-2);
+    padding-block-start: 0;
+    margin-block-end: var(--space-2);
+  }
+
+  /* Keep the small-screen navigator clean: no vertical timeline rail. */
+  .methodology-sequence::before,
+  .methodology-sequence::after {
+    display: none;
+  }
+
+  .methodology-sequence-step {
+    display: block;
+    min-width: 0;
+    padding-block-end: 0;
+  }
+
+  .methodology-step-button {
+    display: flex;
+    width: 100%;
+    min-height: 4.25rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    text-align: center;
+  }
+
+  .methodology-step-button .methodology-sequence-number {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+  }
+
+  .methodology-step-button .methodology-sequence-title {
+    max-width: 100%;
+    padding: 0;
+    text-align: center;
+    font-size: var(--text-micro);
+    line-height: 1.3;
+    letter-spacing: 0;
+    overflow-wrap: normal;
+  }
+
+  /* The active-stage explanation lives once, beneath the visual, not in every step. */
+  .methodology-sequence-description {
+    display: none;
+  }
+
+  .methodology-cosmos {
+    height: 8.75rem;
+    margin-block: var(--space-4) var(--space-2);
+    margin-inline: calc(var(--space-5) * -1);
+    -webkit-mask-image: linear-gradient(90deg, transparent, var(--brand-ink) 4%, var(--brand-ink) 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, var(--brand-ink) 4%, var(--brand-ink) 96%, transparent);
+  }
+
+  .methodology-cosmos-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Keep the active-stage explanation beneath the visual, with compact controls above it. */
+  .methodology-transcript {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    min-height: 0;
+    margin-block-start: var(--space-2);
+    padding-block: var(--space-4);
+  }
+
+  .methodology-transcript-index {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    padding: 0;
+    font-size: var(--text-xs);
+  }
+
+  .methodology-transcript-content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: block;
+  }
+
+  .methodology-transcript-content h3 {
+    margin-block-end: var(--space-2);
+    font-size: var(--text-h4);
+  }
+
+  .methodology-transcript-content p {
+    font-size: var(--text-base);
+  }
+
+  .methodology-transcript-signal {
+    display: none;
+  }
+
+  .methodology-autoplay-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 2.25rem;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .methodology-sequence::after {
+    transition: none;
+  }
+}
+
+
+/* Visual polish: quieter navigation, clearer active state, and more deliberate spacing. */
+.methodology-sequence {
+  column-gap: clamp(var(--space-3), 2.2vw, var(--space-6));
+  row-gap: var(--space-5);
+  padding-block-start: var(--space-3);
+}
+
+.methodology-sequence::after {
+  box-shadow: none;
+}
+
+.methodology-step-button {
+  gap: var(--space-3);
+  min-height: 4.5rem;
+  transition: opacity var(--motion-base) var(--ease-standard);
+}
+
+.methodology-sequence-step {
+  opacity: 0.68;
+  transition: opacity var(--motion-base) var(--ease-standard);
+}
+
+.methodology-sequence-step[data-progress-state="complete"] {
+  opacity: 0.82;
+}
+
+.methodology-sequence-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-color: color-mix(in srgb, var(--color-border-inverse-strong) 78%, transparent);
+  background: var(--color-surface-night-raised);
+  transition: border-color var(--motion-base) var(--ease-standard), background var(--motion-base) var(--ease-standard), color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard);
+}
+
+.methodology-sequence-step[aria-current="step"] .methodology-sequence-number {
+  border-color: var(--brand-teal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-teal) 11%, transparent);
+}
+
+.methodology-sequence-title {
+  color: var(--color-text-inverse-muted);
+  letter-spacing: 0.025em;
+  transition: color var(--motion-base) var(--ease-standard), opacity var(--motion-base) var(--ease-standard);
+}
+
+.methodology-sequence-step[aria-current="step"] .methodology-sequence-title {
+  color: var(--brand-white);
+  text-shadow: none;
+}
+
+.methodology-step-button:hover .methodology-sequence-number {
+  border-color: var(--brand-teal);
+}
+
+.methodology-step-button:hover .methodology-sequence-title {
+  color: var(--brand-white);
+}
+
+.methodology-step-button:focus-visible {
+  outline-offset: 7px;
+}
+
+.methodology-transcript {
+  gap: clamp(var(--space-4), 3vw, var(--space-7));
+  margin-block-start: var(--space-5);
+  padding-block: clamp(var(--space-5), 2.5vw, var(--space-7));
+}
+
+.methodology-transcript-index {
+  padding-block-start: var(--space-1);
+  letter-spacing: 0.08em;
+}
+
+.methodology-transcript-content h3 {
+  margin-block-end: var(--space-2);
+  line-height: 1.2;
+}
+
+.methodology-transcript-content p {
+  max-width: 60ch;
+}
+
+.methodology-autoplay-toggle {
+  min-height: 2.35rem;
+  border-color: var(--color-border-inverse);
+  background: transparent;
+}
+
+.methodology-autoplay-toggle:hover {
+  background: var(--color-surface-night-raised);
+}
+
+.methodology-constellation {
+  transition: opacity var(--motion-slower) var(--ease-emphasized);
+}
+
+.methodology-flow[data-active-index="0"] .methodology-constellation--problem,
+.methodology-flow[data-active-index="1"] .methodology-constellation--understand,
+.methodology-flow[data-active-index="2"] .methodology-constellation--design,
+.methodology-flow[data-active-index="3"] .methodology-constellation--build,
+.methodology-flow[data-active-index="4"] .methodology-constellation--solution,
+.methodology-flow[data-active-index="5"] .methodology-constellation--measure {
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--brand-teal) 20%, transparent));
+}
+
+@media (min-width: 40.01rem) and (max-width: 56.25rem) {
+  .methodology-sequence {
+    column-gap: var(--space-5);
+    row-gap: var(--space-4);
+  }
+
+  .methodology-step-button {
+    min-height: 3.25rem;
+  }
+
+  .methodology-cosmos {
+    margin-block: var(--space-3) var(--space-2);
+  }
+
+  .methodology-transcript {
+    margin-block-start: var(--space-4);
+  }
+}
+
+@media (max-width: 40rem) {
+  .methodology-sequence {
+    column-gap: var(--space-2);
+    row-gap: var(--space-3);
+    margin-block-end: var(--space-3);
+  }
+
+  .methodology-step-button {
+    min-height: 4.5rem;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+  }
+
+  .methodology-sequence-number {
+    width: 2.1rem;
+    height: 2.1rem;
+    font-size: var(--text-xs);
+  }
+
+  .methodology-sequence-title {
+    max-width: 9ch;
+    font-size: var(--text-xs);
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  .methodology-sequence-step[aria-current="step"] .methodology-sequence-title {
+    color: var(--brand-white);
+  }
+
+  .methodology-cosmos {
+    height: 9.5rem;
+    margin-block: var(--space-3) var(--space-2);
+  }
+
+  .methodology-transcript {
+    gap: var(--space-3) var(--space-4);
+    margin-block-start: var(--space-2);
+    padding-block: var(--space-4);
+  }
+
+  .methodology-transcript-content h3 {
+    margin-block-end: var(--space-1);
+    font-size: var(--text-h4);
+  }
+
+  .methodology-transcript-content p {
+    max-width: 48ch;
+    line-height: 1.6;
+  }
+
+  .methodology-autoplay-toggle {
+    min-height: 2.15rem;
+    padding-inline: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .methodology-step-button,
+  .methodology-sequence-step,
+  .methodology-sequence-number,
+  .methodology-sequence-title,
+  .methodology-constellation {
+    transition: none;
+  }
+}
+

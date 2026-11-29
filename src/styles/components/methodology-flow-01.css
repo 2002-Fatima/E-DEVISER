@@ -1,0 +1,289 @@
+.methodology-flow {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--space-4) 0;
+  color: var(--color-text-inverse);
+}
+
+.methodology-cosmos {
+  position: relative;
+  height: clamp(17rem, 30vw, 26.25rem);
+  margin-inline: calc(var(--gutter) * -0.35);
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, var(--brand-ink) 5%, var(--brand-ink) 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, var(--brand-ink) 5%, var(--brand-ink) 95%, transparent);
+}
+
+.methodology-cosmos::before,
+.methodology-cosmos::after {
+  position: absolute;
+  inset: 12% 5%;
+  content: "";
+  pointer-events: none;
+}
+
+.methodology-cosmos::before {
+  background:
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--brand-blue) 11%, transparent), transparent 58%),
+    radial-gradient(ellipse at 76% 48%, color-mix(in srgb, var(--brand-teal) 8%, transparent), transparent 32%);
+  filter: blur(2rem);
+}
+
+.methodology-cosmos::after {
+  border-block: 1px solid var(--color-border-inverse);
+  opacity: 0.28;
+}
+
+.methodology-cosmos-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.methodology-river-shadow,
+.methodology-river-line,
+.methodology-river-highlight {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.methodology-river-shadow {
+  stroke: var(--brand-blue);
+  stroke-width: 30;
+  opacity: 0.12;
+  filter: blur(13px);
+}
+
+.methodology-river-line {
+  stroke: url("#methodology-ribbon");
+  stroke-width: 2.4;
+  opacity: 0.62;
+}
+
+.methodology-river-highlight {
+  stroke: url("#methodology-spectrum");
+  stroke-width: 0.8;
+  stroke-dasharray: 2 12;
+  opacity: 0.8;
+}
+
+.methodology-constellation {
+  color: var(--color-brand-middle);
+  opacity: 0.13;
+  transform-box: view-box;
+  transform-origin: center;
+  transition: opacity var(--motion-slower) var(--ease-emphasized), filter var(--motion-slower) var(--ease-emphasized);
+}
+
+.methodology-aura {
+  opacity: 0.26;
+  mix-blend-mode: screen;
+}
+
+.methodology-flow[data-active-index="0"] .methodology-constellation--problem,
+.methodology-flow[data-active-index="1"] .methodology-constellation--understand,
+.methodology-flow[data-active-index="2"] .methodology-constellation--design,
+.methodology-flow[data-active-index="3"] .methodology-constellation--build,
+.methodology-flow[data-active-index="4"] .methodology-constellation--solution,
+.methodology-flow[data-active-index="5"] .methodology-constellation--measure {
+  opacity: 1;
+  filter: drop-shadow(0 0 13px color-mix(in srgb, var(--brand-blue) 34%, transparent)) drop-shadow(0 0 26px color-mix(in srgb, var(--brand-teal) 20%, transparent));
+}
+
+.problem-shard {
+  fill: url("#methodology-spectrum");
+  fill-opacity: 0.13;
+  stroke: url("#methodology-spectrum");
+  stroke-width: 1.2;
+  stroke-linejoin: bevel;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: methodology-shard-drift var(--motion-drift) var(--ease-standard) infinite alternate;
+}
+
+.problem-shard--two { animation-delay: -1.8s; }
+.problem-shard--three { animation-delay: -3.1s; }
+.problem-shard--four { animation-delay: -4.4s; }
+.problem-shard--five { animation-delay: -2.4s; }
+
+.problem-thread {
+  fill: none;
+  stroke: url("#methodology-spectrum");
+  stroke-width: 0.9;
+  stroke-dasharray: 3 8;
+  opacity: 0.8;
+}
+
+.problem-grain {
+  fill: var(--brand-white);
+  filter: url("#methodology-soft-bloom");
+  animation: methodology-grain-pulse var(--motion-ambient) var(--ease-standard) infinite alternate;
+}
+
+.understand-contour,
+.understand-lens,
+.understand-axis,
+.understand-ray {
+  fill: none;
+  stroke: url("#methodology-spectrum");
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.understand-contour {
+  stroke-dasharray: 2 8;
+  opacity: 0.76;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: methodology-contour-turn var(--motion-orbit) var(--ease-linear) infinite;
+}
+
+.understand-contour--two { animation-direction: reverse; animation-duration: 13s; }
+.understand-contour--three { stroke-dasharray: 1 4; opacity: 0.92; }
+.understand-lens { stroke-width: 1.5; opacity: 0.72; }
+.understand-axis { stroke-dasharray: 1 8; opacity: 0.44; }
+.understand-ray { stroke: var(--brand-white); stroke-width: 1.5; filter: url("#methodology-soft-bloom"); }
+.understand-focus { fill: var(--brand-white); filter: url("#methodology-bloom"); }
+.understand-orbit-dot { fill: var(--color-brand-end); filter: url("#methodology-soft-bloom"); }
+
+.design-shell,
+.design-lattice,
+.design-inner {
+  fill: none;
+  stroke: url("#methodology-spectrum");
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.design-shell {
+  stroke: url("#methodology-spectrum");
+  stroke-dasharray: 110 12;
+  stroke-width: 1.4;
+  animation: methodology-contour-turn var(--motion-orbit) var(--ease-linear) infinite;
+}
+
+.design-lattice {
+  stroke: url("#methodology-spectrum");
+  stroke-dasharray: 2 5;
+  opacity: 0.64;
+}
+
+.design-inner {
+  stroke: var(--brand-white);
+  stroke-width: 1.6;
+  filter: url("#methodology-soft-bloom");
+}
+
+.design-anchor {
+  fill: var(--brand-white);
+  filter: url("#methodology-soft-bloom");
+}
+
+.design-core {
+  fill: var(--color-brand-end);
+  filter: url("#methodology-bloom");
+  animation: methodology-core-breathe var(--motion-ambient) var(--ease-standard) infinite;
+}
+
+.build-helix,
+.build-circuit,
+.build-bridge {
+  fill: none;
+  stroke: url("#methodology-spectrum");
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.build-helix {
+  stroke: url("#methodology-spectrum");
+  stroke-width: 1.7;
+  stroke-dasharray: 5 6;
+  animation: methodology-dash-flow var(--motion-ambient) var(--ease-linear) infinite;
+}
+
+.build-circuit {
+  stroke: url("#methodology-spectrum");
+  opacity: 0.68;
+}
+
+.build-bridge {
+  stroke: var(--brand-white);
+  stroke-width: 1.8;
+  filter: url("#methodology-soft-bloom");
+}
+
+.build-nodes circle {
+  fill: var(--brand-white);
+  stroke: url("#methodology-spectrum");
+  stroke-width: 1.8;
+  filter: url("#methodology-soft-bloom");
+  animation: methodology-core-breathe var(--motion-slow) var(--ease-standard) infinite alternate;
+}
+
+.build-nodes circle:nth-child(even) { animation-delay: -1.2s; }
+
+.solution-shell {
+  fill: none;
+  stroke: url("#methodology-spectrum");
+  stroke-width: 1;
+  stroke-dasharray: 2 7;
+  opacity: 0.72;
+}
+
+.solution-orbit {
+  fill: none;
+  stroke: url("#methodology-spectrum");
+  stroke-width: 1.15;
+  opacity: 0.82;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.solution-orbit--one { animation: methodology-orbit-spin var(--motion-ambient) var(--ease-linear) infinite; }
+.solution-orbit--two { animation: methodology-orbit-spin var(--motion-ambient-long) var(--ease-linear) infinite reverse; }
+.solution-orbit--three { animation: methodology-orbit-spin var(--motion-orbit-short) var(--ease-linear) infinite; }
+
+.solution-core {
+  fill: var(--brand-white);
+  filter: url("#methodology-bloom");
+}
+
+.solution-satellite {
+  fill: var(--color-brand-end);
+  filter: url("#methodology-soft-bloom");
+}
+
+.measure-outer,
+.measure-inner,
+.measure-calibration,
+.measure-grid {
+  fill: none;
+  stroke: url("#methodology-spectrum");
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.measure-outer {
+  stroke: url("#methodology-spectrum");
+  stroke-dasharray: 2 9;
+  animation: methodology-orbit-spin var(--motion-orbit) var(--ease-linear) infinite;
+}
+
+.measure-inner {
+  stroke: url("#methodology-spectrum");
+  stroke-dasharray: 40 7 2 7;
+  opacity: 0.82;
+}
+
+.measure-calibration {
+  stroke: var(--brand-white);
+  stroke-dasharray: 1 5;
+  opacity: 0.54;
+}
+
+.measure-grid { stroke-dasharray: 1 8; opacity: 0.36; }
