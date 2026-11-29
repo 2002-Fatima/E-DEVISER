@@ -52,81 +52,85 @@ import { site } from '../../content/site';
 
       <div class="home-cuevo-visual">
         <div class="cuevo-product-stage" aria-label="CUEVO student learning platform preview">
-          <div class="cuevo-stage-heading">
-            <span>CUEVO / LEARNING INTELLIGENCE</span>
-            <Badge tone="neutral" dot class="cuevo-live-indicator">PRODUCT EXPERIENCE</Badge>
-          </div>
-
-          <figure class="cuevo-dashboard">
-            <img
-              src="/product/cuevo/student-dashboard.webp"
-              width="1536"
-              height="1024"
-              alt="CUEVO student dashboard showing the learning experience"
-              loading="lazy"
-              decoding="async"
-            />
+          <figure class="cuevo-dashboard" id="cuevo-dashboard-stage">
+            <div class="cuevo-dashboard-frame" data-cuevo-frame>
+              <img
+                src="/product/cuevo/student-dashboard.webp"
+                width="1536"
+                height="1024"
+                alt="CUEVO student learning dashboard showing a learning goal, six-step learning journey, teacher feedback, progress milestones, class challenge and a future-vision AI study companion"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </figure>
-
           <figure class="cuevo-device cuevo-device--tablet">
-            <img
-              src="/product/cuevo/student-tablet.webp"
-              width="750"
-              height="1150"
-              alt="CUEVO learning experience on a tablet"
-              loading="lazy"
-              decoding="async"
-            />
+            <img src="/product/cuevo/student-tablet.webp" width="750" height="1150" alt="CUEVO learning experience on a tablet" loading="lazy" decoding="async" />
           </figure>
-
           <figure class="cuevo-device cuevo-device--phone">
-            <img
-              src="/product/cuevo/student-phone.webp"
-              width="480"
-              height="1050"
-              alt="CUEVO learning experience on a mobile phone"
-              loading="lazy"
-              decoding="async"
-            />
+            <img src="/product/cuevo/student-phone.webp" width="480" height="1050" alt="CUEVO learning experience on a mobile phone" loading="lazy" decoding="async" />
           </figure>
-
-          <div class="cuevo-stage-note cuevo-stage-note--top">
-            <span>01 / UNDERSTAND</span>
-            <strong>Learning, in context.</strong>
-          </div>
-          <div class="cuevo-stage-note cuevo-stage-note--bottom">
-            <span>02 / MOVE FORWARD</span>
-            <strong>Progress made actionable.</strong>
-          </div>
-
-          <div class="cuevo-stage-footer">
-            <span>ONE CONNECTED LEARNING EXPERIENCE</span>
-            <span>BUILT BY E DEVISER</span>
-          </div>
         </div>
 
-        <div class="cuevo-foundations" aria-label="CUEVO foundations">
-          <svg class="cuevo-foundations-path cuevo-foundations-path--desktop" viewBox="0 0 900 90" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="cuevo-path-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--brand-blue)"/><stop offset="1" stop-color="var(--brand-teal)"/></linearGradient></defs>
-            <path d="M20 45 C150 45 150 45 300 45 S600 45 880 45" pathLength="100" stroke="url(#cuevo-path-gradient)" />
-          </svg>
-          <svg class="cuevo-foundations-path cuevo-foundations-path--mobile" viewBox="0 0 48 360" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="cuevo-path-gradient-mobile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--brand-blue)"/><stop offset="1" stop-color="var(--brand-teal)"/></linearGradient></defs>
-            <path d="M24 8 C24 90 24 90 24 180 S24 270 24 352" pathLength="100" stroke="url(#cuevo-path-gradient-mobile)" />
-          </svg>
-          <div class="cuevo-foundation">
+        <div class="cuevo-foundations" role="tablist" aria-label="CUEVO foundations" data-cuevo-tabs>
+          <button class="cuevo-foundation" type="button" role="tab" id="cuevo-tab-outcomes" aria-selected="true" aria-controls="cuevo-dashboard-stage" tabindex="0" data-cuevo-tab="outcomes">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 7-7m-4 0h4v4"/></svg>
             <strong>Outcome-based education</strong>
-          </div>
-          <div class="cuevo-foundation">
+          </button>
+          <button class="cuevo-foundation" type="button" role="tab" id="cuevo-tab-gamification" aria-selected="false" aria-controls="cuevo-dashboard-stage" tabindex="-1" data-cuevo-tab="gamification">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9z"/></svg>
             <strong>Meaningful gamification</strong>
-          </div>
-          <div class="cuevo-foundation">
+          </button>
+          <button class="cuevo-foundation" type="button" role="tab" id="cuevo-tab-agentic" aria-selected="false" aria-controls="cuevo-dashboard-stage" tabindex="-1" data-cuevo-tab="agentic">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
             <strong>Agentic AI</strong>
-          </div>
+          </button>
         </div>
+        <script>
+          type CuevoTab = 'outcomes' | 'gamification' | 'agentic';
+          const regions: Record<CuevoTab, { x: number; y: number; scale: number }> = {
+            outcomes: { x: 50, y: 35, scale: 1.55 },
+            gamification: { x: 52, y: 84, scale: 1.55 },
+            agentic: { x: 84, y: 84, scale: 1.65 },
+          };
+          document.querySelectorAll<HTMLElement>('[data-cuevo-tabs]').forEach((tablist) => {
+            if (tablist.dataset.initialized === 'true') return;
+            tablist.dataset.initialized = 'true';
+            const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[data-cuevo-tab]'));
+            const image = tablist.parentElement?.querySelector<HTMLImageElement>('[data-cuevo-frame] img');
+            const select = (tab: HTMLButtonElement, moveFocus = false) => {
+              tabs.forEach((item) => {
+                const selected = item === tab;
+                item.setAttribute('aria-selected', String(selected));
+                item.tabIndex = selected ? 0 : -1;
+              });
+              const region = regions[tab.dataset.cuevoTab as CuevoTab];
+              if (image && region) {
+                const shiftX = (50 - region.x) * (region.scale - 1);
+                const shiftY = (50 - region.y) * (region.scale - 1);
+                image.style.transform = `translate(${shiftX}%, ${shiftY}%) scale(${region.scale})`;
+              }
+              if (moveFocus) tab.focus();
+            };
+            tabs.forEach((tab, index) => {
+              tab.addEventListener('click', () => select(tab));
+              tab.addEventListener('keydown', (event) => {
+                let next = index;
+                if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+                else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+                else if (event.key === 'Home') next = 0;
+                else if (event.key === 'End') next = tabs.length - 1;
+                else return;
+                event.preventDefault();
+                select(tabs[next], true);
+              });
+            });
+            const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const updateMotion = () => { if (image) image.style.transition = motion.matches ? 'none' : ''; };
+            updateMotion();
+            motion.addEventListener('change', updateMotion);
+          });
+        </script>
       </div>
     </Container>
   </section>
