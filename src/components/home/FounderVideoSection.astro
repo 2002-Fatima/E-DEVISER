@@ -2,9 +2,8 @@
 import SectionWrapper from '../ui/SectionWrapper.astro';
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
-import { founderVideo } from '../../content/site';
+import { founderVideo, founderPlaceholder } from '../../content/site';
 ---
-
 <SectionWrapper background="light" class="home-founder-section">
   <section aria-labelledby="home-founder-title">
     <Container width="wide" class="home-founder-layout">
@@ -12,44 +11,26 @@ import { founderVideo } from '../../content/site';
         <p class="eyebrow">FOUNDER INTRODUCTION</p>
         <h2 id="home-founder-title">Why we&apos;re building E Deviser</h2>
         <blockquote class="home-founder-quote">
-          <p>We believe the hardest problems deserve <span>better intelligence.</span></p>
+          <p aria-label="We believe the hardest problems deserve better intelligence.">
+            <span class="home-founder-word">We</span><span class="home-founder-word">believe</span><span class="home-founder-word">the</span><span class="home-founder-word">hardest</span><span class="home-founder-word">problems</span><span class="home-founder-word">deserve</span><span class="home-founder-word home-founder-word--accent">better intelligence.</span>
+          </p>
         </blockquote>
         <Button href="/company/" label="Meet E Deviser" variant="outline" />
       </div>
-
       <figure class="home-founder-media">
-        <div class="home-founder-media-frame">
+        <div class:list={['home-founder-media-frame', !founderVideo && founderPlaceholder === 'brand' && 'is-brand-placeholder']}>
           <span class="home-founder-media-index" aria-hidden="true">E / D</span>
           {founderVideo ? (
             <div class="home-founder-video-wrap">
-              <video
-                class="home-founder-video"
-                controls
-                playsinline
-                preload="none"
-                poster={founderVideo.poster}
-                aria-label="Founder introduction video"
-              >
+              <video class="home-founder-video" controls playsinline preload="none" poster={founderVideo.poster} aria-label="Founder introduction video">
                 <source src={founderVideo.src} type="video/mp4" />
-                {founderVideo.captions && (
-                  <track kind="captions" src={founderVideo.captions} srcLang="en" label="English" default />
-                )}
+                {founderVideo.captions && <track kind="captions" src={founderVideo.captions} srcLang="en" label="English" default />}
               </video>
-              {founderVideo.transcript && (
-                <a class="home-founder-transcript" href={founderVideo.transcript}>Read transcript</a>
-              )}
+              {founderVideo.transcript && <a class="home-founder-transcript" href={founderVideo.transcript}>Read transcript</a>}
             </div>
-          ) : (
-            <img
-              class="home-founder-photo"
-              src="/media/university-speaking.webp"
-              alt="A speaker presenting at an event"
-              width="960"
-              height="960"
-              loading="lazy"
-              decoding="async"
-            />
-          )}
+          ) : founderPlaceholder === 'photo' ? (
+            <img class="home-founder-photo" src="/media/university-speaking.webp" alt="A speaker presenting at an event" width="960" height="960" loading="lazy" decoding="async" />
+          ) : null}
         </div>
       </figure>
     </Container>
