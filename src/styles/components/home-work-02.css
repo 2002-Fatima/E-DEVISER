@@ -1,0 +1,417 @@
+/* Our Work — morphic light archive.
+   Image wells are deliberate placeholders; replace their contents with supplied photography. */
+.home-work-feature {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  min-height: 0;
+  border-color: color-mix(in srgb, var(--brand-blue-light) 20%, transparent);
+  background: var(--gradient-dark-atmosphere);
+}
+
+.home-work-feature-copy {
+  padding: clamp(var(--space-7), 5vw, var(--space-12));
+}
+
+.home-work-feature-label {
+  margin-block-end: clamp(var(--space-5), 3vw, var(--space-8));
+}
+
+.home-work-feature-media {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: clamp(23rem, 37vw, 34rem);
+  margin: 0;
+  padding: clamp(var(--space-3), 1.5vw, var(--space-5));
+  isolation: isolate;
+}
+
+.home-work-image-placeholder,
+.home-work-gallery-image {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  height: 100%;
+  min-height: inherit;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--brand-blue-light) 26%, transparent);
+  border-radius: calc(var(--radius-lg) - 0.25rem);
+  background:
+    radial-gradient(ellipse at 52% 48%, color-mix(in srgb, var(--brand-teal) 19%, transparent), transparent 38%),
+    radial-gradient(ellipse at 78% 24%, color-mix(in srgb, var(--brand-blue) 20%, transparent), transparent 42%),
+    linear-gradient(145deg, color-mix(in srgb, var(--brand-navy) 82%, transparent), color-mix(in srgb, var(--brand-ink) 98%, transparent) 72%);
+}
+
+.home-work-image-placeholder::before,
+.home-work-gallery-image::before {
+  position: absolute;
+  z-index: -1;
+  inset: 8%;
+  border: 1px solid color-mix(in srgb, var(--brand-blue-light) 16%, transparent);
+  border-radius: 48% 52% 42% 58% / 54% 43% 57% 46%;
+  content: "";
+  transform: rotate(-18deg) scaleX(1.08);
+  transition: transform 900ms var(--ease-emphasized), border-color 600ms var(--ease-standard);
+}
+
+.home-work-image-placeholder::after,
+.home-work-gallery-image::after {
+  position: absolute;
+  z-index: -1;
+  inset: -20% 22%;
+  border-inline: 1px solid color-mix(in srgb, var(--brand-blue-light) 20%, transparent);
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-blue-light) 8%, transparent), transparent);
+  content: "";
+  filter: blur(1px);
+  transform: rotate(32deg) scaleX(0.48);
+  transition: transform 900ms var(--ease-emphasized), opacity 600ms var(--ease-standard);
+}
+
+.home-work-image-placeholder-mark {
+  position: relative;
+  display: block;
+  width: clamp(7rem, 16vw, 12rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--brand-teal-light) 48%, transparent);
+  border-radius: 42% 58% 58% 42% / 48% 42% 58% 52%;
+  background:
+    radial-gradient(ellipse at 34% 28%, color-mix(in srgb, var(--brand-teal-light) 48%, transparent), transparent 18%),
+    radial-gradient(ellipse at 40% 35%, color-mix(in srgb, var(--brand-teal) 48%, transparent), transparent 46%),
+    radial-gradient(ellipse at 68% 70%, color-mix(in srgb, var(--brand-blue) 32%, transparent), transparent 54%),
+    color-mix(in srgb, var(--brand-ink) 20%, transparent);
+  box-shadow:
+    0 0 0 1rem color-mix(in srgb, var(--brand-teal) 3.5%, transparent),
+    0 0 3.5rem color-mix(in srgb, var(--brand-teal) 13%, transparent),
+    inset 0 0 2rem color-mix(in srgb, var(--brand-teal-light) 12%, transparent);
+  backdrop-filter: blur(8px);
+  transform: rotate(-18deg);
+}
+
+.home-work-image-placeholder-mark::before,
+.home-work-image-placeholder-mark::after {
+  position: absolute;
+  inset: -17%;
+  border: 1px solid color-mix(in srgb, var(--brand-blue-light) 30%, transparent);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(38deg) scaleY(0.62);
+}
+
+.home-work-image-placeholder-mark::after {
+  inset: -30% -10%;
+  border-color: color-mix(in srgb, var(--brand-teal) 34%, transparent);
+  transform: rotate(-38deg) scaleY(0.46);
+}
+
+.home-work-image-placeholder-mark > span {
+  position: absolute;
+  width: 0.34rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brand-teal-light);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--brand-blue-light) 85%, transparent);
+}
+
+.home-work-image-placeholder-mark > span:first-child {
+  inset-block-start: 4%;
+  inset-inline-end: 14%;
+}
+
+.home-work-image-placeholder-mark > span:nth-child(2) {
+  inset-block-end: 14%;
+  inset-inline-start: 1%;
+}
+
+.home-work-image-placeholder-mark > span:nth-child(3) {
+  inset-block-start: 49%;
+  inset-inline-end: -21%;
+  width: 0.22rem;
+}
+
+.home-work-image-index,
+.home-work-image-placeholder-label,
+.home-work-image-caption,
+.home-work-gallery-index {
+  position: absolute;
+  z-index: 1;
+  color: color-mix(in srgb, var(--brand-teal-light) 76%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.home-work-image-index {
+  inset-block-start: var(--space-5);
+  inset-inline-start: var(--space-5);
+}
+
+.home-work-image-placeholder-label {
+  inset-block-end: var(--space-5);
+  inset-inline-start: 50%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--brand-blue-light) 22%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--brand-ink) 58%, transparent);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  backdrop-filter: blur(12px);
+}
+
+.home-work-image-caption {
+  inset-block-end: var(--space-5);
+  inset-inline-end: var(--space-5);
+  color: color-mix(in srgb, var(--brand-teal-light) 56%, transparent);
+  letter-spacing: 0.06em;
+}
+
+.home-work-gallery-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding-block-start: clamp(var(--space-4), 2vw, var(--space-7));
+}
+
+.home-work-gallery-heading .eyebrow {
+  margin-block-end: var(--space-3);
+  color: var(--text-on-dark-accent);
+}
+
+.home-work-gallery-heading h3 {
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+.home-work-gallery-heading > p {
+  max-width: 34ch;
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.home-work-gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(var(--space-5), 2.6vw, var(--space-8));
+}
+
+.home-work-gallery-item {
+  grid-column: span 5;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.home-work-gallery-item--wide {
+  grid-column: span 7;
+}
+
+.home-work-gallery-image {
+  min-height: 0;
+  aspect-ratio: 1.42 / 1;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(ellipse at 38% 42%, color-mix(in srgb, var(--brand-teal) 17%, transparent), transparent 38%),
+    linear-gradient(145deg, color-mix(in srgb, var(--brand-navy) 88%, transparent), color-mix(in srgb, var(--brand-ink) 98%, transparent));
+}
+
+.home-work-gallery-image--two {
+  background:
+    radial-gradient(ellipse at 64% 36%, color-mix(in srgb, var(--brand-blue) 24%, transparent), transparent 42%),
+    linear-gradient(145deg, color-mix(in srgb, var(--brand-navy) 90%, transparent), color-mix(in srgb, var(--brand-ink) 98%, transparent));
+}
+
+.home-work-gallery-image--three {
+  background:
+    radial-gradient(ellipse at 42% 58%, color-mix(in srgb, var(--brand-teal) 20%, transparent), transparent 40%),
+    linear-gradient(145deg, color-mix(in srgb, var(--brand-navy) 90%, transparent), color-mix(in srgb, var(--brand-ink) 98%, transparent));
+}
+
+.home-work-gallery-image--four {
+  background:
+    radial-gradient(ellipse at 70% 45%, color-mix(in srgb, var(--brand-blue) 20%, transparent), transparent 42%),
+    linear-gradient(145deg, color-mix(in srgb, var(--brand-navy) 90%, transparent), color-mix(in srgb, var(--brand-ink) 98%, transparent));
+}
+
+.home-work-gallery-index {
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--space-4);
+}
+
+.home-work-gallery-image .home-work-image-placeholder-mark {
+  width: clamp(5.5rem, 10vw, 8rem);
+}
+
+.home-work-gallery-image .home-work-image-placeholder-label {
+  inset-block-end: var(--space-4);
+  font-size: var(--text-micro);
+}
+
+.home-work-gallery-caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--color-border-inverse);
+}
+
+.home-work-gallery-caption > div {
+  min-width: 0;
+}
+
+.home-work-gallery-kicker {
+  margin-block-end: var(--space-2);
+  color: var(--brand-teal-light);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.12em;
+}
+
+.home-work-gallery-caption h4 {
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.25;
+}
+
+.home-work-gallery-caption p:not(.home-work-gallery-kicker) {
+  max-width: 52ch;
+  margin-block-start: var(--space-2);
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.home-work-gallery-caption > .home-work-gallery-link {
+  flex: 0 0 auto;
+  color: var(--brand-teal-light);
+  font-size: var(--text-lg);
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+
+.home-work-gallery-item:hover .home-work-image-placeholder::before,
+.home-work-gallery-item:hover .home-work-gallery-image::before {
+  border-color: color-mix(in srgb, var(--brand-teal-light) 36%, transparent);
+  transform: rotate(-8deg) scale(1.13, 0.92);
+}
+
+.home-work-gallery-item:hover .home-work-gallery-image::after {
+  opacity: 0.9;
+  transform: rotate(18deg) scaleX(0.7);
+}
+
+.home-work-gallery-item:hover .home-work-gallery-caption > .home-work-gallery-link {
+  transform: translate(0.2rem, -0.2rem);
+}
+
+.home-work-feature-media:hover .home-work-image-placeholder::before {
+  border-color: color-mix(in srgb, var(--brand-teal-light) 40%, transparent);
+  transform: rotate(-7deg) scale(1.12, 0.94);
+}
+
+.home-work-feature-media:hover .home-work-image-placeholder::after {
+  transform: rotate(18deg) scaleX(0.62);
+}
+
+.home-work-feature-media .home-work-image-placeholder-mark {
+  width: clamp(9rem, 18vw, 14rem);
+}
+
+.home-work-footer {
+  margin-block-start: var(--space-2);
+}
+
+@media (max-width: 48rem) {
+  .home-work-feature-media {
+    min-height: 0;
+    aspect-ratio: 1.25 / 1;
+    padding-block-start: 0;
+  }
+
+  .home-work-gallery-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .home-work-gallery-item,
+  .home-work-gallery-item--wide {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 36rem) {
+  .home-work-gallery {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .home-work-gallery-item,
+  .home-work-gallery-item--wide {
+    grid-column: 1;
+  }
+
+  .home-work-gallery-image {
+    aspect-ratio: 1.28 / 1;
+  }
+
+  .home-work-feature-media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .home-work-image-caption {
+    inset-inline-start: var(--space-5);
+    inset-inline-end: auto;
+    inset-block-end: 3.5rem;
+  }
+
+  .home-work-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+
+.home-work-gallery-link {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--color-border-inverse-strong);
+  border-radius: 50%;
+  color: var(--brand-teal-light);
+  font-size: var(--text-lg);
+  line-height: 1;
+  text-decoration: none;
+  transition: color var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard);
+}
+
+.home-work-gallery-link:hover,
+.home-work-gallery-link:focus-visible {
+  border-color: var(--brand-teal-light);
+  background: color-mix(in srgb, var(--brand-teal) 12%, transparent);
+  color: var(--color-white);
+}
+
+.home-work-gallery-link:focus-visible {
+  outline: 2px solid var(--color-focus-inverse);
+  outline-offset: 3px;
+}
+
+
+
+
+
