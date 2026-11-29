@@ -12,7 +12,7 @@ import { site } from '../../content/site';
       <p class="eyebrow">OUR MISSION</p>
       <h2 id="home-mission-title">
         To improve learning outcomes for
-        <span class="home-mission-number">10 million</span>
+        <span class="home-mission-number" data-mission-count data-count-target="10" data-count-suffix=" million">10 million</span>
         learners across the <span class="home-mission-highlight">GCC</span> by
         <span class="home-mission-year">2030.</span>
       </h2>
@@ -21,7 +21,7 @@ import { site } from '../../content/site';
       </p>
       <div class="home-mission-stats" data-mission-stats aria-label="Mission milestones">
         <div class="home-mission-stat" role="group" aria-label="10 million learners">
-          <span class="home-mission-stat-value" data-mission-count data-count-target="10" data-count-suffix=" million" aria-hidden="true">10 million</span>
+          <span class="home-mission-stat-value" aria-hidden="true">10 million</span>
           <span class="home-mission-stat-label">learners</span>
         </div>
         <div class="home-mission-stat" role="group" aria-label="6 nations">
@@ -49,7 +49,7 @@ import { site } from '../../content/site';
       if (stats.dataset.initialized === 'true') return;
       stats.dataset.initialized = 'true';
 
-      const counters = Array.from(stats.querySelectorAll<HTMLElement>('[data-mission-count]'));
+      const counters = Array.from(stats.closest('.home-mission-copy')?.querySelectorAll<HTMLElement>('[data-mission-count]') ?? []);
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const controller = new AbortController();
       let animationFrames: number[] = [];
