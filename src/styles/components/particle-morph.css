@@ -81,7 +81,8 @@
 .particle-word-stage--inline .particle-word-fallback {
   inset: 0;
   display: grid;
-  place-items: center;
+  justify-items: start;
+  text-align: start;
   background-image: var(--gradient-brand-text);
   background-clip: text;
   color: var(--brand-blue);
