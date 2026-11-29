@@ -39,20 +39,21 @@
 }
 
 .btn-primary {
-  background-color: var(--color-primary-strong);
-  background-image: none;
+  background-image: var(--gradient-brand-action);
+  background-position: left center;
+  background-size: 180% 100%;
   color: var(--color-brand-button-text);
   transition:
     transform var(--motion-fast) var(--ease-standard),
     color var(--motion-fast) var(--ease-standard),
-    background-color var(--motion-fast) var(--ease-standard),
+    background-position var(--motion-slow) var(--ease-standard),
     border-color var(--motion-fast) var(--ease-standard),
     box-shadow var(--motion-fast) var(--ease-standard);
 }
 
 .btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--color-primary-hover);
-  background-image: none;
+  background-image: var(--gradient-brand-action-hover);
+  background-position: right center;
 }
 
 .btn-primary:focus-visible {
