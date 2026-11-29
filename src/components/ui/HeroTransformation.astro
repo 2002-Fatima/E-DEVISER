@@ -76,10 +76,11 @@ const { inline = false } = Astro.props;
       let particleCount = 0;
       let particleGroups: number[][] = [[], [], []];
       let highlightIndices: number[] = [];
-      let particleRadii: number[] = [];
+      let radiusVariation: number[] = [];
+      let shapePitch: number[] = [];
       let driftVectors: Array<{ x: number; y: number }> = [];
       let particleGradient: CanvasGradient | undefined;
-      const opacityLevels = [0.74, 0.9, 1];
+      let opacityLevels = [0.74, 0.9, 1];
       let width = 0;
       let height = 0;
       let phaseElapsed = 0;
@@ -104,90 +105,120 @@ const { inline = false } = Astro.props;
         return (spreadBits(xBits) | (spreadBits(yBits) << 1)) >>> 0;
       };
 
-      const sampleWord = (word: string, fontSize: number, pixelRatio: number) => {
+      const MAX_PARTICLES = 1800;
+      const UNIFORM_WORD_SIZE = true;
+      const HEX_ROW_RATIO = 0.8660254;
+      const HEX_DENSITY = 1.1547005;
+      const probeContext = document.createElement('canvas').getContext('2d');
+
+      type WordMask = { data: Uint8ClampedArray; width: number; height: number; pixelRatio: number };
+      type LatticePoint = { x: number; y: number; key: number };
+
+      const fontFor = (size: number, weight: number) =>
+        weight + ' ' + size + 'px "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif';
+
+      const fitWordSize = (word: string, size: number, weight: number) => {
+        if (!probeContext) return size;
+        probeContext.font = fontFor(size, weight);
+        const measured = probeContext.measureText(word).width;
+        const maxTextWidth = width * 0.88;
+        return measured > maxTextWidth ? size * (maxTextWidth / measured) : size;
+      };
+
+      const rasterizeWord = (word: string, size: number, weight: number, pixelRatio: number): WordMask | undefined => {
         const mask = document.createElement('canvas');
         mask.width = Math.ceil(width * pixelRatio);
         mask.height = Math.ceil(height * pixelRatio);
         const maskContext = mask.getContext('2d', { willReadFrequently: true });
-
-        if (!maskContext) return [];
-
+        if (!maskContext) return undefined;
         maskContext.scale(pixelRatio, pixelRatio);
-        maskContext.clearRect(0, 0, width, height);
         maskContext.fillStyle = 'white';
         maskContext.textAlign = 'center';
         maskContext.textBaseline = 'alphabetic';
-        maskContext.font = `700 ${fontSize}px "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif`;
-
-        let fittedSize = fontSize;
-        const maxTextWidth = width * 0.88;
-        const measuredWidth = maskContext.measureText(word).width;
-        if (measuredWidth > maxTextWidth) {
-          fittedSize *= maxTextWidth / measuredWidth;
-          maskContext.font = `700 ${fittedSize}px "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif`;
-        }
-
+        maskContext.font = fontFor(size, weight);
         const metrics = maskContext.measureText(word);
         const baseline = (height + metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
         maskContext.fillText(word, width / 2, baseline);
+        return { data: maskContext.getImageData(0, 0, mask.width, mask.height).data, width: mask.width, height: mask.height, pixelRatio };
+      };
 
-        const pixels = maskContext.getImageData(0, 0, mask.width, mask.height).data;
-        const step = Math.max(2, Math.round(3.2 * pixelRatio));
-        const points: Array<{ x: number; y: number; key: number }> = [];
+      const isInk = (mask: WordMask, x: number, y: number, threshold: number) => {
+        const px = Math.min(mask.width - 1, Math.max(0, Math.round(x * mask.pixelRatio)));
+        const py = Math.min(mask.height - 1, Math.max(0, Math.round(y * mask.pixelRatio)));
+        return mask.data[(py * mask.width + px) * 4 + 3] > threshold;
+      };
 
-        for (let y = step >> 1; y < mask.height; y += step) {
-          for (let x = step >> 1; x < mask.width; x += step) {
-            if (pixels[(y * mask.width + x) * 4 + 3] > 72) {
-              const cssX = x / pixelRatio;
-              const cssY = y / pixelRatio;
-              points.push({
-                x: cssX,
-                y: cssY,
-                key: spatialKey(cssX / width, cssY / height),
-              });
-            }
+      const inkArea = (mask: WordMask) => {
+        let count = 0;
+        for (let index = 3; index < mask.data.length; index += 4) if (mask.data[index] > 110) count += 1;
+        return count / (mask.pixelRatio * mask.pixelRatio);
+      };
+
+      const latticePoints = (mask: WordMask, pitch: number) => {
+        const points: LatticePoint[] = [];
+        const rowPitch = pitch * HEX_ROW_RATIO;
+        let row = 0;
+        for (let y = rowPitch / 2; y < height; y += rowPitch, row += 1) {
+          const offset = (row % 2) * (pitch / 2);
+          for (let x = pitch / 2 + offset; x < width; x += pitch) {
+            if (isInk(mask, x, y, 90)) points.push({ x, y, key: spatialKey(x / width, y / height) });
           }
         }
-
-        points.sort((a, b) => a.key - b.key);
         return points;
+      };
+
+      const buildWordPoints = (mask: WordMask, count: number) => {
+        let pitch = Math.sqrt((HEX_DENSITY * inkArea(mask)) / count);
+        let points = latticePoints(mask, pitch);
+        for (let attempt = 0; attempt < 8 && points.length; attempt += 1) {
+          pitch *= Math.sqrt(points.length / count);
+          points = latticePoints(mask, pitch);
+        }
+        if (!points.length) return { points: [] as Array<{ x: number; y: number }>, pitch };
+        points.sort((a, b) => a.key - b.key);
+        const result = new Array<{ x: number; y: number }>(count);
+        let previousSource = -1;
+        for (let index = 0; index < count; index += 1) {
+          const source = Math.floor(((index + 0.5) * points.length) / count);
+          const point = points[source];
+          const repeated = source === previousSource;
+          const noise = ((index * 16807) % 2147483647) / 2147483647 - 0.5;
+          result[index] = repeated ? { x: point.x + noise * pitch * 0.6, y: point.y - noise * pitch * 0.6 } : { x: point.x, y: point.y };
+          previousSource = source;
+        }
+        return { points: result, pitch };
       };
 
       const rebuildShapes = () => {
         const bounds = wordStage.getBoundingClientRect();
         if (!bounds.width || !bounds.height) return;
-
         width = bounds.width;
         height = bounds.height;
         const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(width * pixelRatio);
         canvas.height = Math.round(height * pixelRatio);
         context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-        const fontSize = Math.min(132, width * (inline ? 0.18 : 0.13), height * (inline ? 0.94 : 0.58));
-        const samples = words.map((word) => sampleWord(word, fontSize, pixelRatio));
-        particleCount = Math.min(1800, ...samples.map((sample) => sample.length));
-
-        if (!particleCount) {
-          particleHero.classList.remove('is-ready');
-          return;
-        }
-
-        // Morton-order pairing keeps neighboring samples near each other in both word masks.
-        shapes = samples.map((sample) => {
-          const points = new Array<{ x: number; y: number }>(particleCount);
-          for (let index = 0; index < particleCount; index += 1) {
-            const point = sample[Math.floor((index + 0.5) * sample.length / particleCount)];
-            points[index] = { x: point.x, y: point.y };
-          }
-          return points;
-        });
-
-        context.font = `700 ${fontSize}px "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif`;
+        const baseSize = Math.min(132, width * (inline ? 0.18 : 0.13), height * (inline ? 0.94 : 0.58));
+        const compact = baseSize < 52;
+        const weight = compact ? 800 : 700;
+        opacityLevels = compact ? [0.86, 0.95, 1] : [0.74, 0.9, 1];
+        const fitted = words.map((word) => fitWordSize(word, baseSize, weight));
+        const uniformSize = Math.min(...fitted);
+        const masks = words.map((word, index) => rasterizeWord(word, UNIFORM_WORD_SIZE ? uniformSize : fitted[index], weight, pixelRatio));
+        if (masks.some((mask) => !mask)) { particleCount = 0; particleHero.classList.remove('is-ready'); return; }
+        const readyMasks = masks as WordMask[];
+        const targetPitch = Math.min(3, Math.max(1.7, uniformSize * 0.036));
+        const maxParticles = width < 420 ? 1400 : MAX_PARTICLES;
+        particleCount = Math.min(maxParticles, Math.round((Math.max(...readyMasks.map(inkArea)) * HEX_DENSITY) / (targetPitch * targetPitch)));
+        const built = particleCount ? readyMasks.map((mask) => buildWordPoints(mask, particleCount)) : [];
+        if (!particleCount || built.some((word) => !word.points.length)) { particleCount = 0; particleHero.classList.remove('is-ready'); return; }
+        shapes = built.map((word) => word.points);
+        shapePitch = built.map((word) => word.pitch);
+        context.font = fontFor(uniformSize, weight) "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif`;
         const gradientWidth = inline
           ? width
           : Math.min(width * 0.88, Math.max(...words.map((word) => context.measureText(word).width)));
-        const gradientHeight = inline ? height : fontSize;
+        const gradientHeight = inline ? height : uniformSize;
         const gradientAngle = (100 * Math.PI) / 180;
         const directionX = Math.sin(gradientAngle);
         const directionY = -Math.cos(gradientAngle);
@@ -207,21 +238,23 @@ const { inline = false } = Astro.props;
         particleGradient.addColorStop(1, particleColors[2]);
         particleGroups = [[], [], []];
         highlightIndices = [];
-        particleRadii = new Array(particleCount);
+        radiusVariation = new Array(particleCount);
         driftVectors = new Array(particleCount);
+        const driftScale = Math.min(1, Math.max(0.6, targetPitch / 2.8));
         for (let index = 0; index < particleCount; index += 1) {
           const seed = (index * 16807) % 2147483647;
           const variation = seed / 2147483647;
           const opacityGroup = variation < 0.2 ? 0 : variation < 0.72 ? 1 : 2;
           particleGroups[opacityGroup].push(index);
-          particleRadii[index] = 1.3 + variation * 0.65;
+          radiusVariation[index] = 0.85 + variation * 0.3;
           if (index % 19 === 0) highlightIndices.push(index);
-
           const angle = variation * Math.PI * 2;
-          const magnitude = 1.5 + variation * 2.25;
+          const magnitude = (1.5 + variation * 2.25) * driftScale;
           driftVectors[index] = { x: Math.cos(angle) * magnitude, y: Math.sin(angle) * magnitude };
         }
-
+        particleHero.classList.add('is-ready');
+        drawFrame(phaseElapsed);
+      };
         particleHero.classList.add('is-ready');
         drawFrame(phaseElapsed);
       };
@@ -239,6 +272,7 @@ const { inline = false } = Astro.props;
         const dispersion = Math.sin(rawProgress * Math.PI);
         const source = shapes[fromIndex];
         const destination = shapes[toIndex];
+        const baseRadius = 0.55 * (shapePitch[fromIndex] + (shapePitch[toIndex] - shapePitch[fromIndex]) * progress);
 
         context.globalCompositeOperation = 'screen';
         context.globalAlpha = 0.2;
@@ -249,8 +283,8 @@ const { inline = false } = Astro.props;
           const drift = driftVectors[index];
           const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
           const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
-          context.moveTo(x + 2.9, y);
-          context.arc(x, y, 2.9, 0, Math.PI * 2);
+          context.moveTo(x + baseRadius * 2, y);
+          context.arc(x, y, baseRadius * 2, 0, Math.PI * 2);
         }
         context.fillStyle = particleGradient;
         context.fill();
@@ -267,7 +301,7 @@ const { inline = false } = Astro.props;
             const drift = driftVectors[index];
             const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
             const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
-            const radius = particleRadii[index];
+            const radius = baseRadius * radiusVariation[index];
             context.moveTo(x + radius, y);
             context.arc(x, y, radius, 0, Math.PI * 2);
           }
