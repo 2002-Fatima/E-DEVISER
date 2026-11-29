@@ -1,0 +1,302 @@
+/* ------------------------------------------------------------------
+   Bordered editorial grid
+   A shared exhibition-wall language for the documentary image groups.
+   The one-pixel internal rules create a continuous grid rather than
+   a collection of unrelated rounded cards.
+------------------------------------------------------------------- */
+.our-work-bordered-grid {
+  --work-grid-rule: color-mix(in srgb, var(--brand-navy) 18%, transparent);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1px;
+  padding: 1px;
+  overflow: hidden;
+  border: 1px solid var(--work-grid-rule);
+  background: var(--work-grid-rule);
+}
+
+.our-work-bordered-grid .our-work-image-card,
+.our-work-bordered-grid .our-work-image-card:nth-child(n) {
+  display: flex;
+  min-width: 0;
+  min-height: 100%;
+  grid-column: span 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  padding: clamp(var(--space-3), 1.2vw, var(--space-4));
+  border: 0;
+  border-radius: 0;
+  background: var(--color-white);
+  box-shadow: none;
+  aspect-ratio: auto;
+}
+
+.our-work-bordered-grid .our-work-image-card img,
+.our-work-bordered-grid .our-work-image-card:nth-child(n) img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.22 / 1;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface-soft);
+  object-fit: cover;
+  transition: transform var(--transition-interactive), opacity var(--transition-interactive);
+}
+
+.our-work-bordered-grid .our-work-image-card:hover img {
+  transform: scale(1.018);
+  opacity: .94;
+}
+
+.our-work-bordered-grid .our-work-image-caption {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-1) var(--space-1);
+  color: var(--color-navy);
+  background: transparent;
+}
+
+.our-work-bordered-grid .our-work-image-caption span {
+  max-width: 24ch;
+  color: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+}
+
+.our-work-bordered-grid .our-work-image-caption small {
+  padding-block-start: var(--space-1);
+  color: var(--color-text-subtle);
+  font-size: var(--text-micro);
+  letter-spacing: .1em;
+  line-height: 1.4;
+}
+
+/* Deliberate asymmetry: the first image anchors each chapter. */
+.our-work-initiatives-gallery .our-work-image-card:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.our-work-initiatives-gallery .our-work-image-card:first-child img {
+  flex: 1;
+  min-height: 20rem;
+  aspect-ratio: 1.02 / 1;
+}
+.our-work-initiatives-gallery .our-work-image-card:not(:first-child) {
+  grid-column: span 2;
+}
+.our-work-initiatives-gallery .our-work-image-card:not(:first-child) img {
+  aspect-ratio: 1.22 / 1;
+}
+
+.our-work-partnerships-gallery .our-work-image-card img {
+  aspect-ratio: 1.15 / 1;
+}
+
+.our-work-forum-gallery .our-work-image-card:first-child {
+  grid-column: span 2;
+}
+.our-work-forum-gallery .our-work-image-card:first-child img {
+  aspect-ratio: 1.45 / 1;
+}
+.our-work-forum-gallery .our-work-image-card:nth-child(2) img {
+  aspect-ratio: 1.45 / 1;
+}
+.our-work-forum-gallery .our-work-image-card--document img {
+  padding: var(--space-2);
+  background: var(--color-surface-soft);
+  object-fit: contain;
+}
+
+.our-work-field-gallery .our-work-image-card:first-child {
+  grid-column: span 2;
+}
+.our-work-field-gallery .our-work-image-card:first-child img {
+  aspect-ratio: 1.45 / 1;
+}
+
+.background-atmosphere .our-work-bordered-grid,
+.background-dark .our-work-bordered-grid,
+.background-luminous .our-work-bordered-grid {
+  --work-grid-rule: color-mix(in srgb, var(--brand-teal-light) 18%, transparent);
+}
+.background-atmosphere .our-work-bordered-grid .our-work-image-card,
+.background-dark .our-work-bordered-grid .our-work-image-card,
+.background-luminous .our-work-bordered-grid .our-work-image-card {
+  background: color-mix(in srgb, var(--brand-ink) 88%, transparent);
+}
+.background-atmosphere .our-work-bordered-grid .our-work-image-caption,
+.background-dark .our-work-bordered-grid .our-work-image-caption,
+.background-luminous .our-work-bordered-grid .our-work-image-caption {
+  color: var(--color-text-inverse);
+}
+.background-atmosphere .our-work-bordered-grid .our-work-image-caption small,
+.background-dark .our-work-bordered-grid .our-work-image-caption small,
+.background-luminous .our-work-bordered-grid .our-work-image-caption small {
+  color: var(--color-text-inverse-subtle);
+}
+
+@media (max-width: 62rem) {
+  .our-work-bordered-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .our-work-initiatives-gallery .our-work-image-card:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .our-work-initiatives-gallery .our-work-image-card:not(:first-child) {
+    grid-column: span 1;
+  }
+  .our-work-partnerships-gallery .our-work-image-card:nth-child(n) { grid-column: span 1; }
+  .our-work-forum-gallery .our-work-image-card:first-child { grid-column: span 2; }
+}
+
+@media (max-width: 36rem) {
+  .our-work-bordered-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .our-work-bordered-grid .our-work-image-card,
+  .our-work-bordered-grid .our-work-image-card:nth-child(n) { padding: var(--space-2); }
+  .our-work-initiatives-gallery .our-work-image-card:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .our-work-initiatives-gallery .our-work-image-card:first-child img { min-height: 0; aspect-ratio: 1.4 / 1; }
+  .our-work-forum-gallery .our-work-image-card:first-child,
+  .our-work-field-gallery .our-work-image-card:first-child { grid-column: 1 / -1; }
+  .our-work-bordered-grid .our-work-image-caption {
+    min-height: 4.1rem;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-block-start: var(--space-3);
+  }
+  .our-work-bordered-grid .our-work-image-caption small { text-align: start; }
+}
+
+
+
+/* THE WORK CONTINUES — slow orbital motion, not a decorative spinner.
+   Each ring has its own pace and direction to suggest a living system. */
+.our-work-closing-orbit::after {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: -3px;
+  width: 6px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brand-teal-light);
+  box-shadow: 0 0 12px 2px color-mix(in srgb, var(--brand-teal) 58%, transparent);
+  content: "";
+}
+.our-work-closing-orbit--middle::after {
+  top: 12%;
+  inset-inline-end: 15%;
+  width: 5px;
+  background: var(--brand-teal);
+  box-shadow: 0 0 11px 2px color-mix(in srgb, var(--brand-teal) 50%, transparent);
+}
+.our-work-closing-orbit--inner::after {
+  top: 50%;
+  inset-inline-end: auto;
+  bottom: auto;
+  inset-inline-start: -2px;
+  width: 4px;
+  background: var(--brand-teal-light);
+  box-shadow: 0 0 9px 2px color-mix(in srgb, var(--brand-teal-light) 55%, transparent);
+}
+@keyframes work-orbit-outer {
+  from { transform: rotate(-28deg) scaleY(.76); }
+  to { transform: rotate(332deg) scaleY(.76); }
+}
+@keyframes work-orbit-middle {
+  from { transform: rotate(38deg) scaleY(.82); }
+  to { transform: rotate(-322deg) scaleY(.82); }
+}
+@keyframes work-orbit-inner {
+  from { transform: rotate(-52deg) scaleY(.9); }
+  to { transform: rotate(308deg) scaleY(.9); }
+}
+@keyframes work-core-breathe {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.09); filter: brightness(1.2); }
+}
+@keyframes work-axis-glide {
+  from { opacity: .35; transform: rotate(-35deg) scaleX(.82); }
+  to { opacity: .9; transform: rotate(35deg) scaleX(1.08); }
+}
+
+
+
+/* Our Work page: keep the chapter navigation usable without consuming
+   multiple sticky rows on narrow screens. */
+.our-work-section-nav {
+  min-width: 0;
+}
+.our-work-section-nav .section-nav {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+.our-work-section-nav .section-nav::-webkit-scrollbar {
+  display: none;
+}
+.our-work-section-nav .section-nav-list {
+  width: max-content;
+  min-width: 100%;
+  flex-wrap: nowrap;
+}
+.our-work-section-nav .section-nav a {
+  white-space: nowrap;
+}
+.our-work-volume[id],
+.our-work-content[id] {
+  scroll-margin-top: 10rem;
+}
+@media (max-width: 36rem) {
+  .our-work-section-nav .section-nav {
+    padding-block: var(--space-2);
+  }
+  .our-work-section-nav .section-nav a {
+    min-height: 2.5rem;
+    padding-inline: var(--space-3);
+    font-size: var(--text-sm);
+  }
+}
+
+/* Keep SVG construction states visible and disable only non-essential motion. */
+@media (prefers-reduced-motion: reduce) {
+  .our-work-signature .work-art-idea,
+  .our-work-signature .work-art-flow path,
+  .our-work-signature .work-art-sparkles,
+  .our-work-signature .work-art-orbit,
+  .our-work-image-card img,
+  .our-work-story-card,
+  .our-work-archive-row,
+  .our-work-closing-link span,
+  .our-work-closing-orbit,
+  .our-work-closing-core,
+  .our-work-closing-axis,
+  .our-work-bordered-grid .our-work-image-card img {
+    animation: none;
+    transition: none;
+  }
+
+  .our-work-signature .work-art-flow path,
+  .our-work-signature .build-foundation,
+  .our-work-signature .build-columns,
+  .our-work-signature .build-floor-plates,
+  .our-work-signature .build-facade,
+  .our-work-signature .build-windows,
+  .our-work-signature .build-crown,
+  .our-work-signature .building-construction-glints {
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+
+  .our-work-image-card:hover img,
+  .our-work-bordered-grid .our-work-image-card:hover img {
+    transform: none;
+  }
+}
