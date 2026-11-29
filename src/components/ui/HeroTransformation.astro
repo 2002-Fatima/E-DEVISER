@@ -249,10 +249,10 @@ const { inline = false } = Astro.props;
           const variation = seed / 2147483647;
           const opacityGroup = variation < 0.2 ? 0 : variation < 0.72 ? 1 : 2;
           particleGroups[opacityGroup].push(index);
-          radiusVariation[index] = 0.85 + variation * 0.3;
+          radiusVariation[index] = 0.96 + variation * 0.12;
           if (index % 31 === 0) highlightIndices.push(index);
           const angle = variation * Math.PI * 2;
-          const magnitude = (1.5 + variation * 2.25) * driftScale;
+          const magnitude = (0.75 + variation * 1.0) * driftScale;
           driftVectors[index] = { x: Math.cos(angle) * magnitude, y: Math.sin(angle) * magnitude };
         }
         particleHero.classList.add('is-ready');
@@ -272,7 +272,7 @@ const { inline = false } = Astro.props;
         const dispersion = Math.sin(rawProgress * Math.PI);
         const source = shapes[fromIndex];
         const destination = shapes[toIndex];
-        const baseRadius = 0.55 * (shapePitch[fromIndex] + (shapePitch[toIndex] - shapePitch[fromIndex]) * progress);
+        const baseRadius = 0.64 * (shapePitch[fromIndex] + (shapePitch[toIndex] - shapePitch[fromIndex]) * progress);
 
         if (inlinePunctuation) {
           const fromWidth = context.measureText(words[fromIndex]).width;
