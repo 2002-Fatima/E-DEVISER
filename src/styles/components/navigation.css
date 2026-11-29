@@ -674,3 +674,203 @@ body:has(.home-hero) .header-inner {
   .breadcrumbs li { font-size: var(--text-micro); }
   .breadcrumbs li:last-child span { min-height: 1.7rem; padding-inline: var(--space-2); }
 }
+
+
+/* Footer finish: a calmer editorial grid with a focused brand CTA. */
+.site-footer {
+  isolation: isolate;
+  padding-block: clamp(var(--space-14), 7vw, var(--space-20)) var(--space-5);
+  background:
+    radial-gradient(
+      ellipse at 88% 10%,
+      color-mix(in srgb, var(--brand-blue) 16%, transparent),
+      transparent 34%
+    ),
+    var(--gradient-dark-atmosphere);
+}
+
+.site-footer::after {
+  position: absolute;
+  inset-block-start: -8rem;
+  inset-inline-end: -8rem;
+  z-index: -1;
+  width: min(32rem, 60vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--brand-teal) 10%, transparent),
+    transparent 68%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.site-footer .footer-layout,
+.site-footer .footer-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-layout {
+  grid-template-columns:
+    minmax(15rem, 1.45fr)
+    repeat(2, minmax(8rem, 0.72fr))
+    minmax(12rem, 0.9fr);
+  align-items: start;
+  column-gap: clamp(var(--space-6), 4vw, var(--space-12));
+  row-gap: var(--space-8);
+}
+
+.footer-brand {
+  max-width: 26rem;
+  padding-inline-end: var(--space-4);
+}
+
+.footer-brand .brand-logo,
+.brand-footer .brand-logo {
+  width: clamp(4.75rem, 6vw, 5.75rem);
+}
+
+.brand-footer {
+  gap: var(--space-3);
+}
+
+.brand-footer .brand-word {
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-tight);
+}
+
+.footer-brand > p {
+  max-width: 36ch;
+  margin-block-start: var(--space-4);
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-sm);
+  line-height: 1.75;
+}
+
+.footer-nav,
+.footer-contact {
+  padding-block-start: var(--space-2);
+}
+
+.footer-nav h2,
+.footer-contact h2 {
+  margin-block-end: var(--space-5);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.footer-links {
+  gap: var(--space-3);
+}
+
+.footer-links a {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
+  color: var(--color-text-inverse-muted);
+  transition:
+    color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard);
+}
+
+.footer-links a:hover {
+  color: var(--brand-teal-light);
+  transform: translateX(var(--space-1));
+}
+
+.footer-contact {
+  min-height: 100%;
+  padding-inline-start: clamp(var(--space-4), 2.5vw, var(--space-8));
+  border-inline-start: var(--border-width) solid var(--color-border-inverse);
+}
+
+.footer-contact h2 {
+  margin-block-end: var(--space-4);
+}
+
+.footer-contact .btn-primary {
+  min-height: 2.75rem;
+  padding-inline: var(--space-5);
+  box-shadow: var(--shadow-glow);
+}
+
+.footer-contact .btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  box-shadow: var(--shadow-glow-teal-md);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-start: clamp(var(--space-10), 5vw, var(--space-14));
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-width) solid var(--color-border-inverse);
+}
+
+.footer-bottom p {
+  line-height: 1.5;
+}
+
+@media (max-width: 56.25rem) {
+  .footer-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
+    row-gap: var(--space-10);
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: 42rem;
+    padding-inline-end: 0;
+  }
+
+  .footer-contact {
+    min-height: 0;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .footer-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .footer-brand,
+  .footer-mission {
+    grid-column: auto;
+  }
+
+  .footer-nav,
+  .footer-contact {
+    padding-block-start: 0;
+  }
+
+  .footer-nav h2,
+  .footer-contact h2 {
+    margin-block-end: var(--space-3);
+  }
+
+  .footer-contact .btn {
+    width: 100%;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    margin-block-start: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-links a {
+    transition: none;
+  }
+  .footer-links a:hover {
+    transform: none;
+  }
+}
