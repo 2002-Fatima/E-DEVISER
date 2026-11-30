@@ -70,17 +70,19 @@ const { inline = false } = Astro.props;
         rootStyles.getPropertyValue('--color-brand-middle').trim(),
         rootStyles.getPropertyValue('--color-brand-end').trim(),
       ];
-      const transitionDuration = 2100;
-      const holdDuration = 1650;
+      const transitionDuration = 2300;
+      const holdDuration = 1900;
       const cycleDuration = transitionDuration + holdDuration;
       let shapes: Array<Array<{ x: number; y: number }>> = [];
+      let wordUnderlays: HTMLCanvasElement[] = [];
       let particleCount = 0;
       let particleGroups: number[][] = [[], [], []];
-      let highlightIndices: number[] = [];
       let particleRadii: number[] = [];
       let driftVectors: Array<{ x: number; y: number }> = [];
+      let particlePositionsX = new Float32Array(0);
+      let particlePositionsY = new Float32Array(0);
       let particleGradient: CanvasGradient | undefined;
-      const opacityLevels = [0.74, 0.9, 1];
+      const opacityLevels = [0.46, 0.68, 0.88];
       let width = 0;
       let height = 0;
       let phaseElapsed = 0;
@@ -111,7 +113,7 @@ const { inline = false } = Astro.props;
         mask.height = Math.ceil(height * pixelRatio);
         const maskContext = mask.getContext('2d', { willReadFrequently: true });
 
-        if (!maskContext) return [];
+        if (!maskContext) return { points: [], mask };
 
         maskContext.scale(pixelRatio, pixelRatio);
         maskContext.clearRect(0, 0, width, height);
@@ -133,41 +135,57 @@ const { inline = false } = Astro.props;
         maskContext.fillText(word, width / 2, baseline);
 
         const pixels = maskContext.getImageData(0, 0, mask.width, mask.height).data;
-        // A staggered hexagonal sampling grid covers narrow stems and curved counters
-        // more evenly than a square grid while keeping the original circular dot rendering.
-        const step = Math.max(2, Math.round(2.2 * pixelRatio));
+        // A staggered grid with a small alpha-neighbourhood check preserves narrow
+        // stems and curved counters while preventing antialiasing holes.
+        const step = Math.max(2, Math.round((inline ? 2.1 : 2.2) * pixelRatio));
         const points: Array<{ x: number; y: number; key: number }> = [];
         let row = 0;
 
         for (let y = step >> 1; y < mask.height; y += step, row += 1) {
           const rowOffset = row % 2 === 0 ? 0 : step / 2;
           for (let x = (step >> 1) + rowOffset; x < mask.width; x += step) {
-            if (pixels[(y * mask.width + x) * 4 + 3] > 72) {
+            let isInk = pixels[(y * mask.width + x) * 4 + 3] > 28;
+            if (!isInk) {
+              const radius = pixelRatio;
+              for (let offsetY = -radius; !isInk && offsetY <= radius; offsetY += 1) {
+                for (let offsetX = -radius; offsetX <= radius; offsetX += 1) {
+                  const sampleX = Math.max(0, Math.min(mask.width - 1, x + offsetX));
+                  const sampleY = Math.max(0, Math.min(mask.height - 1, y + offsetY));
+                  if (pixels[(sampleY * mask.width + sampleX) * 4 + 3] > 28) {
+                    isInk = true;
+                    break;
+                  }
+                }
+              }
+            }
+            if (isInk) {
               const cssX = x / pixelRatio;
               const cssY = y / pixelRatio;
+              const jitterX = Math.sin(x * 12.9898 + y * 78.233) * 0.45;
+              const jitterY = Math.sin(x * 39.346 + y * 11.135) * 0.45;
               points.push({
-                x: cssX,
-                y: cssY,
-                key: spatialKey(cssX / width, cssY / height),
+                x: cssX + jitterX,
+                y: cssY + jitterY,
+                key: spatialKey((cssX + jitterX) / width, (cssY + jitterY) / height),
               });
             }
           }
         }
 
         points.sort((a, b) => a.key - b.key);
-        return points;
+        return { points, mask };
       };
 
-      // Thin denser word masks without creating local holes: distribute the shared
-      // particle budget across occupied spatial tiles before taking second points
-      // from any tile. Particle appearance and drawing remain unchanged.
+      // Distribute a shared particle budget across the whole word before
+      // sampling additional crystals from dense regions.
       const balanceSamples = (
         sample: Array<{ x: number; y: number; key: number }>,
         count: number,
       ) => {
-        if (sample.length <= count) return sample;
+        const sortedBySpace = [...sample].sort((a, b) => a.key - b.key);
+        if (sample.length <= count) return sortedBySpace;
 
-        const tileSize = 10;
+        const tileSize = 6;
         const columns = Math.max(1, Math.ceil(width / tileSize));
         const buckets = new Map<number, Array<{ x: number; y: number; key: number }>>();
 
@@ -198,7 +216,11 @@ const { inline = false } = Astro.props;
           if (!added) break;
         }
 
-        return balanced;
+        return balanced.sort((a, b) => {
+          const keyA = spatialKey(a.x / width, a.y / height);
+          const keyB = spatialKey(b.x / width, b.y / height);
+          return keyA - keyB;
+        });
       };
 
       const rebuildShapes = () => {
@@ -212,9 +234,11 @@ const { inline = false } = Astro.props;
         canvas.height = Math.round(height * pixelRatio);
         context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-        const fontSize = Math.min(132, width * (inline ? 0.18 : 0.13), height * (inline ? 0.94 : 0.58));
+        const fontSize =
+          Math.min(132, width * (inline ? 0.18 : 0.13), height * (inline ? 0.94 : 0.58)) * 0.92;
         const samples = words.map((word) => sampleWord(word, fontSize, pixelRatio));
-        particleCount = Math.min(2400, ...samples.map((sample) => sample.length));
+        const targetParticleCount = inline ? 3800 : 5200;
+        particleCount = Math.min(targetParticleCount, ...samples.map((sample) => sample.points.length));
 
         if (!particleCount) {
           particleHero.classList.remove('is-ready');
@@ -224,7 +248,7 @@ const { inline = false } = Astro.props;
         // Keep the same particle count for every morph state, but thin each word
         // spatially so dense regions cannot consume the budget and leave other
         // letter areas visibly under-sampled.
-        shapes = samples.map((sample) => balanceSamples(sample, particleCount));
+        shapes = samples.map((sample) => balanceSamples(sample.points, particleCount));
 
         context.font = `700 ${fontSize}px "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif`;
         const gradientWidth = inline
@@ -248,20 +272,42 @@ const { inline = false } = Astro.props;
         particleGradient.addColorStop(0, particleColors[0]);
         particleGradient.addColorStop(0.48, particleColors[1]);
         particleGradient.addColorStop(1, particleColors[2]);
+        wordUnderlays = samples.map(({ mask }) => {
+          const underlay = document.createElement('canvas');
+          underlay.width = mask.width;
+          underlay.height = mask.height;
+          const underlayContext = underlay.getContext('2d');
+
+          if (!underlayContext) return mask;
+
+          underlayContext.drawImage(mask, 0, 0);
+          underlayContext.globalCompositeOperation = 'source-in';
+          const underlayGradient = underlayContext.createLinearGradient(
+            (centerX - directionX * halfLength) * pixelRatio,
+            (centerY - directionY * halfLength) * pixelRatio,
+            (centerX + directionX * halfLength) * pixelRatio,
+            (centerY + directionY * halfLength) * pixelRatio,
+          );
+          underlayGradient.addColorStop(0, particleColors[0]);
+          underlayGradient.addColorStop(0.48, particleColors[1]);
+          underlayGradient.addColorStop(1, particleColors[2]);
+          underlayContext.fillStyle = underlayGradient;
+          underlayContext.fillRect(0, 0, underlay.width, underlay.height);
+          return underlay;
+        });
         particleGroups = [[], [], []];
-        highlightIndices = [];
         particleRadii = new Array(particleCount);
         driftVectors = new Array(particleCount);
+        particlePositionsX = new Float32Array(particleCount);
+        particlePositionsY = new Float32Array(particleCount);
         for (let index = 0; index < particleCount; index += 1) {
           const seed = (index * 16807) % 2147483647;
           const variation = seed / 2147483647;
           const opacityGroup = variation < 0.2 ? 0 : variation < 0.72 ? 1 : 2;
           particleGroups[opacityGroup].push(index);
-          particleRadii[index] = 1.55 + variation * 0.6;
-          if (index % 17 === 0) highlightIndices.push(index);
-
+          particleRadii[index] = 1.8 + variation * 0.48;
           const angle = variation * Math.PI * 2;
-          const magnitude = 0.65 + variation * 1.15;
+          const magnitude = 1.1 + variation * 1.8;
           driftVectors[index] = { x: Math.cos(angle) * magnitude, y: Math.sin(angle) * magnitude };
         }
 
@@ -280,29 +326,43 @@ const { inline = false } = Astro.props;
         const rawProgress = Math.min(1, stageTime / transitionDuration);
         const progress = rawProgress * rawProgress * (3 - 2 * rawProgress);
         const dispersion = Math.sin(rawProgress * Math.PI);
+        const sourceUnderlayProgress = Math.min(1, progress / 0.3);
+        const destinationUnderlayProgress = Math.max(0, Math.min(1, (progress - 0.7) / 0.3));
+        const sourceUnderlayFade =
+          1 - sourceUnderlayProgress * sourceUnderlayProgress * (3 - 2 * sourceUnderlayProgress);
+        const destinationUnderlayFade =
+          destinationUnderlayProgress *
+          destinationUnderlayProgress *
+          (3 - 2 * destinationUnderlayProgress);
         const source = shapes[fromIndex];
         const destination = shapes[toIndex];
+        const flowCenterX = width * 0.54;
+        const flowCenterY = height * 0.5;
 
-        // Restrained bloom gives a small number of particles a soft pearl-like
-        // presence without washing out the underlying brand gradient.
-        context.globalCompositeOperation = 'screen';
-        context.globalAlpha = 0.2;
-        context.beginPath();
-        for (const index of highlightIndices) {
+        for (let index = 0; index < particleCount; index += 1) {
           const start = source[index];
           const end = destination[index];
           const drift = driftVectors[index];
-          const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
-          const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
-          context.moveTo(x + 3.2, y);
-          context.arc(x, y, 3.2, 0, Math.PI * 2);
+          const direction = index % 7 === 0 ? -1 : 1;
+          const radialX = (start.x - flowCenterX) / width;
+          const radialY = (start.y - flowCenterY) / height;
+          const orbitalX = -radialY * 6.5 * direction;
+          const orbitalY = radialX * 6.5 * direction;
+          particlePositionsX[index] =
+            start.x + (end.x - start.x) * progress + (drift.x + orbitalX) * dispersion;
+          particlePositionsY[index] =
+            start.y + (end.y - start.y) * progress + (drift.y + orbitalY) * dispersion;
         }
-        context.fillStyle = particleGradient;
-        context.fill();
 
-        // Render each particle as a tiny cut crystal: an eight-sided body with
-        // two visible facets. The silhouette stays compact so the word remains
-        // typographic rather than turning into a field of large decorative gems.
+        context.globalCompositeOperation = 'source-over';
+        context.globalAlpha = sourceUnderlayFade;
+        context.drawImage(wordUnderlays[fromIndex], 0, 0, width, height);
+        context.globalAlpha = destinationUnderlayFade;
+        context.drawImage(wordUnderlays[toIndex], 0, 0, width, height);
+
+        // Render each particle as a tiny cut crystal: a six-sided body with
+        // restrained light and color facets. Keep the silhouette compact so
+        // the word remains typographic rather than reading as decoration.
         for (let groupIndex = 0; groupIndex < particleGroups.length; groupIndex += 1) {
           const particles = particleGroups[groupIndex];
           if (!particles.length) continue;
@@ -312,21 +372,26 @@ const { inline = false } = Astro.props;
           context.fillStyle = particleGradient;
           context.beginPath();
           for (const index of particles) {
-            const start = source[index];
-            const end = destination[index];
-            const drift = driftVectors[index];
-            const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
-            const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
+            const x = particlePositionsX[index];
+            const y = particlePositionsY[index];
             const radius = particleRadii[index];
-            const cut = radius * 0.58;
-            context.moveTo(x, y - radius);
-            context.lineTo(x + cut, y - cut);
-            context.lineTo(x + radius, y);
-            context.lineTo(x + cut, y + cut);
-            context.lineTo(x, y + radius);
-            context.lineTo(x - cut, y + cut);
-            context.lineTo(x - radius, y);
-            context.lineTo(x - cut, y - cut);
+            const facet = radius * 0.5;
+            const halfHeight = radius * 0.866;
+            if (index % 2 === 0) {
+              context.moveTo(x - radius, y);
+              context.lineTo(x - facet, y - halfHeight);
+              context.lineTo(x + facet, y - halfHeight);
+              context.lineTo(x + radius, y);
+              context.lineTo(x + facet, y + halfHeight);
+              context.lineTo(x - facet, y + halfHeight);
+            } else {
+              context.moveTo(x, y - radius);
+              context.lineTo(x + halfHeight, y - facet);
+              context.lineTo(x + halfHeight, y + facet);
+              context.lineTo(x, y + radius);
+              context.lineTo(x - halfHeight, y + facet);
+              context.lineTo(x - halfHeight, y - facet);
+            }
             context.closePath();
           }
           context.fill();
@@ -334,22 +399,25 @@ const { inline = false } = Astro.props;
           // The upper-left facet is a visible but restrained specular reflection.
           // Alternate it to create depth without making every particle glitter.
           context.globalCompositeOperation = 'screen';
-          context.globalAlpha = opacityLevels[groupIndex] * 0.34;
+          context.globalAlpha = opacityLevels[groupIndex] * 0.72;
           context.fillStyle = particleHighlight;
           context.beginPath();
           for (const index of particles) {
-            if (index % 2 !== 0) continue;
-            const start = source[index];
-            const end = destination[index];
-            const drift = driftVectors[index];
-            const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
-            const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
+            if (index % 3 !== 0) continue;
+            const x = particlePositionsX[index];
+            const y = particlePositionsY[index];
             const radius = particleRadii[index];
-            const cut = radius * 0.58;
-            context.moveTo(x, y - radius);
-            context.lineTo(x - cut, y - cut);
-            context.lineTo(x, y);
-            context.lineTo(x + cut, y - cut);
+            const facet = radius * 0.5;
+            const halfHeight = radius * 0.866;
+            if (index % 2 === 0) {
+              context.moveTo(x - facet, y - halfHeight);
+              context.lineTo(x + facet, y - halfHeight);
+              context.lineTo(x, y);
+            } else {
+              context.moveTo(x, y - radius);
+              context.lineTo(x - halfHeight, y - facet);
+              context.lineTo(x, y);
+            }
             context.closePath();
           }
           context.fill();
@@ -357,26 +425,47 @@ const { inline = false } = Astro.props;
           // A small teal-side facet adds a cut-glass cue while staying inside
           // the approved brand palette.
           context.globalCompositeOperation = 'multiply';
-          context.globalAlpha = opacityLevels[groupIndex] * 0.14;
+          context.globalAlpha = opacityLevels[groupIndex] * 0.36;
           context.fillStyle = particleColors[1];
           context.beginPath();
           for (const index of particles) {
-            if (index % 2 !== 0) continue;
-            const start = source[index];
-            const end = destination[index];
-            const drift = driftVectors[index];
-            const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
-            const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
+            if (index % 3 !== 0) continue;
+            const x = particlePositionsX[index];
+            const y = particlePositionsY[index];
             const radius = particleRadii[index];
-            const cut = radius * 0.58;
-            context.moveTo(x + cut, y - cut);
-            context.lineTo(x + radius, y);
-            context.lineTo(x + cut, y + cut);
-            context.lineTo(x, y);
+            const facet = radius * 0.5;
+            const halfHeight = radius * 0.866;
+            if (index % 2 === 0) {
+              context.moveTo(x + facet, y - halfHeight);
+              context.lineTo(x + radius, y);
+              context.lineTo(x + facet, y + halfHeight);
+              context.lineTo(x, y);
+            } else {
+              context.moveTo(x + halfHeight, y - facet);
+              context.lineTo(x + halfHeight, y + facet);
+              context.lineTo(x, y);
+            }
             context.closePath();
           }
           context.fill();
         }
+        const shimmerProgress = (elapsed % 7600) / 7600;
+        const shimmerCenterX = width * (-0.3 + shimmerProgress * 1.6);
+        const shimmer = context.createLinearGradient(
+          shimmerCenterX - width * 0.18,
+          0,
+          shimmerCenterX + width * 0.18,
+          height,
+        );
+        shimmer.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        shimmer.addColorStop(0.35, particleColors[1]);
+        shimmer.addColorStop(0.5, particleColors[2]);
+        shimmer.addColorStop(0.65, particleColors[1]);
+        shimmer.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        context.globalCompositeOperation = 'source-atop';
+        context.globalAlpha = 0.11 + ((Math.sin(elapsed * 0.00145) + 1) / 2) * 0.08;
+        context.fillStyle = shimmer;
+        context.fillRect(0, 0, width, height);
         context.globalAlpha = 1;
         context.globalCompositeOperation = 'source-over';
       };
