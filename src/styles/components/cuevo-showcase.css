@@ -211,3 +211,90 @@
     opacity: 1;
   }
 }
+
+
+/* Learning intelligence field: quiet, connected knowledge signals behind the product. */
+.home-cuevo-section::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 14% 18%, color-mix(in srgb, var(--brand-blue-light) 42%, transparent), transparent 34%),
+    radial-gradient(ellipse at 88% 76%, color-mix(in srgb, var(--brand-teal) 13%, transparent), transparent 31%);
+  opacity: 0.72;
+}
+
+.home-cuevo-visual {
+  position: relative;
+  isolation: isolate;
+}
+
+.cuevo-learning-field {
+  position: absolute;
+  z-index: -1;
+  inset: -11% -9% -12%;
+  width: 118%;
+  height: 123%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0.54;
+}
+
+.cuevo-field-network {
+  fill: none;
+  stroke: url(#cuevo-field-gradient);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+  opacity: 0.62;
+}
+
+.cuevo-field-points circle {
+  fill: var(--brand-teal);
+  opacity: 0.58;
+}
+
+.cuevo-field-points circle:nth-child(3n) {
+  fill: var(--brand-blue);
+  opacity: 0.42;
+}
+
+.cuevo-field-points .cuevo-field-halo {
+  fill: none;
+  stroke: var(--brand-teal);
+  stroke-width: 1;
+  opacity: 0.22;
+}
+
+.cuevo-field-points .cuevo-field-signal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cuevo-field-breathe 5.5s var(--ease-standard) infinite;
+}
+
+@keyframes cuevo-field-breathe {
+  0%, 100% { opacity: 0.32; transform: scale(0.82); }
+  50% { opacity: 0.9; transform: scale(1.5); }
+}
+
+@media (max-width: 48rem) {
+  .cuevo-learning-field {
+    inset: -7% -8%;
+    width: 116%;
+    height: 114%;
+    opacity: 0.34;
+  }
+
+  .home-cuevo-section::after {
+    opacity: 0.48;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuevo-field-points .cuevo-field-signal {
+    animation: none;
+    opacity: 0.62;
+  }
+}
