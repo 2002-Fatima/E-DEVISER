@@ -157,6 +157,49 @@ const { inline = false } = Astro.props;
         return points;
       };
 
+      // Thin denser word masks without creating local holes: distribute the shared
+      // particle budget across occupied spatial tiles before taking second points
+      // from any tile. Particle appearance and drawing remain unchanged.
+      const balanceSamples = (
+        sample: Array<{ x: number; y: number; key: number }>,
+        count: number,
+      ) => {
+        if (sample.length <= count) return sample;
+
+        const tileSize = 10;
+        const columns = Math.max(1, Math.ceil(width / tileSize));
+        const buckets = new Map<number, Array<{ x: number; y: number; key: number }>>();
+
+        for (const point of sample) {
+          const column = Math.min(columns - 1, Math.floor(point.x / tileSize));
+          const row = Math.floor(point.y / tileSize);
+          const bucketKey = row * columns + column;
+          const bucket = buckets.get(bucketKey);
+          if (bucket) bucket.push(point);
+          else buckets.set(bucketKey, [point]);
+        }
+
+        const orderedBuckets = [...buckets.entries()]
+          .sort(([keyA], [keyB]) => keyA - keyB)
+          .map(([, points]) => points);
+        const balanced: Array<{ x: number; y: number }> = [];
+
+        for (let depth = 0; balanced.length < count; depth += 1) {
+          let added = false;
+          for (const bucket of orderedBuckets) {
+            if (depth < bucket.length) {
+              const point = bucket[depth];
+              balanced.push({ x: point.x, y: point.y });
+              added = true;
+              if (balanced.length === count) break;
+            }
+          }
+          if (!added) break;
+        }
+
+        return balanced;
+      };
+
       const rebuildShapes = () => {
         const bounds = wordStage.getBoundingClientRect();
         if (!bounds.width || !bounds.height) return;
@@ -177,15 +220,10 @@ const { inline = false } = Astro.props;
           return;
         }
 
-        // Morton-order pairing keeps neighboring samples near each other in both word masks.
-        shapes = samples.map((sample) => {
-          const points = new Array<{ x: number; y: number }>(particleCount);
-          for (let index = 0; index < particleCount; index += 1) {
-            const point = sample[Math.floor((index + 0.5) * sample.length / particleCount)];
-            points[index] = { x: point.x, y: point.y };
-          }
-          return points;
-        });
+        // Keep the same particle count for every morph state, but thin each word
+        // spatially so dense regions cannot consume the budget and leave other
+        // letter areas visibly under-sampled.
+        shapes = samples.map((sample) => balanceSamples(sample, particleCount));
 
         context.font = `700 ${fontSize}px "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif`;
         const gradientWidth = inline
