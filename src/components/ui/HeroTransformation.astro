@@ -257,8 +257,8 @@ const { inline = false } = Astro.props;
           const variation = seed / 2147483647;
           const opacityGroup = variation < 0.2 ? 0 : variation < 0.72 ? 1 : 2;
           particleGroups[opacityGroup].push(index);
-          particleRadii[index] = 1.35 + variation * 0.5;
-          if (index % 29 === 0) highlightIndices.push(index);
+          particleRadii[index] = 1.55 + variation * 0.6;
+          if (index % 17 === 0) highlightIndices.push(index);
 
           const angle = variation * Math.PI * 2;
           const magnitude = 0.65 + variation * 1.15;
@@ -286,7 +286,7 @@ const { inline = false } = Astro.props;
         // Restrained bloom gives a small number of particles a soft pearl-like
         // presence without washing out the underlying brand gradient.
         context.globalCompositeOperation = 'screen';
-        context.globalAlpha = 0.13;
+        context.globalAlpha = 0.2;
         context.beginPath();
         for (const index of highlightIndices) {
           const start = source[index];
@@ -294,14 +294,15 @@ const { inline = false } = Astro.props;
           const drift = driftVectors[index];
           const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
           const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
-          context.moveTo(x + 2.5, y);
-          context.arc(x, y, 2.5, 0, Math.PI * 2);
+          context.moveTo(x + 3.2, y);
+          context.arc(x, y, 3.2, 0, Math.PI * 2);
         }
         context.fillStyle = particleGradient;
         context.fill();
 
-        // Each particle is a tiny beveled lozenge: still rendered in the exact
-        // existing blue-to-teal brand gradient, with a restrained upper facet.
+        // Render each particle as a tiny cut crystal: an eight-sided body with
+        // two visible facets. The silhouette stays compact so the word remains
+        // typographic rather than turning into a field of large decorative gems.
         for (let groupIndex = 0; groupIndex < particleGroups.length; groupIndex += 1) {
           const particles = particleGroups[groupIndex];
           if (!particles.length) continue;
@@ -317,34 +318,61 @@ const { inline = false } = Astro.props;
             const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
             const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
             const radius = particleRadii[index];
-            const halfWidth = radius * 0.72;
-            context.moveTo(x, y - radius * 1.12);
-            context.lineTo(x + halfWidth, y - radius * 0.2);
-            context.quadraticCurveTo(x + halfWidth * 1.12, y, x + halfWidth, y + radius * 0.2);
-            context.lineTo(x, y + radius * 1.12);
-            context.lineTo(x - halfWidth, y + radius * 0.2);
-            context.quadraticCurveTo(x - halfWidth * 1.12, y, x - halfWidth, y - radius * 0.2);
+            const cut = radius * 0.58;
+            context.moveTo(x, y - radius);
+            context.lineTo(x + cut, y - cut);
+            context.lineTo(x + radius, y);
+            context.lineTo(x + cut, y + cut);
+            context.lineTo(x, y + radius);
+            context.lineTo(x - cut, y + cut);
+            context.lineTo(x - radius, y);
+            context.lineTo(x - cut, y - cut);
             context.closePath();
           }
           context.fill();
 
-          // A tiny, translucent top facet catches light like a polished bead.
+          // The upper-left facet is a visible but restrained specular reflection.
+          // Alternate it to create depth without making every particle glitter.
           context.globalCompositeOperation = 'screen';
-          context.globalAlpha = opacityLevels[groupIndex] * 0.19;
+          context.globalAlpha = opacityLevels[groupIndex] * 0.34;
           context.fillStyle = particleHighlight;
           context.beginPath();
           for (const index of particles) {
-            if (index % 3 !== 0) continue;
+            if (index % 2 !== 0) continue;
             const start = source[index];
             const end = destination[index];
             const drift = driftVectors[index];
             const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
             const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
             const radius = particleRadii[index];
-            context.moveTo(x, y - radius * 0.78);
-            context.lineTo(x + radius * 0.42, y - radius * 0.12);
-            context.lineTo(x, y - radius * 0.02);
-            context.lineTo(x - radius * 0.42, y - radius * 0.12);
+            const cut = radius * 0.58;
+            context.moveTo(x, y - radius);
+            context.lineTo(x - cut, y - cut);
+            context.lineTo(x, y);
+            context.lineTo(x + cut, y - cut);
+            context.closePath();
+          }
+          context.fill();
+
+          // A small teal-side facet adds a cut-glass cue while staying inside
+          // the approved brand palette.
+          context.globalCompositeOperation = 'multiply';
+          context.globalAlpha = opacityLevels[groupIndex] * 0.14;
+          context.fillStyle = particleColors[1];
+          context.beginPath();
+          for (const index of particles) {
+            if (index % 2 !== 0) continue;
+            const start = source[index];
+            const end = destination[index];
+            const drift = driftVectors[index];
+            const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
+            const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
+            const radius = particleRadii[index];
+            const cut = radius * 0.58;
+            context.moveTo(x + cut, y - cut);
+            context.lineTo(x + radius, y);
+            context.lineTo(x + cut, y + cut);
+            context.lineTo(x, y);
             context.closePath();
           }
           context.fill();
