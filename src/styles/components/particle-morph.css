@@ -39,7 +39,7 @@
 
 .particle-word-stage--inline {
   display: inline-grid;
-  width: 6.2em;
+  width: 5.7em;
   height: 1.08em;
   margin-inline-end: 0.015em;
   vertical-align: -0.07em;
@@ -81,8 +81,7 @@
 .particle-word-stage--inline .particle-word-fallback {
   inset: 0;
   display: grid;
-  justify-items: start;
-  text-align: start;
+  place-items: center;
   background-image: var(--gradient-brand-text);
   background-clip: text;
   color: var(--brand-blue);
