@@ -4,12 +4,10 @@ import Container from '../ui/Container.astro';
 import Badge from '../ui/Badge.astro';
 import Divider from '../ui/Divider.astro';
 import Button from '../ui/Button.astro';
-import LearningPattern from '../ui/LearningPattern.astro';
 import { site } from '../../content/site';
 ---
 
 <SectionWrapper background="learning" class="home-cuevo-section">
-  <LearningPattern variant="section" density="medium" tone="light" />
   <section aria-labelledby="home-cuevo-title">
     <Container width="wide" class="home-cuevo-layout">
       <div class="home-cuevo-copy cuevo-story-copy">
@@ -80,16 +78,40 @@ import { site } from '../../content/site';
           </div>
         </div>
 
-        <div class="cuevo-foundations" role="tablist" aria-label="CUEVO foundations" data-cuevo-tabs>
-          <button class="cuevo-foundation" type="button" role="tab" id="cuevo-tab-outcomes" aria-selected="true" aria-controls="cuevo-dashboard-stage" tabindex="0" data-cuevo-tab="outcomes">
+        <div class="cuevo-foundations" role="tablist" aria-label="CUEVO foundations" data-cuevo-tabs data-outcome-map>
+          <svg class="cuevo-outcome-map" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="cuevo-outcome-gradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="var(--brand-blue)" />
+                <stop offset="100%" stop-color="var(--brand-teal)" />
+              </linearGradient>
+            </defs>
+            <g class="outcome-map-desktop">
+              <path class="outcome-map-track" d="M166 50 C280 50 380 50 500 50 S720 50 834 50" />
+              <path class="outcome-map-progress connection--one" pathLength="1000" d="M166 50 C280 50 380 50 500 50" />
+              <path class="outcome-map-progress connection--two" pathLength="1000" d="M500 50 C620 50 720 50 834 50" />
+              <circle class="outcome-map-node node--one" cx="166" cy="50" r="8" />
+              <circle class="outcome-map-node node--two" cx="500" cy="50" r="8" />
+              <circle class="outcome-map-node node--agentic" cx="834" cy="50" r="8" />
+            </g>
+          </svg>
+          <svg class="cuevo-outcome-map cuevo-outcome-map--mobile" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="outcome-map-track" d="M50 50 C50 95 50 105 50 150 S50 205 50 250" />
+            <path class="outcome-map-progress connection--one" pathLength="1000" d="M50 50 C50 95 50 105 50 150" />
+            <path class="outcome-map-progress connection--two" pathLength="1000" d="M50 150 C50 195 50 205 50 250" />
+            <circle class="outcome-map-node node--one" cx="50" cy="50" r="8" />
+            <circle class="outcome-map-node node--two" cx="50" cy="150" r="8" />
+            <circle class="outcome-map-node node--agentic" cx="50" cy="250" r="8" />
+          </svg>
+          <button class="cuevo-foundation" type="button" role="tab" id="cuevo-tab-outcomes" aria-selected="true" aria-controls="cuevo-dashboard-stage" tabindex="0" data-cuevo-tab="outcomes" data-outcome-node="1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 7-7m-4 0h4v4"/></svg>
             <strong>Outcome-based education</strong>
           </button>
-          <button class="cuevo-foundation" type="button" role="tab" id="cuevo-tab-gamification" aria-selected="false" aria-controls="cuevo-dashboard-stage" tabindex="-1" data-cuevo-tab="gamification">
+          <button class="cuevo-foundation" type="button" role="tab" id="cuevo-tab-gamification" aria-selected="false" aria-controls="cuevo-dashboard-stage" tabindex="-1" data-cuevo-tab="gamification" data-outcome-node="2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9z"/></svg>
             <strong>Meaningful gamification</strong>
           </button>
-          <button class="cuevo-foundation" type="button" role="tab" id="cuevo-tab-agentic" aria-selected="false" aria-controls="cuevo-dashboard-stage" tabindex="-1" data-cuevo-tab="agentic">
+          <button class="cuevo-foundation" type="button" role="tab" id="cuevo-tab-agentic" aria-selected="false" aria-controls="cuevo-dashboard-stage" tabindex="-1" data-cuevo-tab="agentic" data-outcome-node="3">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
             <strong>Agentic AI</strong>
           </button>
@@ -139,6 +161,33 @@ import { site } from '../../content/site';
             const updateMotion = () => { if (image) image.style.transition = motion.matches ? 'none' : ''; };
             updateMotion();
             motion.addEventListener('change', updateMotion);
+          });
+
+          const outcomeMaps = document.querySelectorAll<HTMLElement>('[data-outcome-map]');
+          outcomeMaps.forEach((map) => {
+            const nodes = Array.from(map.querySelectorAll<HTMLElement>('[data-outcome-node]'));
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reducedMotion || !('IntersectionObserver' in window)) {
+              map.classList.add('is-visible');
+              nodes.forEach((node) => node.classList.add('is-unlocked'));
+              return;
+            }
+            const nodeObserver = new IntersectionObserver((entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-unlocked');
+                  observer.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.45 });
+            nodes.forEach((node) => nodeObserver.observe(node));
+            const mapObserver = new IntersectionObserver(([entry], observer) => {
+              if (entry.isIntersecting) {
+                map.classList.add('is-visible');
+                observer.disconnect();
+              }
+            }, { threshold: 0.2 });
+            mapObserver.observe(map);
           });
         </script>
       </div>
