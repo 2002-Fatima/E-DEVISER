@@ -132,11 +132,15 @@ const { inline = false } = Astro.props;
         maskContext.fillText(word, width / 2, baseline);
 
         const pixels = maskContext.getImageData(0, 0, mask.width, mask.height).data;
-        const step = Math.max(2, Math.round(2.8 * pixelRatio));
+        // A staggered hexagonal sampling grid covers narrow stems and curved counters
+        // more evenly than a square grid while keeping the original circular dot rendering.
+        const step = Math.max(2, Math.round(2.2 * pixelRatio));
         const points: Array<{ x: number; y: number; key: number }> = [];
+        let row = 0;
 
-        for (let y = step >> 1; y < mask.height; y += step) {
-          for (let x = step >> 1; x < mask.width; x += step) {
+        for (let y = step >> 1; y < mask.height; y += step, row += 1) {
+          const rowOffset = row % 2 === 0 ? 0 : step / 2;
+          for (let x = (step >> 1) + rowOffset; x < mask.width; x += step) {
             if (pixels[(y * mask.width + x) * 4 + 3] > 72) {
               const cssX = x / pixelRatio;
               const cssY = y / pixelRatio;
@@ -166,7 +170,7 @@ const { inline = false } = Astro.props;
 
         const fontSize = Math.min(132, width * (inline ? 0.18 : 0.13), height * (inline ? 0.94 : 0.58));
         const samples = words.map((word) => sampleWord(word, fontSize, pixelRatio));
-        particleCount = Math.min(2200, ...samples.map((sample) => sample.length));
+        particleCount = Math.min(2400, ...samples.map((sample) => sample.length));
 
         if (!particleCount) {
           particleHero.classList.remove('is-ready');
