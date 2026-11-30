@@ -272,7 +272,7 @@ const { inline = false } = Astro.props;
         const dispersion = Math.sin(rawProgress * Math.PI);
         const source = shapes[fromIndex];
         const destination = shapes[toIndex];
-        const baseRadius = 0.64 * (shapePitch[fromIndex] + (shapePitch[toIndex] - shapePitch[fromIndex]) * progress);
+        const baseRadius = 0.72 * (shapePitch[fromIndex] + (shapePitch[toIndex] - shapePitch[fromIndex]) * progress);
 
         if (inlinePunctuation) {
           const fromWidth = context.measureText(words[fromIndex]).width;
@@ -290,8 +290,12 @@ const { inline = false } = Astro.props;
           const drift = driftVectors[index];
           const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
           const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
-          context.moveTo(x + baseRadius * 2, y);
-          context.arc(x, y, baseRadius * 2, 0, Math.PI * 2);
+          const radius = baseRadius * 1.65;
+          context.moveTo(x, y - radius);
+          context.lineTo(x + radius, y);
+          context.lineTo(x, y + radius);
+          context.lineTo(x - radius, y);
+          context.closePath();
         }
         context.fillStyle = particleGradient;
         context.fill();
@@ -309,8 +313,11 @@ const { inline = false } = Astro.props;
             const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
             const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
             const radius = baseRadius * radiusVariation[index];
-            context.moveTo(x + radius, y);
-            context.arc(x, y, radius, 0, Math.PI * 2);
+            context.moveTo(x, y - radius);
+            context.lineTo(x + radius, y);
+            context.lineTo(x, y + radius);
+            context.lineTo(x - radius, y);
+            context.closePath();
           }
           context.fillStyle = particleGradient;
           context.fill();
