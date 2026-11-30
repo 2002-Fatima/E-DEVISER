@@ -334,6 +334,7 @@ const { inline = false } = Astro.props;
           context.fillStyle = particleHighlight;
           context.beginPath();
           for (const index of particles) {
+            if (index % 3 !== 0) continue;
             const start = source[index];
             const end = destination[index];
             const drift = driftVectors[index];
