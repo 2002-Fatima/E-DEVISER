@@ -69,8 +69,8 @@ const { inline = false } = Astro.props;
         rootStyles.getPropertyValue('--color-brand-middle').trim(),
         rootStyles.getPropertyValue('--color-brand-end').trim(),
       ];
-      const transitionDuration = 1800;
-      const holdDuration = 1500;
+      const transitionDuration = 2100;
+      const holdDuration = 1650;
       const cycleDuration = transitionDuration + holdDuration;
       let shapes: Array<Array<{ x: number; y: number }>> = [];
       let particleCount = 0;
@@ -256,11 +256,11 @@ const { inline = false } = Astro.props;
           const variation = seed / 2147483647;
           const opacityGroup = variation < 0.2 ? 0 : variation < 0.72 ? 1 : 2;
           particleGroups[opacityGroup].push(index);
-          particleRadii[index] = 1.3 + variation * 0.65;
-          if (index % 19 === 0) highlightIndices.push(index);
+          particleRadii[index] = 1.35 + variation * 0.5;
+          if (index % 29 === 0) highlightIndices.push(index);
 
           const angle = variation * Math.PI * 2;
-          const magnitude = 1.5 + variation * 2.25;
+          const magnitude = 0.65 + variation * 1.15;
           driftVectors[index] = { x: Math.cos(angle) * magnitude, y: Math.sin(angle) * magnitude };
         }
 
@@ -282,8 +282,10 @@ const { inline = false } = Astro.props;
         const source = shapes[fromIndex];
         const destination = shapes[toIndex];
 
+        // Restrained bloom gives a small number of particles a soft pearl-like
+        // presence without washing out the underlying brand gradient.
         context.globalCompositeOperation = 'screen';
-        context.globalAlpha = 0.2;
+        context.globalAlpha = 0.13;
         context.beginPath();
         for (const index of highlightIndices) {
           const start = source[index];
@@ -291,17 +293,21 @@ const { inline = false } = Astro.props;
           const drift = driftVectors[index];
           const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
           const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
-          context.moveTo(x + 2.9, y);
-          context.arc(x, y, 2.9, 0, Math.PI * 2);
+          context.moveTo(x + 2.5, y);
+          context.arc(x, y, 2.5, 0, Math.PI * 2);
         }
         context.fillStyle = particleGradient;
         context.fill();
 
+        // Each particle is a tiny beveled lozenge: still rendered in the exact
+        // existing blue-to-teal brand gradient, with a restrained upper facet.
         for (let groupIndex = 0; groupIndex < particleGroups.length; groupIndex += 1) {
           const particles = particleGroups[groupIndex];
           if (!particles.length) continue;
 
+          context.globalCompositeOperation = 'source-over';
           context.globalAlpha = opacityLevels[groupIndex];
+          context.fillStyle = particleGradient;
           context.beginPath();
           for (const index of particles) {
             const start = source[index];
@@ -310,10 +316,35 @@ const { inline = false } = Astro.props;
             const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
             const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
             const radius = particleRadii[index];
-            context.moveTo(x + radius, y);
-            context.arc(x, y, radius, 0, Math.PI * 2);
+            const halfWidth = radius * 0.72;
+            context.moveTo(x, y - radius * 1.12);
+            context.lineTo(x + halfWidth, y - radius * 0.2);
+            context.quadraticCurveTo(x + halfWidth * 1.12, y, x + halfWidth, y + radius * 0.2);
+            context.lineTo(x, y + radius * 1.12);
+            context.lineTo(x - halfWidth, y + radius * 0.2);
+            context.quadraticCurveTo(x - halfWidth * 1.12, y, x - halfWidth, y - radius * 0.2);
+            context.closePath();
           }
-          context.fillStyle = particleGradient;
+          context.fill();
+
+          // A tiny, translucent top facet catches light like a polished bead.
+          context.globalCompositeOperation = 'screen';
+          context.globalAlpha = opacityLevels[groupIndex] * 0.19;
+          context.fillStyle = 'rgba(255, 255, 255, 0.9)';
+          context.beginPath();
+          for (const index of particles) {
+            const start = source[index];
+            const end = destination[index];
+            const drift = driftVectors[index];
+            const x = start.x + (end.x - start.x) * progress + drift.x * dispersion;
+            const y = start.y + (end.y - start.y) * progress + drift.y * dispersion;
+            const radius = particleRadii[index];
+            context.moveTo(x, y - radius * 0.78);
+            context.lineTo(x + radius * 0.42, y - radius * 0.12);
+            context.lineTo(x, y - radius * 0.02);
+            context.lineTo(x - radius * 0.42, y - radius * 0.12);
+            context.closePath();
+          }
           context.fill();
         }
         context.globalAlpha = 1;
