@@ -39,3 +39,171 @@
 @media(max-width:48rem){.home-cuevo-layout{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}.home-cuevo-copy,.home-cuevo-visual{grid-column:1;grid-row:auto}.home-cuevo-copy{max-width:44rem}.cuevo-product-stage{width:100%;aspect-ratio:3/2}.cuevo-device--tablet{inset-inline-start:-1%;inset-block-end:-8%;width:25%}.cuevo-device--phone{inset-inline-end:-1%;inset-block-end:-7%;width:16%}.cuevo-foundations{gap:2px}.cuevo-foundation{min-height:4.5rem;padding:var(--space-2) var(--space-1)}.cuevo-foundation strong{font-size:var(--text-xs)}}
 @media(max-width:30rem){.cuevo-stage-note{display:none}.cuevo-story-copy h2{font-size:var(--text-hero-mobile)}.cuevo-story-action{align-items:flex-start;flex-direction:column;gap:var(--space-3)}.cuevo-device{display:none}.cuevo-foundation{min-height:4.25rem}.cuevo-foundation strong{font-size:var(--text-xs)}}
 @media(prefers-reduced-motion:reduce){.cuevo-dashboard img,.cuevo-foundation{transition:none}}
+
+
+/* CUEVO outcome map: the background expresses connected learning outcomes. */
+.home-cuevo-section::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--brand-blue-light) 52%, transparent) 0.8px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.42;
+}
+
+.cuevo-foundations {
+  position: relative;
+  isolation: isolate;
+  min-height: 5.5rem;
+}
+
+.cuevo-outcome-map {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cuevo-outcome-map--mobile {
+  display: none;
+}
+
+.outcome-map-track,
+.outcome-map-progress {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.outcome-map-track {
+  stroke: color-mix(in srgb, var(--brand-blue-light) 78%, transparent);
+  stroke-width: 2;
+}
+
+.outcome-map-progress {
+  stroke: url(#cuevo-outcome-gradient);
+  stroke-width: 2.5;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 1.25s var(--ease-enter), stroke-width var(--transition-interactive);
+}
+
+.cuevo-foundations.is-visible .outcome-map-progress {
+  stroke-dashoffset: 0;
+}
+
+.outcome-map-node {
+  fill: var(--brand-white);
+  stroke: var(--brand-blue);
+  stroke-width: 2.5;
+  opacity: 0.48;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity var(--transition-interactive), transform var(--transition-interactive), stroke var(--transition-interactive);
+}
+
+.outcome-map-node.node--two {
+  stroke: var(--brand-teal);
+}
+
+.outcome-map-node.node--agentic {
+  stroke: var(--brand-teal);
+}
+
+.cuevo-foundations:has([data-outcome-node="1"].is-unlocked) .node--one,
+.cuevo-foundations:has([data-outcome-node="2"].is-unlocked) .node--two,
+.cuevo-foundations:has([data-outcome-node="3"].is-unlocked) .node--agentic {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.cuevo-foundations.is-visible .node--agentic {
+  animation: cuevo-agentic-signal 3.8s var(--ease-standard) infinite;
+}
+
+.cuevo-foundation {
+  position: relative;
+  z-index: 1;
+  transition: background var(--transition-interactive), border-color var(--transition-interactive), box-shadow var(--transition-interactive), transform var(--transition-interactive);
+}
+
+.cuevo-foundation.is-unlocked {
+  animation: cuevo-outcome-unlock 520ms var(--ease-enter) both;
+}
+
+.cuevo-foundation:hover,
+.cuevo-foundation:focus-visible {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--brand-blue) 32%, transparent);
+  background: var(--brand-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.cuevo-foundations:has([data-outcome-node="1"]:hover, [data-outcome-node="1"]:focus-visible) .connection--one,
+.cuevo-foundations:has([data-outcome-node="2"]:hover, [data-outcome-node="2"]:focus-visible) .connection--one,
+.cuevo-foundations:has([data-outcome-node="2"]:hover, [data-outcome-node="2"]:focus-visible) .connection--two,
+.cuevo-foundations:has([data-outcome-node="3"]:hover, [data-outcome-node="3"]:focus-visible) .connection--two {
+  stroke-width: 4;
+}
+
+.cuevo-foundations:has([data-outcome-node="1"]:hover, [data-outcome-node="1"]:focus-visible) .node--one,
+.cuevo-foundations:has([data-outcome-node="2"]:hover, [data-outcome-node="2"]:focus-visible) .node--two,
+.cuevo-foundations:has([data-outcome-node="3"]:hover, [data-outcome-node="3"]:focus-visible) .node--agentic {
+  opacity: 1;
+  transform: scale(1.28);
+}
+
+@keyframes cuevo-outcome-unlock {
+  0% { opacity: 0.72; transform: scale(0.97); }
+  65% { opacity: 1; transform: scale(1.025); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes cuevo-agentic-signal {
+  0%, 100% { opacity: 0.78; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+
+@media (max-width: 48rem) {
+  .cuevo-foundations {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    min-height: 13.5rem;
+    padding: var(--space-1);
+  }
+
+  .cuevo-outcome-map { display: none; }
+  .cuevo-outcome-map--mobile { display: block; }
+
+  .cuevo-foundation {
+    min-height: 4.16rem;
+    justify-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outcome-map-progress,
+  .outcome-map-node,
+  .cuevo-foundation {
+    transition: none;
+  }
+
+  .cuevo-foundations.is-visible .node--agentic,
+  .cuevo-foundation.is-unlocked {
+    animation: none;
+  }
+
+  .outcome-map-progress {
+    stroke-dashoffset: 0;
+  }
+
+  .outcome-map-node {
+    opacity: 1;
+  }
+}
