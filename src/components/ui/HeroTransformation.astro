@@ -64,6 +64,7 @@ const { inline = false } = Astro.props;
     if (canvas && fallback && wordStage && context && (inline || toggle)) {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const rootStyles = getComputedStyle(document.documentElement);
+      const particleHighlight = rootStyles.getPropertyValue('--color-white').trim();
       const particleColors = [
         rootStyles.getPropertyValue('--color-brand-start').trim(),
         rootStyles.getPropertyValue('--color-brand-middle').trim(),
@@ -330,7 +331,7 @@ const { inline = false } = Astro.props;
           // A tiny, translucent top facet catches light like a polished bead.
           context.globalCompositeOperation = 'screen';
           context.globalAlpha = opacityLevels[groupIndex] * 0.19;
-          context.fillStyle = 'rgba(255, 255, 255, 0.9)';
+          context.fillStyle = particleHighlight;
           context.beginPath();
           for (const index of particles) {
             const start = source[index];
