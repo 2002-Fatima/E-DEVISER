@@ -74,6 +74,10 @@
   display: none;
 }
 
+.cuevo-outcome-map--mobile .outcome-map-progress {
+  stroke: url(#cuevo-outcome-gradient-mobile);
+}
+
 .outcome-map-track,
 .outcome-map-progress {
   fill: none;
