@@ -1,7 +1,6 @@
 ---
 import SectionWrapper from '../ui/SectionWrapper.astro';
 import Container from '../ui/Container.astro';
-import Button from '../ui/Button.astro';
 import { founderVideo } from '../../content/site';
 ---
 
@@ -33,31 +32,49 @@ import { founderVideo } from '../../content/site';
           </div>
 
           <div class="home-founder-editorial-panel">
-            <div class="home-founder-editorial-meta">
-              <span class="home-founder-editorial-mark" aria-hidden="true">E / D</span>
-              <p class="home-founder-editorial-kicker">A MESSAGE FROM OUR FOUNDER</p>
-              <span class="home-founder-editorial-index" aria-hidden="true">01 / 01</span>
+            <div class="home-founder-cover-art" aria-hidden="true">
+              <span class="home-founder-cover-orbit home-founder-cover-orbit-one"></span>
+              <span class="home-founder-cover-orbit home-founder-cover-orbit-two"></span>
+              <span class="home-founder-cover-orbit home-founder-cover-orbit-three"></span>
+              <span class="home-founder-cover-core"></span>
+              <span class="home-founder-cover-line"></span>
+              <span class="home-founder-cover-mark">E</span>
             </div>
-            <span class="home-founder-editorial-rule" aria-hidden="true"></span>
+
+            <div class="home-founder-cover-topline">
+              <span class="home-founder-cover-masthead">E / DEVISER</span>
+              <span class="home-founder-cover-issue">FOUNDER&apos;S NOTE · 01</span>
+            </div>
+
+            <div class="home-founder-cover-kicker">
+              <span>A MESSAGE FROM OUR FOUNDER</span>
+              <span class="home-founder-cover-rule" aria-hidden="true"></span>
+              <span>THE VISION</span>
+            </div>
+
             <blockquote class="home-founder-quote">
               <p>
                 We believe the hardest problems
                 <span class="home-founder-quote-accent">deserve better intelligence.</span>
               </p>
             </blockquote>
+
+            <div class="home-founder-cover-bottom">
+              <div class="home-founder-cover-identity">
+                <strong>Bilal Bin Talib</strong>
+                <span>Founder &amp; CEO, E Deviser</span>
+              </div>
+              <div class="home-founder-cover-action">
+                <span class="home-founder-cover-note">THE THINKING BEHIND E DEVISER</span>
+                <a class="home-founder-cover-link" href="/company/">
+                  <span>MEET E DEVISER</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
-
-        <figcaption class="home-founder-editorial-caption">
-          <span>Bilal Bin Talib</span>
-          <span>Founder &amp; CEO, E Deviser</span>
-        </figcaption>
       </figure>
-
-      <div class="home-founder-editorial-footer">
-        <span class="home-founder-editorial-note">THE THINKING BEHIND E DEVISER</span>
-        <Button href="/company/" label="Meet E Deviser" variant="outline" />
-      </div>
     </Container>
   </section>
 </SectionWrapper>
@@ -77,7 +94,7 @@ import { founderVideo } from '../../content/site';
 
   .home-founder-eyebrow {
     margin: 0;
-    color: var(--brand-teal);
+    color: var(--text-on-light-link);
   }
 
   .home-founder-editorial-heading h2 {
@@ -98,18 +115,19 @@ import { founderVideo } from '../../content/site';
 
   .home-founder-editorial-frame {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
-    aspect-ratio: 16 / 9;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.28fr);
+    min-height: 36rem;
     overflow: hidden;
-    border: var(--border-width) solid var(--color-border);
+    border: var(--border-width) solid var(--color-border-inverse-strong);
     border-radius: var(--radius-lg);
     background: var(--color-surface-night);
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-card-dark);
   }
 
   .home-founder-editorial-portrait {
     position: relative;
     min-width: 0;
+    min-height: 100%;
     overflow: hidden;
     background: var(--color-surface-soft);
   }
@@ -128,65 +146,178 @@ import { founderVideo } from '../../content/site';
     display: flex;
     min-width: 0;
     flex-direction: column;
-    align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-8);
-    padding: var(--space-10);
+    isolation: isolate;
     overflow: hidden;
+    padding: clamp(var(--space-6), 3.2vw, var(--space-10));
     color: var(--color-white);
     background: var(--gradient-media-placeholder);
   }
 
-  .home-founder-editorial-mark,
-  .home-founder-editorial-index,
-  .home-founder-editorial-kicker,
-  .home-founder-editorial-note {
-    font-family: var(--font-mono);
-    font-size: var(--text-eyebrow);
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
+  .home-founder-cover-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 76% 30%, color-mix(in srgb, var(--brand-teal) 16%, transparent), transparent 34%),
+      radial-gradient(ellipse at 20% 78%, color-mix(in srgb, var(--brand-blue) 12%, transparent), transparent 42%);
   }
 
-  .home-founder-editorial-meta {
+  .home-founder-cover-art::before,
+  .home-founder-cover-art::after {
+    position: absolute;
+    border: var(--border-width) solid color-mix(in srgb, var(--brand-teal-light) 22%, transparent);
+    border-radius: 50%;
+    content: "";
+  }
+
+  .home-founder-cover-art::before {
+    inset: 4% -22% 28% 38%;
+    transform: rotate(-28deg);
+    box-shadow: 0 0 42px color-mix(in srgb, var(--brand-teal) 9%, transparent);
+  }
+
+  .home-founder-cover-art::after {
+    inset: 12% -10% 38% 48%;
+    border-color: color-mix(in srgb, var(--brand-teal-light) 16%, transparent);
+    transform: rotate(34deg);
+  }
+
+  .home-founder-cover-orbit {
+    position: absolute;
+    top: 27%;
+    inset-inline-start: 76%;
+    display: block;
+    width: min(21rem, 58%);
+    aspect-ratio: 1;
+    border: var(--border-width) solid color-mix(in srgb, var(--brand-teal-light) 34%, transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .home-founder-cover-orbit-one {
+    box-shadow:
+      0 0 32px color-mix(in srgb, var(--brand-teal) 12%, transparent),
+      inset 0 0 32px color-mix(in srgb, var(--brand-teal) 8%, transparent);
+  }
+
+  .home-founder-cover-orbit-two {
+    width: min(15rem, 42%);
+    border-color: color-mix(in srgb, var(--brand-teal-light) 23%, transparent);
+    transform: translate(-50%, -50%) rotate(54deg) scaleX(1.45);
+  }
+
+  .home-founder-cover-orbit-three {
+    width: min(10rem, 28%);
+    border-color: color-mix(in srgb, var(--brand-teal-light) 18%, transparent);
+    transform: translate(-50%, -50%) rotate(-42deg) scaleX(1.7);
+  }
+
+  .home-founder-cover-core {
+    position: absolute;
+    top: 27%;
+    inset-inline-start: 76%;
+    width: clamp(2.5rem, 6vw, 4.5rem);
+    aspect-ratio: 1;
+    border: var(--border-width) solid color-mix(in srgb, var(--brand-teal-light) 72%, transparent);
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--brand-teal-light) 88%, transparent) 0%, color-mix(in srgb, var(--brand-teal) 30%, transparent) 24%, transparent 72%);
+    box-shadow: var(--shadow-glow-teal-md);
+    transform: translate(-50%, -50%);
+  }
+
+  .home-founder-cover-line {
+    position: absolute;
+    top: 2%;
+    inset-inline-end: 15%;
+    width: var(--border-width);
+    height: 52%;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--brand-teal-light) 38%, transparent), transparent);
+    transform: rotate(29deg);
+  }
+
+  .home-founder-cover-mark {
+    position: absolute;
+    top: 27%;
+    inset-inline-start: 76%;
+    color: color-mix(in srgb, var(--brand-teal-light) 12%, transparent);
+    font-family: var(--font-display);
+    font-size: var(--text-artwork-display);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+    line-height: 1;
+    transform: translate(-54%, -54%);
+  }
+
+  .home-founder-cover-topline,
+  .home-founder-cover-bottom {
+    position: relative;
+    z-index: var(--z-base);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    width: 100%;
   }
 
-  .home-founder-editorial-mark {
-    color: var(--brand-teal-light);
-    font-size: var(--text-sm);
+  .home-founder-cover-topline {
+    color: var(--color-text-inverse);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-wide);
+    line-height: var(--leading-body);
+  }
+
+  .home-founder-cover-masthead {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
     font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
   }
 
-  .home-founder-editorial-kicker {
-    margin: 0;
-    color: var(--brand-teal-light);
+  .home-founder-cover-issue {
+    color: var(--text-on-dark-muted);
+    text-align: end;
   }
 
-  .home-founder-editorial-rule {
-    width: var(--space-12);
+  .home-founder-cover-kicker {
+    position: relative;
+    z-index: var(--z-base);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--text-on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .home-founder-cover-rule {
+    width: clamp(var(--space-6), 5vw, var(--space-12));
     height: var(--border-width);
-    background: var(--brand-teal-light);
+    background: var(--text-on-dark-accent);
+    box-shadow: var(--shadow-glow-teal-sm);
   }
 
   .home-founder-quote {
     position: relative;
     z-index: var(--z-base);
-    max-width: var(--container-narrow);
-    margin: 0;
+    max-width: 17ch;
+    margin: auto 0;
+    padding-block: var(--space-8);
   }
 
   .home-founder-quote p {
     color: var(--color-white);
     font-family: var(--font-display);
-    font-size: var(--text-h2);
+    font-size: var(--text-h1);
     font-weight: var(--weight-medium);
     letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-h2);
+    line-height: var(--leading-h1);
     text-wrap: balance;
+    text-shadow: var(--shadow-card-dark);
   }
 
   .home-founder-quote-accent {
@@ -199,41 +330,80 @@ import { founderVideo } from '../../content/site';
     font-weight: var(--weight-bold);
   }
 
-  .home-founder-editorial-index {
-    color: var(--color-text-inverse-muted);
+  .home-founder-cover-bottom {
+    align-items: flex-end;
+    padding-block-start: var(--space-5);
+    border-block-start: var(--border-width) solid color-mix(in srgb, var(--brand-teal-light) 22%, transparent);
   }
 
-  @supports not (background-clip: text) {
-    .home-founder-quote-accent {
-      color: var(--brand-teal-light);
-      -webkit-text-fill-color: currentColor;
-    }
+  .home-founder-cover-identity,
+  .home-founder-cover-action {
+    display: grid;
+    gap: var(--space-2);
   }
 
-  .home-founder-editorial-caption {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding-block: var(--space-4);
-    border-block-end: var(--border-width) solid var(--color-border);
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-
-  .home-founder-editorial-caption span:first-child {
-    color: var(--color-navy);
+  .home-founder-cover-identity strong {
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
     font-weight: var(--weight-semibold);
   }
 
-  .home-founder-editorial-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-6);
+  .home-founder-cover-identity span,
+  .home-founder-cover-note {
+    color: var(--text-on-dark-muted);
+    font-size: var(--text-sm);
   }
 
-  .home-founder-editorial-note {
-    color: var(--color-text-muted);
+  .home-founder-cover-action {
+    justify-items: end;
+    text-align: end;
+  }
+
+  .home-founder-cover-note {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .home-founder-cover-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block-end: var(--space-2);
+    border-block-end: var(--border-width) solid color-mix(in srgb, var(--brand-teal-light) 72%, transparent);
+    color: var(--color-white);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-wide);
+    text-decoration: none;
+    transition: color var(--transition-interactive), gap var(--transition-interactive);
+  }
+
+  .home-founder-cover-link span:last-child {
+    color: var(--text-on-dark-accent);
+    font-size: var(--text-base);
+  }
+
+  .home-founder-cover-link:hover {
+    gap: var(--space-4);
+    color: var(--text-on-dark-accent);
+  }
+
+  .home-founder-editorial a:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-inverse);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  @media (max-width: 64rem) {
+    .home-founder-editorial-frame {
+      min-height: 34rem;
+      grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    }
+
+    .home-founder-quote p {
+      font-size: var(--text-h2);
+    }
   }
 
   @media (max-width: 48rem) {
@@ -242,51 +412,77 @@ import { founderVideo } from '../../content/site';
     }
 
     .home-founder-editorial-frame {
-      aspect-ratio: auto;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-
-    .home-founder-editorial-portrait {
-      min-height: var(--space-40);
-    }
-
-    .home-founder-photo,
-    .home-founder-video {
-      min-height: var(--space-40);
-    }
-
-    .home-founder-editorial-panel {
-      padding: var(--space-6);
-    }
-
-    .home-founder-quote p {
-      font-size: var(--text-h3);
-    }
-  }
-
-  @media (max-width: 40rem) {
-    .home-founder-editorial-frame {
+      min-height: 0;
       grid-template-columns: 1fr;
     }
 
     .home-founder-editorial-portrait {
-      height: var(--space-40);
-      min-height: 0;
+      min-height: 24rem;
     }
 
     .home-founder-photo,
     .home-founder-video {
-      min-height: 0;
+      min-height: 24rem;
     }
 
     .home-founder-editorial-panel {
-      min-height: var(--space-32);
+      min-height: 34rem;
+      padding: var(--space-7);
     }
 
-    .home-founder-editorial-footer,
-    .home-founder-editorial-caption {
+    .home-founder-cover-orbit,
+    .home-founder-cover-core,
+    .home-founder-cover-mark {
+      top: 24%;
+    }
+
+    .home-founder-cover-kicker {
+      margin-block-start: var(--space-8);
+    }
+
+    .home-founder-quote {
+      padding-block: var(--space-6);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .home-founder-editorial-panel {
+      min-height: 36rem;
+      padding: var(--space-5);
+    }
+
+    .home-founder-cover-topline {
+      align-items: flex-start;
+    }
+
+    .home-founder-cover-issue {
+      max-width: 12ch;
+    }
+
+    .home-founder-cover-kicker {
+      flex-wrap: wrap;
+      row-gap: var(--space-2);
+    }
+
+    .home-founder-quote p {
+      font-size: var(--text-h2);
+    }
+
+    .home-founder-cover-bottom {
       align-items: flex-start;
       flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .home-founder-cover-action {
+      justify-items: start;
+      text-align: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-founder-cover-link {
+      transition: none;
     }
   }
 </style>
