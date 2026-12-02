@@ -2,37 +2,277 @@
 import SectionWrapper from '../ui/SectionWrapper.astro';
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
-import { founderVideo, founderPlaceholder } from '../../content/site';
+import { founderVideo } from '../../content/site';
 ---
+
 <SectionWrapper background="light" class="home-founder-section">
   <section aria-labelledby="home-founder-title">
-    <Container width="wide" class="home-founder-layout">
-      <div class="home-founder-copy">
+    <Container width="wide" class="home-founder-editorial">
+      <header class="home-founder-editorial-heading">
         <p class="eyebrow">FOUNDER INTRODUCTION</p>
-        <h2 id="home-founder-title">Why we&apos;re building E Deviser</h2>
-        <blockquote class="home-founder-quote">
-          <p aria-label="We believe the hardest problems deserve better intelligence.">
-            <span class="home-founder-word">We</span><span class="home-founder-word">believe</span><span class="home-founder-word">the</span><span class="home-founder-word">hardest</span><span class="home-founder-word">problems</span><span class="home-founder-word">deserve</span><span class="home-founder-word home-founder-word--accent">better intelligence.</span>
-          </p>
-        </blockquote>
-        <Button href="/company/" label="Meet E Deviser" variant="outline" />
-      </div>
-      <figure class="home-founder-media">
-        <div class:list={['home-founder-media-frame', !founderVideo && founderPlaceholder === 'brand' && 'is-brand-placeholder']}>
-          <span class="home-founder-media-index" aria-hidden="true">E / D</span>
-          {founderVideo ? (
-            <div class="home-founder-video-wrap">
+        <div class="home-founder-editorial-intro">
+          <h2 id="home-founder-title">Why we&apos;re building E Deviser</h2>
+          <blockquote class="home-founder-quote">
+            <p aria-label="We believe the hardest problems deserve better intelligence.">
+              <span class="home-founder-word">We</span><span class="home-founder-word">believe</span><span class="home-founder-word">the</span><span class="home-founder-word">hardest</span><span class="home-founder-word">problems</span><span class="home-founder-word">deserve</span><span class="home-founder-word home-founder-word--accent">better intelligence.</span>
+            </p>
+          </blockquote>
+        </div>
+      </header>
+
+      <figure class="home-founder-editorial-media">
+        <div class="home-founder-editorial-frame">
+          <div class="home-founder-editorial-portrait">
+            {founderVideo ? (
               <video class="home-founder-video" controls playsinline preload="none" poster={founderVideo.poster} aria-label="Founder introduction video">
                 <source src={founderVideo.src} type="video/mp4" />
                 {founderVideo.captions && <track kind="captions" src={founderVideo.captions} srcLang="en" label="English" default />}
               </video>
-              {founderVideo.transcript && <a class="home-founder-transcript" href={founderVideo.transcript}>Read transcript</a>}
-            </div>
-          ) : founderPlaceholder === 'photo' ? (
-            <img class="home-founder-photo" src="/media/university-speaking.webp" alt="A speaker presenting at an event" width="960" height="960" loading="lazy" decoding="async" />
-          ) : null}
+            ) : (
+              <img
+                class="home-founder-photo"
+                src="https://edeviser.com/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-19-at-6.53.47-PM-768x825.jpeg"
+                alt="Bilal Bin Talib, Founder and CEO of E Deviser"
+                width="768"
+                height="825"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+          </div>
+          <div class="home-founder-editorial-panel">
+            <span class="home-founder-editorial-mark" aria-hidden="true">E / D</span>
+            <p class="home-founder-editorial-kicker">A MESSAGE FROM OUR FOUNDER</p>
+            <span class="home-founder-editorial-rule" aria-hidden="true"></span>
+            <p class="home-founder-editorial-status">Founder film<br />in preparation</p>
+            <span class="home-founder-editorial-index" aria-hidden="true">01 — E DEVISER</span>
+          </div>
         </div>
+        <figcaption class="home-founder-editorial-caption">
+          <span>Bilal Bin Talib</span>
+          <span>Founder &amp; CEO, E Deviser</span>
+        </figcaption>
       </figure>
+
+      <div class="home-founder-editorial-footer">
+        <span class="home-founder-editorial-note">THE THINKING BEHIND E DEVISER</span>
+        <Button href="/company/" label="Meet E Deviser" variant="outline" />
+      </div>
     </Container>
   </section>
 </SectionWrapper>
+
+<style>
+  .home-founder-editorial {
+    display: grid;
+    gap: clamp(var(--space-8), 5vw, var(--space-12));
+  }
+
+  .home-founder-editorial-heading {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .home-founder-editorial-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: end;
+    gap: clamp(var(--space-8), 8vw, var(--space-20));
+  }
+
+  .home-founder-editorial-intro h2 {
+    max-width: 12ch;
+    color: var(--color-navy);
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-h2), 5vw, var(--text-display-sm));
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+  }
+
+  .home-founder-quote {
+    max-width: 38rem;
+    margin: 0;
+    padding-inline-start: clamp(var(--space-5), 3vw, var(--space-8));
+    border-inline-start: 2px solid var(--brand-teal);
+  }
+
+  .home-founder-quote p {
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-xl), 2.5vw, var(--text-h3));
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-snug);
+  }
+
+  .home-founder-editorial-media {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .home-founder-editorial-frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+    min-height: clamp(21rem, 42vw, 37rem);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-night);
+  }
+
+  .home-founder-editorial-portrait {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-surface-muted);
+  }
+
+  .home-founder-photo,
+  .home-founder-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: clamp(21rem, 42vw, 37rem);
+    object-fit: cover;
+    object-position: center 22%;
+  }
+
+  .home-founder-editorial-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding: clamp(var(--space-6), 5vw, var(--space-12));
+    overflow: hidden;
+    color: var(--color-white);
+    background:
+      radial-gradient(ellipse at 88% 12%, color-mix(in srgb, var(--brand-teal) 19%, transparent), transparent 48%),
+      linear-gradient(135deg, var(--color-surface-night-raised), var(--color-surface-night));
+  }
+
+  .home-founder-editorial-panel::after {
+    position: absolute;
+    inset: auto -12% -48% 24%;
+    width: 85%;
+    aspect-ratio: 1;
+    border: 1px solid color-mix(in srgb, var(--brand-teal) 26%, transparent);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+
+  .home-founder-editorial-mark,
+  .home-founder-editorial-index,
+  .home-founder-editorial-kicker,
+  .home-founder-editorial-note {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .home-founder-editorial-mark {
+    color: var(--brand-teal-light);
+  }
+
+  .home-founder-editorial-kicker {
+    margin-block-start: auto;
+    color: var(--brand-teal-light);
+  }
+
+  .home-founder-editorial-rule {
+    width: clamp(3rem, 8vw, 6rem);
+    height: 2px;
+    background: var(--brand-teal);
+  }
+
+  .home-founder-editorial-status {
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-2xl), 4vw, var(--text-h1));
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+  }
+
+  .home-founder-editorial-index {
+    color: var(--color-text-inverse-muted);
+  }
+
+  .home-founder-editorial-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-block-end: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .home-founder-editorial-caption span:first-child {
+    color: var(--color-navy);
+    font-weight: var(--weight-semibold);
+  }
+
+  .home-founder-editorial-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .home-founder-editorial-note {
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 48rem) {
+    .home-founder-editorial-intro {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    .home-founder-editorial-intro h2 {
+      max-width: 16ch;
+    }
+
+    .home-founder-editorial-frame {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: 22rem;
+    }
+
+    .home-founder-photo,
+    .home-founder-video {
+      min-height: 22rem;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .home-founder-editorial-frame {
+      grid-template-columns: 1fr;
+    }
+
+    .home-founder-editorial-portrait {
+      max-height: 24rem;
+    }
+
+    .home-founder-photo,
+    .home-founder-video {
+      min-height: 24rem;
+      max-height: 24rem;
+      object-position: center 20%;
+    }
+
+    .home-founder-editorial-panel {
+      min-height: 15rem;
+    }
+
+    .home-founder-editorial-footer,
+    .home-founder-editorial-caption {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>
