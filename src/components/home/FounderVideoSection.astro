@@ -12,11 +12,6 @@ import { founderVideo } from '../../content/site';
         <p class="eyebrow">FOUNDER INTRODUCTION</p>
         <div class="home-founder-editorial-intro">
           <h2 id="home-founder-title">Why we&apos;re building E Deviser</h2>
-          <blockquote class="home-founder-quote">
-            <p aria-label="We believe the hardest problems deserve better intelligence.">
-              <span class="home-founder-word">We</span><span class="home-founder-word">believe</span><span class="home-founder-word">the</span><span class="home-founder-word">hardest</span><span class="home-founder-word">problems</span><span class="home-founder-word">deserve</span><span class="home-founder-word home-founder-word--accent">better intelligence.</span>
-            </p>
-          </blockquote>
         </div>
       </header>
 
@@ -44,7 +39,11 @@ import { founderVideo } from '../../content/site';
             <span class="home-founder-editorial-mark" aria-hidden="true">E / D</span>
             <p class="home-founder-editorial-kicker">A MESSAGE FROM OUR FOUNDER</p>
             <span class="home-founder-editorial-rule" aria-hidden="true"></span>
-            <p class="home-founder-editorial-status">Founder film<br />in preparation</p>
+            <blockquote class="home-founder-quote home-founder-quote--panel">
+              <p aria-label="We believe the hardest problems deserve better intelligence.">
+                <span class="home-founder-word">We</span><span class="home-founder-word">believe</span><span class="home-founder-word">the</span><span class="home-founder-word">hardest</span><span class="home-founder-word">problems</span><span class="home-founder-word">deserve</span><span class="home-founder-word home-founder-word--accent">better intelligence.</span>
+              </p>
+            </blockquote>
             <span class="home-founder-editorial-index" aria-hidden="true">01 — E DEVISER</span>
           </div>
         </div>
@@ -74,14 +73,13 @@ import { founderVideo } from '../../content/site';
   }
 
   .home-founder-editorial-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: end;
-    gap: clamp(var(--space-8), 8vw, var(--space-20));
+    display: flex;
+    justify-content: center;
+    text-align: center;
   }
 
   .home-founder-editorial-intro h2 {
-    max-width: 12ch;
+    max-width: 20ch;
     color: var(--color-navy);
     font-family: var(--font-display);
     font-size: clamp(var(--text-h2), 5vw, var(--text-display));
@@ -97,6 +95,14 @@ import { founderVideo } from '../../content/site';
     border-inline-start: 2px solid var(--brand-teal);
   }
 
+  .home-founder-quote--panel {
+    position: relative;
+    z-index: 1;
+    max-width: 34rem;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
   .home-founder-quote p {
     color: var(--color-text-muted);
     font-family: var(--font-display);
@@ -104,6 +110,21 @@ import { founderVideo } from '../../content/site';
     font-weight: var(--weight-medium);
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-h3);
+  }
+
+  .home-founder-quote--panel p {
+    color: var(--color-white);
+    font-size: clamp(var(--text-2xl), 3.6vw, var(--text-h1));
+    line-height: var(--leading-tight);
+  }
+
+  .home-founder-word {
+    display: inline-block;
+    margin-inline-end: 0.22em;
+  }
+
+  .home-founder-word--accent {
+    color: var(--brand-teal-light);
   }
 
   .home-founder-editorial-media {
@@ -189,15 +210,6 @@ import { founderVideo } from '../../content/site';
     background: var(--brand-teal);
   }
 
-  .home-founder-editorial-status {
-    color: var(--color-white);
-    font-family: var(--font-display);
-    font-size: clamp(var(--text-2xl), 4vw, var(--text-h1));
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-tight);
-  }
-
   .home-founder-editorial-index {
     color: var(--color-text-inverse-muted);
   }
@@ -230,12 +242,11 @@ import { founderVideo } from '../../content/site';
 
   @media (max-width: 48rem) {
     .home-founder-editorial-intro {
-      grid-template-columns: 1fr;
-      gap: var(--space-5);
+      justify-content: center;
     }
 
     .home-founder-editorial-intro h2 {
-      max-width: 16ch;
+      max-width: 20ch;
     }
 
     .home-founder-editorial-frame {
