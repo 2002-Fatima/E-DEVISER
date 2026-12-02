@@ -1,57 +1,31 @@
 ---
 import SectionWrapper from '../ui/SectionWrapper.astro';
 import Container from '../ui/Container.astro';
-import Badge from '../ui/Badge.astro';
 import Divider from '../ui/Divider.astro';
 import Button from '../ui/Button.astro';
-import LearningPattern from '../ui/LearningPattern.astro';
 import { site } from '../../content/site';
 ---
 
-<SectionWrapper background="learning" class="home-cuevo-section">
-  <LearningPattern variant="section" density="medium" tone="light" />
+<SectionWrapper background="light" class="home-cuevo-section">
   <section aria-labelledby="home-cuevo-title">
     <Container width="wide" class="home-cuevo-layout">
-      <div class="home-cuevo-copy cuevo-story-copy">
-        <p class="eyebrow">WHAT WE&apos;RE BUILDING TODAY</p>
-        <p class="cuevo-overline">A NEW WAY TO UNDERSTAND LEARNING</p>
-        <h2 id="home-cuevo-title">Make learning visible. <span>Make progress actionable.</span></h2>
-        <p class="cuevo-story-lede">
-          CUEVO is E Deviser&apos;s learning-intelligence platform — bringing outcome-based education,
-          meaningful gamification, and agentic AI into one connected experience.
-        </p>
-        <Divider class="cuevo-story-divider" />
-        <p class="home-cuevo-support">Designed around the people who make learning happen.</p>
-        <ul class="home-cuevo-roles" aria-label="People CUEVO is designed to support">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-            Admin
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="m9 9 2 5m4-5-2 5m-2-7h2"/></svg>
-            Coordinator
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.2 6-.8 9 1.2v13c-3-2-6-2.4-9-1.2zM21 5.5c-3-1.2-6-.8-9 1.2v13c3-2 6-2.4 9-1.2z"/></svg>
-            Teacher
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 17 1-7 6-5 6 5 1 7-7 4z"/><path d="m9 13 2 2 4-4"/></svg>
-            Student
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8.8c0 5-8 10-8 10s-8-5-8-10a4.2 4.2 0 0 1 8-1.7 4.2 4.2 0 0 1 8 1.7z"/></svg>
-            Parent
-          </li>
-        </ul>
-        <div class="cuevo-story-action">
-          <Button href={site.cuevoUrl} external label="Explore CUEVO" size="lg" />
-          <span>LEARNING, UNDERSTOOD BETTER.</span>
+      <header class="cuevo-editorial-heading">
+        <div class="cuevo-editorial-masthead">
+          <p class="eyebrow">WHAT WE&apos;RE BUILDING TODAY</p>
+          <span class="cuevo-editorial-index">PRODUCT FEATURE <span aria-hidden="true">/</span> 01</span>
         </div>
-      </div>
+        <div class="cuevo-editorial-title-wrap">
+          <p class="cuevo-overline">A NEW WAY TO UNDERSTAND LEARNING</p>
+          <h2 id="home-cuevo-title">Learning, made visible.<br /><span>Progress, made actionable.</span></h2>
+        </div>
+      </header>
 
       <div class="home-cuevo-visual">
         <div class="cuevo-product-stage" role="group" aria-label="CUEVO student learning platform preview">
+          <div class="cuevo-stage-masthead">
+            <span class="cuevo-stage-brand">CUEVO</span>
+            <span>LEARNING INTELLIGENCE PLATFORM</span>
+          </div>
           <figure class="cuevo-dashboard" id="cuevo-dashboard-stage" role="tabpanel" tabindex="0" aria-labelledby="cuevo-tab-outcomes">
             <div class="cuevo-dashboard-frame" data-cuevo-frame>
               <img
@@ -78,6 +52,7 @@ import { site } from '../../content/site';
             <span>02 / MOVE FORWARD</span>
             <strong>Progress made actionable.</strong>
           </div>
+          <span class="cuevo-stage-caption">A connected experience for every part of the learning journey.</span>
         </div>
 
         <div class="cuevo-foundations" role="tablist" aria-label="CUEVO foundations" data-cuevo-tabs>
@@ -94,54 +69,75 @@ import { site } from '../../content/site';
             <strong>Agentic AI</strong>
           </button>
         </div>
-        <script>
-          type CuevoTab = 'outcomes' | 'gamification' | 'agentic';
-          const regions: Record<CuevoTab, { x: number; y: number; scale: number }> = {
-            outcomes: { x: 50, y: 35, scale: 1.55 },
-            gamification: { x: 52, y: 84, scale: 1.55 },
-            agentic: { x: 84, y: 84, scale: 1.65 },
-          };
-          document.querySelectorAll<HTMLElement>('[data-cuevo-tabs]').forEach((tablist) => {
-            if (tablist.dataset.initialized === 'true') return;
-            tablist.dataset.initialized = 'true';
-            const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[data-cuevo-tab]'));
-            const image = tablist.parentElement?.querySelector<HTMLImageElement>('[data-cuevo-frame] img');
-            const panel = tablist.parentElement?.querySelector<HTMLElement>('#cuevo-dashboard-stage');
-            const select = (tab: HTMLButtonElement, moveFocus = false) => {
-              tabs.forEach((item) => {
-                const selected = item === tab;
-                item.setAttribute('aria-selected', String(selected));
-                item.tabIndex = selected ? 0 : -1;
-              });
-              panel?.setAttribute('aria-labelledby', tab.id);
-              const region = regions[tab.dataset.cuevoTab as CuevoTab];
-              if (image && region) {
-                const shiftX = (50 - region.x) * (region.scale - 1);
-                const shiftY = (50 - region.y) * (region.scale - 1);
-                image.style.transform = `translate(${shiftX}%, ${shiftY}%) scale(${region.scale})`;
-              }
-              if (moveFocus) tab.focus();
-            };
-            tabs.forEach((tab, index) => {
-              tab.addEventListener('click', () => select(tab));
-              tab.addEventListener('keydown', (event) => {
-                let next = index;
-                if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
-                else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
-                else if (event.key === 'Home') next = 0;
-                else if (event.key === 'End') next = tabs.length - 1;
-                else return;
-                event.preventDefault();
-                select(tabs[next], true);
-              });
-            });
-            const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-            const updateMotion = () => { if (image) image.style.transition = motion.matches ? 'none' : ''; };
-            updateMotion();
-            motion.addEventListener('change', updateMotion);
-          });
-        </script>
+      </div>
+
+      <div class="home-cuevo-copy cuevo-story-copy">
+        <p class="cuevo-story-lede">
+          CUEVO is E Deviser&apos;s learning-intelligence platform — bringing outcome-based education,
+          meaningful gamification, and agentic AI into one connected experience.
+        </p>
+        <Divider class="cuevo-story-divider" />
+        <p class="home-cuevo-support">Designed around the people who make learning happen.</p>
+        <ul class="home-cuevo-roles" aria-label="People CUEVO is designed to support">
+          <li>Admin</li>
+          <li>Coordinator</li>
+          <li>Teacher</li>
+          <li>Student</li>
+          <li>Parent</li>
+        </ul>
+        <div class="cuevo-story-action">
+          <Button href={site.cuevoUrl} external label="Explore CUEVO" size="lg" />
+          <span>LEARNING, UNDERSTOOD BETTER.</span>
+        </div>
       </div>
     </Container>
   </section>
 </SectionWrapper>
+
+<script>
+  type CuevoTab = 'outcomes' | 'gamification' | 'agentic';
+  const regions: Record<CuevoTab, { x: number; y: number; scale: number }> = {
+    outcomes: { x: 50, y: 35, scale: 1.55 },
+    gamification: { x: 52, y: 84, scale: 1.55 },
+    agentic: { x: 84, y: 84, scale: 1.65 },
+  };
+  document.querySelectorAll<HTMLElement>('[data-cuevo-tabs]').forEach((tablist) => {
+    if (tablist.dataset.initialized === 'true') return;
+    tablist.dataset.initialized = 'true';
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[data-cuevo-tab]'));
+    const image = tablist.parentElement?.querySelector<HTMLImageElement>('[data-cuevo-frame] img');
+    const panel = tablist.parentElement?.querySelector<HTMLElement>('#cuevo-dashboard-stage');
+    const select = (tab: HTMLButtonElement, moveFocus = false) => {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+      panel?.setAttribute('aria-labelledby', tab.id);
+      const region = regions[tab.dataset.cuevoTab as CuevoTab];
+      if (image && region) {
+        const shiftX = (50 - region.x) * (region.scale - 1);
+        const shiftY = (50 - region.y) * (region.scale - 1);
+        image.style.transform = `translate(${shiftX}%, ${shiftY}%) scale(${region.scale})`;
+      }
+      if (moveFocus) tab.focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (event) => {
+        let next = index;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        select(tabs[next], true);
+      });
+    });
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => { if (image) image.style.transition = motion.matches ? 'none' : ''; };
+    updateMotion();
+    motion.addEventListener('change', updateMotion);
+  });
+</script>
