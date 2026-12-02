@@ -36,7 +36,7 @@ export interface FounderVideoConfig {
 export const founderVideo: FounderVideoConfig | null = null;
 
 export type FounderPlaceholder = 'brand' | 'photo';
-export const founderPlaceholder: FounderPlaceholder = 'brand';
+export const founderPlaceholder: FounderPlaceholder = 'photo';
 
 export const site = {
   name: 'E Deviser',
