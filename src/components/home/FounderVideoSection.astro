@@ -1,38 +1,521 @@
 ---
 import SectionWrapper from '../ui/SectionWrapper.astro';
 import Container from '../ui/Container.astro';
-import Button from '../ui/Button.astro';
 import { founderVideo, founderPlaceholder } from '../../content/site';
 ---
+
 <SectionWrapper background="light" class="home-founder-section">
   <section aria-labelledby="home-founder-title">
-    <Container width="wide" class="home-founder-layout">
-      <div class="home-founder-copy">
-        <p class="eyebrow">FOUNDER INTRODUCTION</p>
+    <Container width="wide" class="home-founder-editorial">
+      <header class="home-founder-editorial-heading">
+        <p class="eyebrow home-founder-eyebrow">FOUNDER INTRODUCTION</p>
         <h2 id="home-founder-title">Why we&apos;re building E Deviser</h2>
-        <blockquote class="home-founder-quote">
-          <p aria-label="We believe the hardest problems deserve better intelligence.">
-            <span class="home-founder-word">We</span><span class="home-founder-word">believe</span><span class="home-founder-word">the</span><span class="home-founder-word">hardest</span><span class="home-founder-word">problems</span><span class="home-founder-word">deserve</span><span class="home-founder-word home-founder-word--accent">better intelligence.</span>
-          </p>
-        </blockquote>
-        <Button href="/company/" label="Meet E Deviser" variant="outline" />
-      </div>
-      <figure class="home-founder-media">
-        <div class:list={['home-founder-media-frame', !founderVideo && founderPlaceholder === 'brand' && 'is-brand-placeholder']}>
-          <span class="home-founder-media-index" aria-hidden="true">E / D</span>
-          {founderVideo ? (
-            <div class="home-founder-video-wrap">
-              <video class="home-founder-video" controls playsinline preload="none" poster={founderVideo.poster} aria-label="Founder introduction video">
-                <source src={founderVideo.src} type="video/mp4" />
-                {founderVideo.captions && <track kind="captions" src={founderVideo.captions} srcLang="en" label="English" default />}
-              </video>
-              {founderVideo.transcript && <a class="home-founder-transcript" href={founderVideo.transcript}>Read transcript</a>}
+      </header>
+
+      <figure class="home-founder-editorial-media">
+        <div class="home-founder-editorial-frame">
+          <div class="home-founder-editorial-portrait">
+            {founderVideo ? (
+              <div class="home-founder-video-wrap">
+                <video class="home-founder-video" controls playsinline preload="none" poster={founderVideo.poster} aria-label="Founder introduction video">
+                  <source src={founderVideo.src} type="video/mp4" />
+                  {founderVideo.captions && <track kind="captions" src={founderVideo.captions} srcLang="en" label="English" default />}
+                </video>
+                {founderVideo.transcript && <a class="home-founder-transcript" href={founderVideo.transcript}>Read transcript</a>}
+              </div>
+            ) : founderPlaceholder === 'photo' ? (
+              <img
+                class="home-founder-photo"
+                src="/media/university-speaking.webp"
+                alt="A speaker presenting at an event"
+                width="960"
+                height="960"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <div class="home-founder-brand-placeholder" aria-label="E Deviser brand placeholder">
+                <span aria-hidden="true">E / D</span>
+              </div>
+            )}
+          </div>
+
+          <div class="home-founder-editorial-panel">
+            <div class="home-founder-cover-art" aria-hidden="true">
+              <span class="home-founder-cover-orbit home-founder-cover-orbit-one"></span>
+              <span class="home-founder-cover-orbit home-founder-cover-orbit-two"></span>
+              <span class="home-founder-cover-orbit home-founder-cover-orbit-three"></span>
+              <span class="home-founder-cover-core"></span>
+              <span class="home-founder-cover-line"></span>
+              <span class="home-founder-cover-mark">E</span>
             </div>
-          ) : founderPlaceholder === 'photo' ? (
-            <img class="home-founder-photo" src="/media/university-speaking.webp" alt="A speaker presenting at an event" width="960" height="960" loading="lazy" decoding="async" />
-          ) : null}
+
+            <div class="home-founder-cover-topline">
+              <span class="home-founder-cover-masthead">E / DEVISER</span>
+              <span class="home-founder-cover-issue">FOUNDER&apos;S NOTE · 01</span>
+            </div>
+
+            <div class="home-founder-cover-kicker">
+              <span>A MESSAGE FROM OUR FOUNDER</span>
+              <span class="home-founder-cover-rule" aria-hidden="true"></span>
+              <span>THE VISION</span>
+            </div>
+
+            <blockquote class="home-founder-quote">
+              <p>
+                We believe the hardest problems
+                <span class="home-founder-quote-accent">deserve better intelligence.</span>
+              </p>
+            </blockquote>
+
+            <div class="home-founder-cover-bottom">
+              <div class="home-founder-cover-identity">
+                <strong>Bilal Bin Talib</strong>
+                <span>Founder &amp; CEO, E Deviser</span>
+              </div>
+              <div class="home-founder-cover-action">
+                <span class="home-founder-cover-note">THE THINKING BEHIND E DEVISER</span>
+                <a class="home-founder-cover-link" href="/company/">
+                  <span>MEET E DEVISER</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </figure>
     </Container>
   </section>
 </SectionWrapper>
+
+<style>
+  .home-founder-editorial {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  .home-founder-editorial-heading {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    max-width: var(--container-narrow);
+  }
+
+  .home-founder-eyebrow {
+    margin: 0;
+    color: var(--text-on-light-link);
+  }
+
+  .home-founder-editorial-heading h2 {
+    max-width: 22ch;
+    color: var(--color-navy);
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-h2);
+    text-wrap: balance;
+  }
+
+  .home-founder-editorial-media {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .home-founder-editorial-frame {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.28fr);
+    min-height: 36rem;
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border-inverse-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-night);
+    box-shadow: var(--shadow-card-dark);
+  }
+
+  .home-founder-editorial-portrait {
+    position: relative;
+    min-width: 0;
+    min-height: 100%;
+    overflow: hidden;
+    background: var(--color-surface-soft);
+  }
+
+  .home-founder-photo,
+  .home-founder-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 24%;
+  }
+
+  .home-founder-video-wrap {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+  }
+
+  .home-founder-transcript {
+    padding: var(--space-3) var(--space-4);
+    color: var(--text-on-light-link);
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
+
+  .home-founder-brand-placeholder {
+    display: grid;
+    width: 100%;
+    min-height: 100%;
+    place-items: center;
+    background: var(--color-surface-night);
+    color: var(--text-on-dark-accent);
+    font-family: var(--font-display);
+    font-size: var(--text-artwork-display);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .home-founder-editorial-panel {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-8);
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(var(--space-6), 3.2vw, var(--space-10));
+    color: var(--color-white);
+    background: var(--gradient-media-placeholder);
+  }
+
+  .home-founder-cover-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 76% 30%, color-mix(in srgb, var(--brand-teal) 16%, transparent), transparent 34%),
+      radial-gradient(ellipse at 20% 78%, color-mix(in srgb, var(--brand-blue) 12%, transparent), transparent 42%);
+  }
+
+  .home-founder-cover-art::before,
+  .home-founder-cover-art::after {
+    position: absolute;
+    border: var(--border-width) solid color-mix(in srgb, var(--brand-teal-light) 22%, transparent);
+    border-radius: 50%;
+    content: "";
+  }
+
+  .home-founder-cover-art::before {
+    inset: 4% -22% 28% 38%;
+    transform: rotate(-28deg);
+    box-shadow: 0 0 42px color-mix(in srgb, var(--brand-teal) 9%, transparent);
+  }
+
+  .home-founder-cover-art::after {
+    inset: 12% -10% 38% 48%;
+    border-color: color-mix(in srgb, var(--brand-teal-light) 16%, transparent);
+    transform: rotate(34deg);
+  }
+
+  .home-founder-cover-orbit {
+    position: absolute;
+    top: 27%;
+    inset-inline-start: 76%;
+    display: block;
+    width: min(21rem, 58%);
+    aspect-ratio: 1;
+    border: var(--border-width) solid color-mix(in srgb, var(--brand-teal-light) 34%, transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .home-founder-cover-orbit-one {
+    box-shadow:
+      0 0 32px color-mix(in srgb, var(--brand-teal) 12%, transparent),
+      inset 0 0 32px color-mix(in srgb, var(--brand-teal) 8%, transparent);
+  }
+
+  .home-founder-cover-orbit-two {
+    width: min(15rem, 42%);
+    border-color: color-mix(in srgb, var(--brand-teal-light) 23%, transparent);
+    transform: translate(-50%, -50%) rotate(54deg) scaleX(1.45);
+  }
+
+  .home-founder-cover-orbit-three {
+    width: min(10rem, 28%);
+    border-color: color-mix(in srgb, var(--brand-teal-light) 18%, transparent);
+    transform: translate(-50%, -50%) rotate(-42deg) scaleX(1.7);
+  }
+
+  .home-founder-cover-core {
+    position: absolute;
+    top: 27%;
+    inset-inline-start: 76%;
+    width: clamp(2.5rem, 6vw, 4.5rem);
+    aspect-ratio: 1;
+    border: var(--border-width) solid color-mix(in srgb, var(--brand-teal-light) 72%, transparent);
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--brand-teal-light) 88%, transparent) 0%, color-mix(in srgb, var(--brand-teal) 30%, transparent) 24%, transparent 72%);
+    box-shadow: var(--shadow-glow-teal-md);
+    transform: translate(-50%, -50%);
+  }
+
+  .home-founder-cover-line {
+    position: absolute;
+    top: 2%;
+    inset-inline-end: 15%;
+    width: var(--border-width);
+    height: 52%;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--brand-teal-light) 38%, transparent), transparent);
+    transform: rotate(29deg);
+  }
+
+  .home-founder-cover-mark {
+    position: absolute;
+    top: 27%;
+    inset-inline-start: 76%;
+    color: color-mix(in srgb, var(--brand-teal-light) 12%, transparent);
+    font-family: var(--font-display);
+    font-size: var(--text-artwork-display);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+    line-height: 1;
+    transform: translate(-54%, -54%);
+  }
+
+  .home-founder-cover-topline,
+  .home-founder-cover-bottom {
+    position: relative;
+    z-index: var(--z-base);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .home-founder-cover-topline {
+    color: var(--color-text-inverse);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-wide);
+    line-height: var(--leading-body);
+  }
+
+  .home-founder-cover-masthead {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .home-founder-cover-issue {
+    color: var(--text-on-dark-muted);
+    text-align: end;
+  }
+
+  .home-founder-cover-kicker {
+    position: relative;
+    z-index: var(--z-base);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--text-on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .home-founder-cover-rule {
+    width: clamp(var(--space-6), 5vw, var(--space-12));
+    height: var(--border-width);
+    background: var(--text-on-dark-accent);
+    box-shadow: var(--shadow-glow-teal-sm);
+  }
+
+  .home-founder-quote {
+    position: relative;
+    z-index: var(--z-base);
+    max-width: 17ch;
+    margin: auto 0;
+    padding-block: var(--space-8);
+  }
+
+  .home-founder-quote p {
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-h1);
+    text-wrap: balance;
+    text-shadow: var(--shadow-card-dark);
+  }
+
+  .home-founder-quote-accent {
+    display: inline;
+    color: var(--color-white);
+    font-weight: var(--weight-bold);
+  }
+
+  .home-founder-cover-bottom {
+    align-items: flex-end;
+    padding-block-start: var(--space-5);
+    border-block-start: var(--border-width) solid color-mix(in srgb, var(--brand-teal-light) 22%, transparent);
+  }
+
+  .home-founder-cover-identity,
+  .home-founder-cover-action {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .home-founder-cover-identity strong {
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+  }
+
+  .home-founder-cover-identity span,
+  .home-founder-cover-note {
+    color: var(--text-on-dark-muted);
+    font-size: var(--text-sm);
+  }
+
+  .home-founder-cover-action {
+    justify-items: end;
+    text-align: end;
+  }
+
+  .home-founder-cover-note {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .home-founder-cover-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block-end: var(--space-2);
+    border-block-end: var(--border-width) solid color-mix(in srgb, var(--brand-teal-light) 72%, transparent);
+    color: var(--color-white);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-wide);
+    text-decoration: none;
+    transition: color var(--transition-interactive), gap var(--transition-interactive);
+  }
+
+  .home-founder-cover-link span:last-child {
+    color: var(--text-on-dark-accent);
+    font-size: var(--text-base);
+  }
+
+  .home-founder-cover-link:hover {
+    gap: var(--space-4);
+    color: var(--text-on-dark-accent);
+  }
+
+  .home-founder-editorial a:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-inverse);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  @media (max-width: 64rem) {
+    .home-founder-editorial-frame {
+      min-height: 34rem;
+      grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    }
+
+    .home-founder-quote p {
+      font-size: var(--text-h2);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .home-founder-editorial {
+      gap: var(--space-10);
+    }
+
+    .home-founder-editorial-frame {
+      min-height: 0;
+      grid-template-columns: 1fr;
+    }
+
+    .home-founder-editorial-portrait {
+      min-height: 24rem;
+    }
+
+    .home-founder-photo,
+    .home-founder-video {
+      min-height: 24rem;
+    }
+
+    .home-founder-editorial-panel {
+      min-height: 34rem;
+      padding: var(--space-7);
+    }
+
+    .home-founder-cover-orbit,
+    .home-founder-cover-core,
+    .home-founder-cover-mark {
+      top: 24%;
+    }
+
+    .home-founder-cover-kicker {
+      margin-block-start: var(--space-8);
+    }
+
+    .home-founder-quote {
+      padding-block: var(--space-6);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .home-founder-editorial-panel {
+      min-height: 36rem;
+      padding: var(--space-5);
+    }
+
+    .home-founder-cover-topline {
+      align-items: flex-start;
+    }
+
+    .home-founder-cover-issue {
+      max-width: 12ch;
+    }
+
+    .home-founder-cover-kicker {
+      flex-wrap: wrap;
+      row-gap: var(--space-2);
+    }
+
+    .home-founder-quote p {
+      font-size: var(--text-h2);
+    }
+
+    .home-founder-cover-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .home-founder-cover-action {
+      justify-items: start;
+      text-align: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-founder-cover-link {
+      transition: none;
+    }
+  }
+</style>
