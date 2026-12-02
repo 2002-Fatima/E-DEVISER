@@ -9,10 +9,8 @@ import { founderVideo } from '../../content/site';
   <section aria-labelledby="home-founder-title">
     <Container width="wide" class="home-founder-editorial">
       <header class="home-founder-editorial-heading">
-        <p class="eyebrow">FOUNDER INTRODUCTION</p>
-        <div class="home-founder-editorial-intro">
-          <h2 id="home-founder-title">Why we&apos;re building E Deviser</h2>
-        </div>
+        <p class="eyebrow home-founder-eyebrow">FOUNDER INTRODUCTION</p>
+        <h2 id="home-founder-title">Why we&apos;re building E Deviser</h2>
       </header>
 
       <figure class="home-founder-editorial-media">
@@ -26,27 +24,28 @@ import { founderVideo } from '../../content/site';
             ) : (
               <img
                 class="home-founder-photo"
-                src="https://edeviser.com/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-19-at-6.53.47-PM-768x825.jpeg"
-                alt="Bilal Bin Talib, Founder and CEO of E Deviser"
-                width="768"
-                height="825"
+                src="/media/university-speaking.webp"
+                alt="Bilal Bin Talib speaking at a university event"
                 loading="lazy"
                 decoding="async"
               />
             )}
           </div>
+
           <div class="home-founder-editorial-panel">
             <span class="home-founder-editorial-mark" aria-hidden="true">E / D</span>
             <p class="home-founder-editorial-kicker">A MESSAGE FROM OUR FOUNDER</p>
             <span class="home-founder-editorial-rule" aria-hidden="true"></span>
-            <blockquote class="home-founder-quote home-founder-quote--panel">
-              <p aria-label="We believe the hardest problems deserve better intelligence.">
-                <span class="home-founder-word">We</span><span class="home-founder-word">believe</span><span class="home-founder-word">the</span><span class="home-founder-word">hardest</span><span class="home-founder-word">problems</span><span class="home-founder-word">deserve</span><span class="home-founder-word home-founder-word--accent">better intelligence.</span>
+            <blockquote class="home-founder-quote">
+              <p>
+                We believe the hardest problems
+                <span class="home-founder-quote-accent">deserve better intelligence.</span>
               </p>
             </blockquote>
             <span class="home-founder-editorial-index" aria-hidden="true">01 — E DEVISER</span>
           </div>
         </div>
+
         <figcaption class="home-founder-editorial-caption">
           <span>Bilal Bin Talib</span>
           <span>Founder &amp; CEO, E Deviser</span>
@@ -64,67 +63,30 @@ import { founderVideo } from '../../content/site';
 <style>
   .home-founder-editorial {
     display: grid;
-    gap: clamp(var(--space-8), 5vw, var(--space-12));
+    gap: var(--space-12);
   }
 
   .home-founder-editorial-heading {
     display: grid;
-    gap: var(--space-5);
+    justify-items: start;
+    gap: var(--space-4);
+    max-width: var(--container-narrow);
   }
 
-  .home-founder-editorial-intro {
-    display: flex;
-    justify-content: center;
-    text-align: center;
+  .home-founder-eyebrow {
+    margin: 0;
+    color: var(--primary-700);
   }
 
-  .home-founder-editorial-intro h2 {
-    max-width: 20ch;
+  .home-founder-editorial-heading h2 {
+    max-width: 22ch;
     color: var(--color-navy);
     font-family: var(--font-display);
-    font-size: clamp(var(--text-h2), 5vw, var(--text-display));
+    font-size: var(--text-h2);
     font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-tight);
-  }
-
-  .home-founder-quote {
-    max-width: 38rem;
-    margin: 0;
-    padding-inline-start: clamp(var(--space-5), 3vw, var(--space-8));
-    border-inline-start: 2px solid var(--brand-teal);
-  }
-
-  .home-founder-quote--panel {
-    position: relative;
-    z-index: 1;
-    max-width: 34rem;
-    padding-inline-start: 0;
-    border-inline-start: 0;
-  }
-
-  .home-founder-quote p {
-    color: var(--color-text-muted);
-    font-family: var(--font-display);
-    font-size: clamp(var(--text-xl), 2.5vw, var(--text-h3));
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-h3);
-  }
-
-  .home-founder-quote--panel p {
-    color: var(--color-white);
-    font-size: clamp(var(--text-2xl), 3.6vw, var(--text-h1));
-    line-height: var(--leading-tight);
-  }
-
-  .home-founder-word {
-    display: inline-block;
-    margin-inline-end: 0.22em;
-  }
-
-  .home-founder-word--accent {
-    color: var(--brand-teal-light);
+    line-height: var(--leading-h2);
+    text-wrap: balance;
   }
 
   .home-founder-editorial-media {
@@ -135,11 +97,12 @@ import { founderVideo } from '../../content/site';
   .home-founder-editorial-frame {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
-    min-height: clamp(21rem, 42vw, 37rem);
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    border: 1px solid var(--color-border);
+    border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface-night);
+    box-shadow: var(--shadow-card);
   }
 
   .home-founder-editorial-portrait {
@@ -154,35 +117,22 @@ import { founderVideo } from '../../content/site';
     display: block;
     width: 100%;
     height: 100%;
-    min-height: clamp(21rem, 42vw, 37rem);
     object-fit: cover;
-    object-position: center 22%;
+    object-position: center 24%;
   }
 
   .home-founder-editorial-panel {
     position: relative;
     display: flex;
+    min-width: 0;
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
-    gap: var(--space-8);
-    padding: clamp(var(--space-6), 5vw, var(--space-12));
+    gap: var(--space-6);
+    padding: var(--space-10);
     overflow: hidden;
     color: var(--color-white);
-    background:
-      radial-gradient(ellipse at 88% 12%, color-mix(in srgb, var(--brand-teal) 19%, transparent), transparent 48%),
-      linear-gradient(135deg, var(--color-surface-night-raised), var(--color-surface-night));
-  }
-
-  .home-founder-editorial-panel::after {
-    position: absolute;
-    inset: auto -12% -48% 24%;
-    width: 85%;
-    aspect-ratio: 1;
-    border: 1px solid color-mix(in srgb, var(--brand-teal) 26%, transparent);
-    border-radius: 50%;
-    content: "";
-    pointer-events: none;
+    background: var(--gradient-media-placeholder);
   }
 
   .home-founder-editorial-mark,
@@ -190,8 +140,8 @@ import { founderVideo } from '../../content/site';
   .home-founder-editorial-kicker,
   .home-founder-editorial-note {
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.1em;
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
   }
 
@@ -205,9 +155,32 @@ import { founderVideo } from '../../content/site';
   }
 
   .home-founder-editorial-rule {
-    width: clamp(3rem, 8vw, 6rem);
-    height: 2px;
-    background: var(--brand-teal);
+    width: var(--space-12);
+    height: var(--border-width);
+    background: var(--brand-teal-light);
+  }
+
+  .home-founder-quote {
+    position: relative;
+    z-index: var(--z-base);
+    max-width: 38rem;
+    margin: 0;
+  }
+
+  .home-founder-quote p {
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-h2);
+    text-wrap: balance;
+  }
+
+  .home-founder-quote-accent {
+    display: inline;
+    color: var(--brand-teal-light);
+    font-weight: var(--weight-bold);
   }
 
   .home-founder-editorial-index {
@@ -219,7 +192,7 @@ import { founderVideo } from '../../content/site';
     justify-content: space-between;
     gap: var(--space-4);
     padding-block: var(--space-4);
-    border-block-end: 1px solid var(--color-border);
+    border-block-end: var(--border-width) solid var(--color-border);
     color: var(--color-text-muted);
     font-size: var(--text-sm);
   }
@@ -241,22 +214,30 @@ import { founderVideo } from '../../content/site';
   }
 
   @media (max-width: 48rem) {
-    .home-founder-editorial-intro {
-      justify-content: center;
-    }
-
-    .home-founder-editorial-intro h2 {
-      max-width: 20ch;
+    .home-founder-editorial {
+      gap: var(--space-10);
     }
 
     .home-founder-editorial-frame {
+      aspect-ratio: auto;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      min-height: 22rem;
+    }
+
+    .home-founder-editorial-portrait {
+      min-height: var(--space-40);
     }
 
     .home-founder-photo,
     .home-founder-video {
-      min-height: 22rem;
+      min-height: var(--space-40);
+    }
+
+    .home-founder-editorial-panel {
+      padding: var(--space-6);
+    }
+
+    .home-founder-quote p {
+      font-size: var(--text-h3);
     }
   }
 
@@ -266,18 +247,17 @@ import { founderVideo } from '../../content/site';
     }
 
     .home-founder-editorial-portrait {
-      max-height: 24rem;
+      height: var(--space-40);
+      min-height: 0;
     }
 
     .home-founder-photo,
     .home-founder-video {
-      min-height: 24rem;
-      max-height: 24rem;
-      object-position: center 20%;
+      min-height: 0;
     }
 
     .home-founder-editorial-panel {
-      min-height: 15rem;
+      min-height: var(--space-32);
     }
 
     .home-founder-editorial-footer,
