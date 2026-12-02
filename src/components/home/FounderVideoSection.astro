@@ -1,7 +1,7 @@
 ---
 import SectionWrapper from '../ui/SectionWrapper.astro';
 import Container from '../ui/Container.astro';
-import { founderVideo } from '../../content/site';
+import { founderVideo, founderPlaceholder } from '../../content/site';
 ---
 
 <SectionWrapper background="light" class="home-founder-section">
@@ -16,18 +16,27 @@ import { founderVideo } from '../../content/site';
         <div class="home-founder-editorial-frame">
           <div class="home-founder-editorial-portrait">
             {founderVideo ? (
-              <video class="home-founder-video" controls playsinline preload="none" poster={founderVideo.poster} aria-label="Founder introduction video">
-                <source src={founderVideo.src} type="video/mp4" />
-                {founderVideo.captions && <track kind="captions" src={founderVideo.captions} srcLang="en" label="English" default />}
-              </video>
-            ) : (
+              <div class="home-founder-video-wrap">
+                <video class="home-founder-video" controls playsinline preload="none" poster={founderVideo.poster} aria-label="Founder introduction video">
+                  <source src={founderVideo.src} type="video/mp4" />
+                  {founderVideo.captions && <track kind="captions" src={founderVideo.captions} srcLang="en" label="English" default />}
+                </video>
+                {founderVideo.transcript && <a class="home-founder-transcript" href={founderVideo.transcript}>Read transcript</a>}
+              </div>
+            ) : founderPlaceholder === 'photo' ? (
               <img
                 class="home-founder-photo"
                 src="/media/university-speaking.webp"
-                alt="Bilal Bin Talib speaking at a university event"
+                alt="A speaker presenting at an event"
+                width="960"
+                height="960"
                 loading="lazy"
                 decoding="async"
               />
+            ) : (
+              <div class="home-founder-brand-placeholder" aria-label="E Deviser brand placeholder">
+                <span aria-hidden="true">E / D</span>
+              </div>
             )}
           </div>
 
@@ -139,6 +148,34 @@ import { founderVideo } from '../../content/site';
     height: 100%;
     object-fit: cover;
     object-position: center 24%;
+  }
+
+  .home-founder-video-wrap {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+  }
+
+  .home-founder-transcript {
+    padding: var(--space-3) var(--space-4);
+    color: var(--text-on-light-link);
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
+
+  .home-founder-brand-placeholder {
+    display: grid;
+    width: 100%;
+    min-height: 100%;
+    place-items: center;
+    background: var(--color-surface-night);
+    color: var(--text-on-dark-accent);
+    font-family: var(--font-display);
+    font-size: var(--text-artwork-display);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
   }
 
   .home-founder-editorial-panel {
