@@ -13,6 +13,7 @@
 .cuevo-story-copy{grid-column:1;grid-row:2;min-width:0;align-self:center;padding-block:var(--space-3)}
 .cuevo-editorial-title-wrap h2{max-width:19ch;margin:0;color:var(--brand-navy);font-family:var(--font-display);font-size:clamp(2.25rem,4.25vw,4.25rem);font-weight:var(--weight-semibold);letter-spacing:-.055em;line-height:1.04;text-wrap:balance}
 .cuevo-editorial-title-wrap h2 span{background:var(--gradient-brand-text);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cuevo-story-title{margin:0 0 var(--space-3);color:var(--brand-navy);font-family:var(--font-display);font-size:clamp(var(--text-xl),2.5vw,var(--text-2xl));font-weight:var(--weight-bold);letter-spacing:-.045em;line-height:1}
 .cuevo-story-lede{max-width:43ch;margin:0;color:var(--brand-navy);font-size:var(--text-body-large);line-height:var(--leading-body)}
 .cuevo-story-divider{width:3.5rem;height:2px;margin-block:var(--space-7) var(--space-4);background:var(--gradient-brand)}
 .cuevo-story-copy>.home-cuevo-support{margin:0;color:var(--brand-navy);font-size:var(--text-base);font-weight:var(--weight-semibold)}
