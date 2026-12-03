@@ -1,0 +1,452 @@
+/* Shared editorial polish for the three light Company pages.
+   The visual language follows the homepage Cuevo masthead without flattening
+   the distinct content and composition of each page. */
+
+.company-overview,
+.team-experience,
+.contact-experience {
+  --company-editorial-ink: var(--brand-navy);
+  --company-editorial-muted: var(--color-text-muted);
+  --company-editorial-line: var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--company-editorial-ink);
+}
+
+.company-overview :is(h1, h2),
+.team-experience :is(h1, h2),
+.contact-experience :is(h1, h2) {
+  text-wrap: balance;
+  letter-spacing: var(--tracking-tight);
+}
+
+.company-overview :is(h1, h2) em,
+.team-experience :is(h1, h2) em,
+.contact-experience :is(h1, h2) em {
+  background: var(--gradient-brand-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: normal;
+}
+
+/* Editorial masthead: shared structure, page-specific identity. */
+.company-overview .company-eyebrow,
+.team-experience .team-eyebrow,
+.contact-experience .contact-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0 0 clamp(var(--space-8), 4vw, var(--space-12));
+  padding-block: 0 var(--space-4);
+  border-bottom: 1px solid var(--company-editorial-line);
+  color: var(--text-on-light-link);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.company-overview .company-hero .company-eyebrow::after {
+  content: "COMPANY  /  01";
+}
+.team-experience .team-hero .team-eyebrow::after {
+  content: "PEOPLE  /  02";
+}
+.contact-experience .contact-hero .contact-eyebrow::after {
+  content: "CONNECT  /  03";
+}
+
+.company-overview .company-hero,
+.team-experience .team-hero,
+.contact-experience .contact-hero {
+  padding-block: clamp(var(--space-16), 7vw, var(--space-28)) var(--space-8);
+  background: var(--color-surface-raised);
+}
+
+.company-overview .company-hero-grid,
+.team-experience .team-hero-grid,
+.contact-experience .contact-hero-grid {
+  align-items: end;
+  gap: clamp(var(--space-8), 7vw, var(--space-20));
+}
+
+.company-overview .company-hero h1,
+.team-experience .team-hero h1,
+.contact-experience .contact-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(3.5rem, 7.8vw, 7.5rem);
+  line-height: .98;
+}
+
+.company-overview .company-hero-aside,
+.team-experience .team-hero-aside,
+.contact-experience .contact-hero-aside {
+  max-width: 38rem;
+  padding-bottom: var(--space-2);
+}
+
+.company-overview .company-hero-aside > p,
+.team-experience .team-hero-aside > p,
+.contact-experience .contact-hero-aside > p {
+  color: var(--company-editorial-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+.company-overview .company-hero-foot,
+.team-experience .team-hero-foot,
+.contact-experience .contact-hero-foot {
+  margin-top: clamp(var(--space-12), 8vw, var(--space-20));
+  padding-block: var(--space-4);
+  border-color: var(--company-editorial-line);
+}
+
+.company-overview .company-hero-foot > span,
+.team-experience .team-hero-foot > span,
+.contact-experience .contact-hero-foot > span {
+  color: var(--color-text-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+}
+
+.company-overview .company-hero-foot p,
+.team-experience .team-hero-foot p,
+.contact-experience .contact-hero-foot p {
+  flex-wrap: wrap;
+  color: var(--brand-navy);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+}
+
+.company-overview .company-section,
+.team-experience .team-section,
+.contact-experience .contact-section {
+  padding-block: clamp(var(--space-16), 7vw, var(--space-28));
+  border-color: var(--company-editorial-line);
+}
+
+.company-overview .company-why,
+.company-overview .company-future,
+.team-experience .team-section-alt,
+.contact-experience .contact-section-contact {
+  background: var(--color-surface-soft);
+}
+
+.company-overview .company-culture,
+.company-overview .company-today,
+.team-experience .team-story,
+.team-experience .team-section:not(.team-section-alt),
+.contact-experience .contact-section:not(.contact-section-contact) {
+  background: var(--color-surface-raised);
+}
+
+.company-overview .company-two-column,
+.team-experience .team-story-grid,
+.team-experience .team-leadership,
+.contact-experience .contact-conversation {
+  column-gap: clamp(var(--space-8), 7vw, var(--space-20));
+}
+
+.company-overview .company-two-column > div:first-child,
+.team-experience .team-story-grid > div:first-child,
+.team-experience .team-leadership > div:first-child,
+.contact-experience .contact-conversation > div:first-child {
+  max-width: 42rem;
+}
+
+.company-overview .company-two-column h2,
+.team-experience .team-story-grid h2,
+.team-experience .team-leadership-copy h2,
+.contact-experience .contact-conversation h2 {
+  font-size: clamp(var(--text-h2), 4.6vw, 4.5rem);
+  line-height: 1.04;
+}
+
+.company-overview .company-body-copy,
+.team-experience .team-story-copy,
+.team-experience .team-leadership-copy > p,
+.contact-experience .contact-message > p,
+.contact-experience .contact-section-heading > p {
+  color: var(--company-editorial-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+}
+
+.company-overview .company-pullquote {
+  border-inline-start-color: var(--brand-teal);
+  color: var(--brand-navy);
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-lg), 2.1vw, var(--text-xl));
+  letter-spacing: var(--tracking-tight);
+}
+
+.company-overview .company-practice-line {
+  margin-top: var(--space-12);
+  color: var(--text-on-light-link);
+}
+
+.company-overview .company-cuevo-feature {
+  min-height: 24rem;
+  border-color: var(--company-editorial-line);
+  background: var(--color-surface-soft);
+  transition: border-color var(--transition-interactive), transform var(--transition-interactive), background var(--transition-interactive);
+}
+
+.company-overview .company-cuevo-feature:hover {
+  border-color: var(--brand-teal);
+  background: var(--color-surface-patterned);
+  transform: translateY(-2px);
+}
+
+.company-overview .company-cuevo-feature strong {
+  color: var(--brand-blue);
+  letter-spacing: .1em;
+}
+
+.company-overview .company-closing,
+.team-experience .team-closing,
+.contact-experience .contact-next {
+  padding-block: clamp(var(--space-16), 7vw, var(--space-28));
+  border-color: var(--company-editorial-line);
+  background: var(--color-surface-soft);
+}
+
+.company-overview .company-closing h2,
+.team-experience .team-closing h2 {
+  max-width: 17ch;
+  font-size: clamp(3rem, 6.3vw, 6rem);
+  line-height: 1;
+}
+
+.team-experience .team-section-heading,
+.contact-experience .contact-section-heading,
+.contact-experience .contact-next-grid {
+  column-gap: clamp(var(--space-8), 7vw, var(--space-20));
+}
+
+.team-experience .team-section-heading h2,
+.contact-experience .contact-section-heading h2,
+.contact-experience .contact-next h2 {
+  font-size: clamp(var(--text-h2), 4.6vw, 4.5rem);
+  line-height: 1.04;
+}
+
+.team-experience .team-beliefs {
+  margin-top: var(--space-10);
+}
+
+.team-experience .team-beliefs li {
+  grid-template-columns: minmax(12rem, .8fr) minmax(0, 1fr);
+  gap: clamp(var(--space-6), 5vw, var(--space-16));
+  padding-block: var(--space-5);
+}
+
+.team-experience .team-profile-status {
+  grid-template-columns: minmax(10rem, .65fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+  padding-block: var(--space-5);
+}
+
+.team-experience .team-profile-status span,
+.contact-experience .contact-opportunities > span,
+.contact-experience .contact-channel > span {
+  color: var(--text-on-light-link);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+}
+
+.team-experience .team-principles {
+  gap: clamp(var(--space-6), 4vw, var(--space-12));
+  margin-top: var(--space-10);
+}
+
+.team-experience .team-principle {
+  padding-top: var(--space-5);
+  border-top-width: 1px;
+  border-top-color: var(--brand-teal);
+}
+
+.team-experience .team-principle h3,
+.contact-experience .contact-paths h3 {
+  font-size: var(--text-xl);
+  line-height: var(--leading-heading);
+}
+
+.contact-experience .contact-paths {
+  margin-top: var(--space-10);
+}
+
+.contact-experience .contact-paths article {
+  grid-template-columns: minmax(14rem, .8fr) minmax(0, 1fr) 1.5rem;
+  gap: clamp(var(--space-5), 4vw, var(--space-10));
+  padding-block: var(--space-5);
+}
+
+.contact-experience .contact-paths article > span {
+  color: var(--text-on-light-link);
+}
+
+.contact-experience .contact-opportunities {
+  margin-top: var(--space-10);
+  padding-block: var(--space-5);
+}
+
+.contact-experience .contact-conversation {
+  align-items: start;
+}
+
+.contact-experience .contact-channel {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+}
+
+.contact-experience .contact-channel strong {
+  color: var(--brand-navy);
+  font-size: clamp(var(--text-xl), 2.5vw, var(--text-2xl));
+}
+
+.contact-experience .contact-next-links a {
+  padding-block: var(--space-4);
+  transition: color var(--transition-interactive), border-color var(--transition-interactive);
+}
+
+.company-overview a,
+.team-experience a,
+.contact-experience a {
+  text-underline-offset: .22em;
+}
+
+.company-overview a:focus-visible,
+.team-experience a:focus-visible,
+.contact-experience a:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (max-width: 50rem) {
+  .company-overview .company-hero-grid,
+  .team-experience .team-hero-grid,
+  .contact-experience .contact-hero-grid,
+  .company-overview .company-two-column,
+  .team-experience .team-story-grid,
+  .team-experience .team-leadership,
+  .team-experience .team-section-heading,
+  .contact-experience .contact-section-heading,
+  .contact-experience .contact-conversation,
+  .contact-experience .contact-next-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .company-overview .company-hero h1,
+  .team-experience .team-hero h1,
+  .contact-experience .contact-hero h1 {
+    max-width: 14ch;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+  }
+
+  .company-overview .company-hero-aside,
+  .team-experience .team-hero-aside,
+  .contact-experience .contact-hero-aside {
+    max-width: 44rem;
+  }
+
+  .company-overview .company-practice-line {
+    flex-wrap: wrap;
+  }
+
+  .team-experience .team-principles {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .contact-experience .contact-paths article {
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .contact-experience .contact-paths article h3,
+  .contact-experience .contact-paths article p {
+    grid-column: 1;
+  }
+
+  .contact-experience .contact-paths article > span {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .contact-experience .contact-opportunities {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 36rem) {
+  .company-overview .company-wrap,
+  .team-experience .team-wrap,
+  .contact-experience .contact-wrap {
+    width: calc(100% - 2rem);
+  }
+
+  .company-overview .company-hero,
+  .team-experience .team-hero,
+  .contact-experience .contact-hero {
+    padding-top: var(--space-16);
+  }
+
+  .company-overview .company-eyebrow,
+  .team-experience .team-eyebrow,
+  .contact-experience .contact-eyebrow {
+    align-items: flex-start;
+    font-size: var(--text-micro);
+  }
+
+  .company-overview .company-hero-foot,
+  .team-experience .team-hero-foot,
+  .contact-experience .contact-hero-foot {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .company-overview .company-hero-foot p,
+  .team-experience .team-hero-foot p,
+  .contact-experience .contact-hero-foot p {
+    gap: var(--space-2);
+  }
+
+  .team-experience .team-beliefs li,
+  .team-experience .team-profile-status {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .contact-experience .contact-next-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .company-overview .company-section,
+  .team-experience .team-section,
+  .contact-experience .contact-section {
+    padding-block: var(--space-16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-overview *,
+  .team-experience *,
+  .contact-experience * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
