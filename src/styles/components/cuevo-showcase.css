@@ -55,12 +55,9 @@
 
 
 /* CUEVO identity appears consistently in the editorial masthead and product stage. */
-.cuevo-editorial-brandline {
-  display: inline-flex;
+ .cuevo-editorial-brandline {
+  display: block;
   min-width: 0;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-4);
 }
 .cuevo-editorial-brandline .eyebrow { margin: 0; }
 .cuevo-brand-mark {
@@ -82,4 +79,41 @@
   .cuevo-editorial-brandline { gap: var(--space-3); }
   .cuevo-brand-mark--heading { width: 4.1rem; }
   .cuevo-brand-mark--stage { width: 3.25rem; }
+}
+
+/* Keep the Cuevo symbol attached to its written product name. */
+.cuevo-story-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.cuevo-brand-mark--story {
+  width: clamp(2.1rem, 3vw, 2.7rem);
+  max-height: 2.5rem;
+  flex: 0 0 auto;
+}
+.cuevo-stage-brand-lockup {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+.cuevo-stage-wordmark {
+  color: var(--brand-navy);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+.cuevo-stage-masthead > span {
+  text-align: end;
+}
+@media (max-width: 36rem) {
+  .cuevo-brand-mark--story {
+    width: 2rem;
+    max-height: 2rem;
+  }
+  .cuevo-stage-wordmark { font-size: var(--text-base); }
 }
