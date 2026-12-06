@@ -112,7 +112,7 @@
 .home-methodology-section .eyebrow { color: var(--text-on-dark-accent); }
 
 .home-methodology-section {
-  border-block: 1px solid var(--color-border-inverse);
+  border-block-start: 1px solid var(--color-border-inverse);
 }
 
 .home-methodology-heading {
@@ -400,4 +400,14 @@
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-tight);
+}
+
+
+.home-methodology-cta {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: clamp(var(--space-8), 4vw, var(--space-12));
+}
+@media (max-width: 48rem) {
+  .home-methodology-cta { justify-content: flex-start; }
 }
