@@ -874,3 +874,28 @@ body:has(.home-hero) .header-inner {
     transform: none;
   }
 }
+
+
+/* Header identity refinement: give the mark and wordmark a deliberate lockup. */
+.site-header .brand {
+  gap: clamp(var(--space-2), 1vw, var(--space-3));
+  min-width: max-content;
+  align-items: center;
+}
+.site-header .brand-logo {
+  display: block;
+  width: clamp(3.25rem, 4.2vw, 3.85rem);
+  height: 2.05rem;
+  object-fit: contain;
+  object-position: center;
+}
+.site-header .brand-word {
+  font-size: clamp(var(--text-sm), 1.05vw, var(--text-base));
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+@media (max-width: 40rem) {
+  .site-header .brand-logo { width: 3.25rem; height: 1.8rem; }
+  .site-header .brand-word { font-size: var(--text-sm); }
+}
