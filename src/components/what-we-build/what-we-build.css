@@ -2978,3 +2978,18 @@
     margin: 0;
   }
 }
+
+
+/* Editorial heading scale: keep the page hero distinctive while giving all section headings one consistent scale. */
+.what-we-build .wwb-section h2 {
+  font-size: clamp(2.2rem, 3.8vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+@media (max-width: 640px) {
+  .what-we-build .wwb-section h2 {
+    font-size: clamp(2rem, 7.5vw, 2.65rem);
+    line-height: 1.1;
+  }
+}
