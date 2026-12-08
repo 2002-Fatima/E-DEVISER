@@ -80,7 +80,6 @@
     <span class="mission-globe-interaction__pulse"></span>
     <span data-mission-globe-label>CONNECTING LEARNING. EXPANDING IMPACT.</span>
   </div>
-  <p class="mission-globe-caption" aria-hidden="true"></p>
 </div>
 
 <script>
@@ -113,7 +112,7 @@
       const label = field.querySelector<HTMLElement>('[data-mission-globe-label]');
       const reset = () => {
         field.dataset.activeCountry = 'all';
-        if (label) label.textContent = 'SIX GCC COUNTRIES · ONE SHARED LEARNING MISSION';
+        if (label) label.textContent = 'CONNECTING LEARNING. EXPANDING IMPACT.';
         controls.forEach((button) => button.setAttribute('aria-pressed', 'false'));
       };
       controls.forEach((button) => {
@@ -456,7 +455,7 @@
       field.dataset.activeCountry = index >= 0 ? countries[index].code : 'all';
       if (label) label.textContent = index >= 0
         ? countries[index].label + ' · CONNECTED TO THE GCC'
-        : 'SIX GCC COUNTRIES · ONE SHARED LEARNING MISSION';
+        : 'CONNECTING LEARNING. EXPANDING IMPACT.';
       controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
       render();
     };
