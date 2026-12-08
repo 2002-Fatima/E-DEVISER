@@ -217,6 +217,13 @@
     scale var(--motion-fast) var(--ease-standard);
 }
 
+.mission-globe-country-controls button:nth-child(1) { inset-inline-start: 73%; top: 51%; }
+.mission-globe-country-controls button:nth-child(2) { inset-inline-start: 77%; top: 56%; }
+.mission-globe-country-controls button:nth-child(3) { inset-inline-start: 80%; top: 60%; }
+.mission-globe-country-controls button:nth-child(4) { inset-inline-start: 83%; top: 48%; }
+.mission-globe-country-controls button:nth-child(5) { inset-inline-start: 25%; top: 37%; }
+.mission-globe-country-controls button:nth-child(6) { inset-inline-start: 53%; top: 28%; }
+
 .mission-globe-country-controls button::after {
   position: absolute;
   z-index: 0;
@@ -364,6 +371,22 @@
   border-radius: 50%;
   background: var(--brand-teal-light);
   box-shadow: 0 0 8px color-mix(in srgb, var(--brand-teal) 80%, transparent);
+}
+
+.mission-globe-regions {
+  position: absolute;
+  z-index: 4;
+  inset-block-end: 4.2%;
+  inset-inline-start: 50%;
+  width: min(90%, 32rem);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.065em;
+  line-height: 1.7;
+  text-align: center;
+  transform: translateX(-50%);
 }
 
 .mission-globe-caption {
