@@ -1,4 +1,4 @@
-<div class="mission-globe-field" data-mission-globe role="group" aria-label="Interactive globe showing E Deviser connecting the six GCC countries through a shared learning mission">
+<div class="mission-globe-field" data-mission-globe role="group" aria-label="A connected global learning mission linking Pakistan, the GCC, Europe and the United States">
   <svg class="mission-globe-art" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
     <defs>
       <radialGradient id="mission-ocean" cx="34%" cy="27%" r="78%">
@@ -69,16 +69,8 @@
     <circle cx="551" cy="225" r="3.5" fill="var(--brand-teal-light)" filter="url(#mission-soft-glow)"/>
   </svg>
   <div class="mission-globe-atmosphere" aria-hidden="true"></div>
-  <p class="mission-globe-heading" aria-hidden="true">ONE REGION <span>·</span> ONE SHARED FUTURE</p>
+  <p class="mission-globe-heading" aria-hidden="true">ONE CONNECTED LEARNING FUTURE</p>
   <canvas class="mission-globe-canvas" data-mission-globe-canvas aria-hidden="true"></canvas>
-  <div class="mission-globe-country-controls" data-mission-globe-controls role="group" aria-label="Explore GCC countries">
-    <button type="button" data-gcc-index="0" aria-pressed="false" aria-label="Saudi Arabia"><span>SA</span></button>
-    <button type="button" data-gcc-index="1" aria-pressed="false" aria-label="Kuwait"><span>KW</span></button>
-    <button type="button" data-gcc-index="2" aria-pressed="false" aria-label="Bahrain"><span>BH</span></button>
-    <button type="button" data-gcc-index="3" aria-pressed="false" aria-label="Qatar"><span>QA</span></button>
-    <button type="button" data-gcc-index="4" aria-pressed="false" aria-label="United Arab Emirates"><span>AE</span></button>
-    <button type="button" data-gcc-index="5" aria-pressed="false" aria-label="Oman"><span>OM</span></button>
-  </div>
   <button class="mission-globe-core" type="button" data-gcc-core aria-label="Show the shared GCC learning mission">
     <span class="mission-globe-core__halo" aria-hidden="true"></span>
     <img src="/brand/edeviser-mark.png" alt="" width="837" height="420" loading="lazy" decoding="async" />
@@ -86,9 +78,9 @@
   </button>
   <div class="mission-globe-interaction" aria-live="polite" aria-atomic="true">
     <span class="mission-globe-interaction__pulse"></span>
-    <span data-mission-globe-label>SIX GCC COUNTRIES · ONE SHARED LEARNING MISSION</span>
+    <span data-mission-globe-label>CONNECTING LEARNING. EXPANDING IMPACT.</span>
   </div>
-  <p class="mission-globe-caption" aria-hidden="true">SAUDI ARABIA · KUWAIT · BAHRAIN · QATAR · UAE · OMAN</p>
+  <p class="mission-globe-caption" aria-hidden="true"></p>
 </div>
 
 <script>
@@ -138,12 +130,12 @@
     }
 
     const countries = [
-      { code: 'SA', label: 'SAUDI ARABIA', lat: 24.7, lon: 46.7 },
-      { code: 'KW', label: 'KUWAIT', lat: 29.3, lon: 47.5 },
-      { code: 'BH', label: 'BAHRAIN', lat: 26.1, lon: 50.6 },
+      { code: 'PK', label: 'PAKISTAN', lat: 30.4, lon: 69.3 },
       { code: 'QA', label: 'QATAR', lat: 25.3, lon: 51.5 },
+      { code: 'SA', label: 'SAUDI ARABIA', lat: 24.7, lon: 46.7 },
       { code: 'AE', label: 'UNITED ARAB EMIRATES', lat: 24.4, lon: 54.4 },
-      { code: 'OM', label: 'OMAN', lat: 23.6, lon: 58.5 },
+      { code: 'EU', label: 'EUROPE', lat: 50.1, lon: 14.4 },
+      { code: 'US', label: 'UNITED STATES', lat: 38.9, lon: -77.0 },
     ];
     const countryVectors = new Float32Array(countries.flatMap(({ lat, lon }) => {
       const phi = lat * Math.PI / 180;
