@@ -409,7 +409,7 @@
     let height = 0;
     let dpr = 1;
     let elapsed = 0;
-    let rotation = -50 * Math.PI / 180;
+    let rotation = 15 * Math.PI / 180;
     let raf = 0;
     let last = 0;
     let visible = true;
@@ -484,7 +484,7 @@
       const delta = Math.min(48, time - last);
       last = time;
       elapsed += delta / 1000;
-      rotation = -50 * Math.PI / 180 + Math.sin(elapsed * 0.12) * 0.012;
+      rotation = 15 * Math.PI / 180 + Math.sin(elapsed * 0.12) * 0.012;
       render();
       raf = requestAnimationFrame(tick);
     };
