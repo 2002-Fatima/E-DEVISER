@@ -250,41 +250,6 @@
   text-shadow: 0 1px 5px color-mix(in srgb, var(--brand-ink) 42%, transparent);
 }
 
-.mission-globe-interaction {
-  position: absolute;
-  z-index: 6;
-  inset-block-end: 2.45rem;
-  inset-inline-start: 50%;
-  display: inline-flex;
-  min-height: 2rem;
-  align-items: center;
-  gap: var(--space-2);
-  max-width: calc(100% - 2rem);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid color-mix(in srgb, var(--brand-teal) 28%, transparent);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--brand-ink) 91%, transparent);
-  color: color-mix(in srgb, var(--brand-teal-light) 92%, transparent);
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  letter-spacing: 0.095em;
-  text-align: center;
-  white-space: nowrap;
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--brand-ink) 10%, transparent);
-  transform: translateX(-50%);
-  pointer-events: none;
-  backdrop-filter: blur(12px);
-}
-
-.mission-globe-interaction__pulse {
-  width: 0.34rem;
-  height: 0.34rem;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: var(--brand-teal-light);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--brand-teal) 80%, transparent);
-}
-
 .mission-globe-caption {
   position: absolute;
   z-index: 4;
@@ -416,14 +381,7 @@
     inset-block-start: 1%;
     font-size: var(--text-micro);
     letter-spacing: 0.14em;
-  }
-
-  .mission-globe-country-controls button {
-    width: 1.9rem;
-    height: 1.9rem;
-    font-size: var(--text-micro);
-  }
-}
+  }}
 
 @media (max-width: 30rem) {
   .home-mission-copy h2 {
