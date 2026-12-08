@@ -395,7 +395,7 @@
     let height = 0;
     let dpr = 1;
     let elapsed = 0;
-    let rotation = -58 * Math.PI / 180;
+    let rotation = 58 * Math.PI / 180;
     let raf = 0;
     let last = 0;
     let visible = true;
@@ -404,7 +404,7 @@
 
     const project = (lat, lon, cx, cy, radius, angle) => {
       const phi = lat * Math.PI / 180;
-      const lambda = (lon * Math.PI / 180) + angle;
+      const lambda = (lon * Math.PI / 180) - angle;
       const x = Math.cos(phi) * Math.sin(lambda);
       const y = -(Math.cos(25 * Math.PI / 180) * Math.sin(phi) - Math.sin(25 * Math.PI / 180) * Math.cos(phi) * Math.cos(lambda));
       return { x: cx + x * radius, y: cy + y * radius };
@@ -467,7 +467,7 @@
       const delta = Math.min(48, time - last);
       last = time;
       elapsed += delta / 1000;
-      rotation = -58 * Math.PI / 180 + Math.sin(elapsed * 0.12) * 0.012;
+      rotation = 58 * Math.PI / 180 + Math.sin(elapsed * 0.12) * 0.012;
       render();
       raf = requestAnimationFrame(tick);
     };
