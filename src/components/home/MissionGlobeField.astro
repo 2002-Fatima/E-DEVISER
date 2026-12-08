@@ -295,9 +295,9 @@
         });
         context.closePath();
 
-        const gcc = polygon.role === 'focus';
+        const focusRegion = polygon.role === 'focus';
         const land = context.createLinearGradient(px(42), py(38), px(60), py(12));
-        if (gcc) {
+        if (focusRegion) {
           land.addColorStop(0, brandColor('--brand-teal-light'));
           land.addColorStop(0.48, brandColor('--brand-teal'));
           land.addColorStop(1, brandColor('--color-primary-strong'));
@@ -307,19 +307,19 @@
           land.addColorStop(1, brandColor('--brand-navy'));
         }
         context.fillStyle = land;
-        context.shadowColor = gcc ? brandRgba('--brand-teal', 0.20) : brandRgba('--brand-blue', 0.10);
-        context.shadowBlur = gcc ? 7 : 3;
+        context.shadowColor = focusRegion ? brandRgba('--brand-teal', 0.20) : brandRgba('--brand-blue', 0.10);
+        context.shadowBlur = focusRegion ? 7 : 3;
         context.fill();
         context.shadowBlur = 0;
-        context.strokeStyle = gcc ? brandRgba('--brand-teal-light', 0.74) : brandRgba('--brand-blue-light', 0.30);
-        context.lineWidth = gcc ? 1.5 : 0.9;
+        context.strokeStyle = focusRegion ? brandRgba('--brand-teal-light', 0.74) : brandRgba('--brand-blue-light', 0.30);
+        context.lineWidth = focusRegion ? 1.5 : 0.9;
         context.stroke();
 
         // Fine relief lines are clipped to each land polygon, suggesting
         // terrain without inventing borders or political subdivisions.
         context.save();
         context.clip();
-        context.strokeStyle = gcc ? brandRgba('--brand-teal-light', 0.14) : brandRgba('--brand-blue-light', 0.075);
+        context.strokeStyle = focusRegion ? brandRgba('--brand-teal-light', 0.14) : brandRgba('--brand-blue-light', 0.075);
         context.lineWidth = 0.85;
         for (let band = 0; band < 5; band += 1) {
           const y = py(37 - band * 5.5);
