@@ -453,9 +453,7 @@
     const setActive = (index) => {
       active = index;
       field.dataset.activeCountry = index >= 0 ? countries[index].code : 'all';
-      if (label) label.textContent = index >= 0
-        ? countries[index].label + ' · CONNECTED TO THE GCC'
-        : 'CONNECTING LEARNING. EXPANDING IMPACT.';
+      if (label) label.textContent = 'CONNECTING LEARNING. EXPANDING IMPACT.';
       controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
       render();
     };
@@ -467,6 +465,7 @@
       countries.forEach((country, index) => {
         const point = project(country.lat, country.lon, cx, cy, radius, rotation);
         const button = controls[index];
+        if (!button) return;
         const offset = labelOffsets[index];
         const x = point.x + offset[0] * radius;
         const y = point.y + offset[1] * radius;
