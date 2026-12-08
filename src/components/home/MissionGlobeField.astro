@@ -479,7 +479,7 @@
       gl.useProgram(program);
       gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
       gl.uniform1f(uniforms.time, elapsed);
-      gl.uniform1f(uniforms.rotation, rotation);
+      gl.uniform1f(uniforms.rotation, -rotation);
       gl.uniform1f(uniforms.reveal, reducedMotion.matches ? 1 : Math.min(1, elapsed / 4.5));
       gl.uniform1i(uniforms.focus, active);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
