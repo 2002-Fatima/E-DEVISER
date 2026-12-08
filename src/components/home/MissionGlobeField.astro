@@ -517,7 +517,7 @@
       const delta = Math.min(48, time - last);
       last = time;
       elapsed += delta / 1000;
-      rotation = 15 * Math.PI / 180 + Math.sin(elapsed * 0.12) * 0.012;
+      rotation = 25 * Math.PI / 180 + Math.sin(elapsed * 0.12) * 0.012;
       render();
       raf = requestAnimationFrame(tick);
     };
