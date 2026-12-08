@@ -477,7 +477,7 @@
         button.style.opacity = String(signalReveal);
         button.hidden = point.z <= 0.01;
       });
-      const target = project(25.4, 51.2, cx, cy, radius, rotation);
+      const target = { x: cx, y: cy };
       if (core) {
         core.style.left = (target.x / width * 100) + '%';
         core.style.top = (target.y / height * 100) + '%';
