@@ -43,11 +43,11 @@ export const site = {
   shortName: 'E Deviser',
   cuevoUrl: 'https://cuevo.tech/',
   description:
-    'E Deviser builds agentic intelligent systems for complex problems, combining AI, data, and domain intelligence with education-first thinking.',
+    'Combining AI, data, and domain expertise to solve complex problems. We’re building in education.',
   footerText:
-    'E Deviser builds intelligent systems for complex problems with a focus on learning and decision-making.',
+    'Combining AI, data, and domain expertise to solve complex problems. We’re building in education.',
   missionStatement:
-    'To improve learning outcomes for 10 million learners across the GCC by 2030.',
+    'Better learning outcomes for 10 million learners by 2030.',
   contactEmail: '',
   contactFormEndpoint: '',
 };
