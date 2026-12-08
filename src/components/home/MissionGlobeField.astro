@@ -71,14 +71,6 @@
   <div class="mission-globe-atmosphere" aria-hidden="true"></div>
   <p class="mission-globe-heading" aria-hidden="true">ONE CONNECTED LEARNING FUTURE</p>
   <canvas class="mission-globe-canvas" data-mission-globe-canvas aria-hidden="true"></canvas>
-  <div class="mission-globe-country-controls" data-mission-globe-controls role="group" aria-label="Connected regions">
-    <button type="button" data-gcc-index="0" aria-pressed="false" aria-label="Saudi Arabia"><span>SA</span></button>
-    <button type="button" data-gcc-index="1" aria-pressed="false" aria-label="Qatar"><span>QA</span></button>
-    <button type="button" data-gcc-index="2" aria-pressed="false" aria-label="United Arab Emirates"><span>AE</span></button>
-    <button type="button" data-gcc-index="3" aria-pressed="false" aria-label="Pakistan"><span>PK</span></button>
-    <button type="button" data-gcc-index="4" aria-pressed="false" aria-label="United States"><span>US</span></button>
-    <button type="button" data-gcc-index="5" aria-pressed="false" aria-label="Europe"><span>EU</span></button>
-  </div>
   <div class="mission-globe-core" data-gcc-core role="img" aria-label="E Deviser connection hub">
     <span class="mission-globe-core__halo" aria-hidden="true"></span>
     <img src="/brand/edeviser-mark.png" alt="" width="837" height="420" loading="lazy" decoding="async" />
@@ -151,7 +143,6 @@
       'uniform sampler2D uMap;',
       'uniform vec3 uCountries[6];',
       'uniform vec3 uTarget;',
-      'uniform int uFocus;',
       'const float PI = 3.14159265359;',
       'vec3 rotateY(vec3 p, float a){ float c=cos(a), s=sin(a); return vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z); }',
       'vec3 geoFromScreen(vec3 p, float rotation){ float c=cos(25.0*PI/180.0), s=sin(25.0*PI/180.0); vec3 untilted=vec3(p.x,c*p.y+s*p.z,-s*p.y+c*p.z); return rotateY(untilted,rotation); }',
@@ -196,12 +187,11 @@
       '  for(int i=0;i<6;i++){',
       '    vec3 origin=uCountries[i];',
       '    float d=routeDistance(world,origin,target);',
-      '    float focus=(uFocus<0)?1.0:((uFocus==i)?1.55:0.22);',
       '    float signalReveal=smoothstep(0.035+float(i)*0.045,0.24+float(i)*0.045,uReveal);',
       '    float routeReveal=smoothstep(0.22+float(i)*0.055,0.52+float(i)*0.055,uReveal);',
-      '    routeLight=max(routeLight,(1.0-smoothstep(0.0045,0.012,d))*focus*routeReveal);',
+      '    routeLight=max(routeLight,(1.0-smoothstep(0.0045,0.012,d))*routeReveal);',
       '    float cd=acos(clamp(dot(world,origin),-1.0,1.0));',
-      '    countryLight=max(countryLight,(1.0-smoothstep(0.010,0.036,cd))*focus*signalReveal);',
+      '    countryLight=max(countryLight,(1.0-smoothstep(0.010,0.036,cd))*signalReveal);',
       '    float pulseT=mod(uTime*0.13+float(i)/6.0,1.0);',
       '    vec3 pulsePoint=sphericalMix(origin,target,pulseT);',
       '    float pd=acos(clamp(dot(world,pulsePoint),-1.0,1.0));',
@@ -349,18 +339,6 @@
         .filter((polygon) => polygon.role === 'gcc')
         .forEach(drawPolygon);
 
-      // Bahrain is geographically tiny at this scale. Its true location is
-      // retained by the interactive marker; this restrained island glint keeps
-      // the island nation legible on the rendered surface.
-      context.save();
-      context.fillStyle = brandColor('--brand-teal-light');
-      context.shadowColor = brandRgba('--brand-teal', 0.72);
-      context.shadowBlur = 5;
-      context.beginPath();
-      context.ellipse(px(50.55), py(26.07), 2.1, 3.2, -0.18, 0, Math.PI * 2);
-      context.fill();
-      context.restore();
-
       // Fine deterministic surface grain keeps the ocean and land from feeling
       // like flat vector fills. This is generated locally and uploaded once.
       const pixels = context.getImageData(0, 0, w, h);
@@ -404,18 +382,15 @@
       map: uniform('uMap'),
       countries: uniform('uCountries[0]'),
       target: uniform('uTarget'),
-      focus: uniform('uFocus'),
     };
     gl.uniform1i(uniforms.map, 0);
     gl.uniform3fv(uniforms.countries, countryVectors);
     gl.uniform3fv(uniforms.target, targetVector);
     gl.clearColor(0, 0, 0, 0);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const controls = Array.from(field.querySelectorAll<HTMLButtonElement>('[data-gcc-index]'));
     const core = field.querySelector<HTMLElement>('[data-gcc-core]');
     const abort = new AbortController();
     const listeners = { signal: abort.signal };
-    const labelOffsets = [[-0.20,-0.12],[-0.09,-0.21],[0.10,-0.20],[0.22,-0.08],[0.19,0.15],[-0.12,0.22]];
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -425,7 +400,6 @@
     let last = 0;
     let visible = true;
     let disposed = false;
-    let active = -1;
     let firstFramePresented = false;
 
     const project = (lat, lon, cx, cy, radius, angle) => {
@@ -433,36 +407,13 @@
       const lambda = (lon * Math.PI / 180) + angle;
       const x = Math.cos(phi) * Math.sin(lambda);
       const y = -(Math.cos(25 * Math.PI / 180) * Math.sin(phi) - Math.sin(25 * Math.PI / 180) * Math.cos(phi) * Math.cos(lambda));
-      const z = Math.sin(25 * Math.PI / 180) * Math.sin(phi) + Math.cos(25 * Math.PI / 180) * Math.cos(phi) * Math.cos(lambda);
-      return { x: cx + x * radius, y: cy + y * radius, z };
-    };
-
-    const setActive = (index) => {
-      active = index;
-      field.dataset.activeCountry = index >= 0 ? countries[index].code : 'all';
-      controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      render();
+      return { x: cx + x * radius, y: cy + y * radius };
     };
 
     const layoutSignals = () => {
       const radius = Math.min(width, height) * 0.455;
       const cx = width * 0.5;
       const cy = height * 0.49;
-      countries.forEach((country, index) => {
-        const point = project(country.lat, country.lon, cx, cy, radius, rotation);
-        const button = controls[index];
-        const offset = labelOffsets[index];
-        if (!button) return;
-        const x = point.x + offset[0] * radius;
-        const y = point.y + offset[1] * radius;
-        button.style.left = (x / width * 100) + '%';
-        button.style.top = (y / height * 100) + '%';
-        button.style.setProperty('--country-leader-length', Math.hypot(point.x - x, point.y - y) + 'px');
-        button.style.setProperty('--country-leader-angle', Math.atan2(point.y - y, point.x - x) + 'rad');
-        const signalReveal = reducedMotion.matches ? 1 : Math.max(0, Math.min(1, (elapsed - index * 0.16) / 0.72));
-        button.style.opacity = String(signalReveal);
-        button.hidden = point.z <= 0.01;
-      });
       const target = project(25.4, 51.2, cx, cy, radius, rotation);
       if (core) {
         core.style.left = (target.x / width * 100) + '%';
@@ -481,8 +432,7 @@
       gl.uniform1f(uniforms.time, elapsed);
       gl.uniform1f(uniforms.rotation, -rotation);
       gl.uniform1f(uniforms.reveal, reducedMotion.matches ? 1 : Math.min(1, elapsed / 4.5));
-      gl.uniform1i(uniforms.focus, active);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
       layoutSignals();
 
       // Keep the SVG artwork as a true fallback until WebGL has completed
@@ -534,16 +484,6 @@
       raf = requestAnimationFrame(tick);
     };
 
-
-    controls.forEach((button, index) => {
-      button.addEventListener('click', () => setActive(index), listeners);
-      button.addEventListener('focus', () => setActive(index), listeners);
-      button.addEventListener('pointerleave', () => {
-        if (document.activeElement !== button) setActive(-1);
-      }, listeners);
-      button.addEventListener('blur', () => setActive(-1), listeners);
-    });
-    core?.addEventListener('click', () => setActive(-1), listeners);
 
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
