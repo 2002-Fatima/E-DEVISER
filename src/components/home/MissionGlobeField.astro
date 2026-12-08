@@ -109,12 +109,12 @@
     }
 
     const countries = [
-      { code: 'SA', label: 'SAUDI ARABIA', lat: 24.7, lon: 46.7 },
-      { code: 'QA', label: 'QATAR', lat: 25.3, lon: 51.5 },
-      { code: 'AE', label: 'UNITED ARAB EMIRATES', lat: 24.4, lon: 54.4 },
-      { code: 'PK', label: 'PAKISTAN', lat: 30.4, lon: 69.3 },
-      { code: 'US', label: 'UNITED STATES', lat: 39.8, lon: -98.6 },
-      { code: 'EU', label: 'EUROPE', lat: 50.8, lon: 10.2 },
+      { lat: 24.7, lon: 46.7 },
+      { lat: 25.3, lon: 51.5 },
+      { lat: 24.4, lon: 54.4 },
+      { lat: 30.4, lon: 69.3 },
+      { lat: 39.8, lon: -98.6 },
+      { lat: 50.8, lon: 10.2 },
     ];
     const countryVectors = new Float32Array(countries.flatMap(({ lat, lon }) => {
       const phi = lat * Math.PI / 180;
@@ -295,7 +295,7 @@
         });
         context.closePath();
 
-        const gcc = polygon.role === 'gcc';
+        const gcc = polygon.role === 'focus';
         const land = context.createLinearGradient(px(42), py(38), px(60), py(12));
         if (gcc) {
           land.addColorStop(0, brandColor('--brand-teal-light'));
@@ -336,7 +336,7 @@
         .filter((polygon) => polygon.role === 'region')
         .forEach(drawPolygon);
       missionRegionPolygons
-        .filter((polygon) => polygon.role === 'gcc')
+        .filter((polygon) => polygon.role === 'focus')
         .forEach(drawPolygon);
 
       // Fine deterministic surface grain keeps the ocean and land from feeling
