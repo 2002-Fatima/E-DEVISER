@@ -6,6 +6,7 @@ import InitiativesVolume from '../../components/our-work/InitiativesVolume.astro
 import PartnershipsVolume from '../../components/our-work/PartnershipsVolume.astro';
 import ForumsEventsVolume from '../../components/our-work/ForumsEventsVolume.astro';
 import InTheFieldVolume from '../../components/our-work/InTheFieldVolume.astro';
+import RecognitionVolume from '../../components/our-work/RecognitionVolume.astro';
 import StoriesSection from '../../components/our-work/StoriesSection.astro';
 import WorkClosingSection from '../../components/our-work/WorkClosingSection.astro';
 
@@ -15,11 +16,12 @@ const navItems = [
   { label: 'Partnerships', href: '#partnerships' },
   { label: 'Forums & Events', href: '#forums-events' },
   { label: 'In the Field', href: '#in-the-field' },
+  { label: 'Recognition & Features', href: '#recognition' },
 ];
 const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Our Work' }];
 ---
 
-<MainLayout title="Our Work" description="A field record of E Deviser's incubation, ecosystem, partnerships, forums, events, and work in the field." breadcrumbs={breadcrumbs}>
+<MainLayout title="Our Work" description="A field record of E Deviser's incubation, ecosystem, partnerships, forums, events, field work, recognition and features." breadcrumbs={breadcrumbs}>
   <OurWorkHero />
   <SectionNavigation items={navItems} class="our-work-section-nav" />
   <StoriesSection />
@@ -27,6 +29,7 @@ const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Our Work' }];
   <PartnershipsVolume />
   <ForumsEventsVolume />
   <InTheFieldVolume />
+  <RecognitionVolume />
   <WorkClosingSection />
 </MainLayout>
 
