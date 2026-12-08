@@ -415,7 +415,7 @@
     let last = 0;
     let visible = true;
     let disposed = false;
-    let active = -1;
+    const active = -1;
     let firstFramePresented = false;
 
     const project = (lat, lon, cx, cy, radius, angle) => {
@@ -502,15 +502,6 @@
       raf = requestAnimationFrame(tick);
     };
 
-    controls.forEach((button, index) => {
-      button.addEventListener('pointerenter', () => setActive(index), listeners);
-      button.addEventListener('focus', () => setActive(index), listeners);
-      button.addEventListener('click', () => setActive(index), listeners);
-      button.addEventListener('pointerleave', () => {
-        if (document.activeElement !== button) setActive(-1);
-      }, listeners);
-      button.addEventListener('blur', () => setActive(-1), listeners);
-    });
 
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
