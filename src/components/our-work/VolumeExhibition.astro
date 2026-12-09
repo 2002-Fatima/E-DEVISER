@@ -27,7 +27,7 @@ const { volume, title, images } = Astro.props;
       <div>
         <p class="work-volume-exhibition-kicker">THE COLLECTION · VOL. {volume}</p>
         <h3>{title}</h3>
-        <p>Every photograph in this volume's dedicated archive, gathered in one place.</p>
+        <p>A volume-specific photographic archive, presented in a consistent, full-image grid.</p>
       </div>
       <span class="work-volume-exhibition-total">{String(images.length).padStart(2, '0')} IMAGES</span>
     </header>
@@ -47,7 +47,7 @@ const { volume, title, images } = Astro.props;
           />
           <figcaption>
             <span>{volume}.{String(i + 1).padStart(2, '0')}</span>
-            <span>{title} archive</span>
+            <span>{title}</span>
           </figcaption>
         </figure>
       ))}
