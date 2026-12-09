@@ -33,7 +33,7 @@ const { volume, title, images } = Astro.props;
     </header>
 
     <div class="work-volume-exhibition-grid">
-      {images.map((image, index) => (
+      {images.map((image, i) => (
         <figure class="work-volume-exhibition-card">
           <Picture
             src={image}
@@ -41,7 +41,7 @@ const { volume, title, images } = Astro.props;
             sizes="(max-width: 36rem) 50vw, (max-width: 64rem) 50vw, 33vw"
             formats={['avif', 'webp']}
             fallbackFormat="webp"
-            alt={`Photograph ${index + 1} from E Deviser's ${title} archive`}
+            alt={`Photograph ${i + 1} from E Deviser's ${title} archive`}
             loading="lazy"
             decoding="async"
           />
