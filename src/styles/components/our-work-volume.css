@@ -37,7 +37,7 @@
 .work-volume-cover-wash { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--brand-ink) 5%, transparent), color-mix(in srgb, var(--brand-ink) 32%, transparent) 58%, var(--volume-ink) 100%), linear-gradient(0deg, color-mix(in srgb, var(--brand-ink) 70%, transparent), transparent 48%); }
 .work-volume-cover-index { position: absolute; inset-inline-start: clamp(1.5rem, 4vw, 3.5rem); bottom: clamp(1.2rem, 3vw, 2.5rem); color: var(--color-text-inverse-muted); font-family: var(--font-mono); font-size: var(--text-display); font-weight: 400; letter-spacing: -.1em; line-height: .8; }
 .work-volume-cover-rule { position: absolute; top: 10%; bottom: 10%; inset-inline-end: 16%; width: 1px; background: linear-gradient(transparent, color-mix(in srgb, var(--brand-teal) 70%, transparent), transparent); }
-.work-volume-cover-mark { position: absolute; top: clamp(1.4rem, 3vw, 2.5rem); inset-inline-start: clamp(1.5rem, 4vw, 3.5rem); color: color-mix(in srgb, var(--brand-teal-light) 90%, transparent); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .18em; }
+.work-volume-cover-mark { position: absolute; top: clamp(1.4rem, 3vw, 2.5rem); inset-inline-start: clamp(1.5rem, 4vw, 3.5rem); color: color-mix(in srgb, var(--brand-teal-light) 90%, transparent); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .18em; word-spacing: .25em; }
 .work-volume-cover-copy { position: relative; z-index: 1; grid-column: 2; align-self: center; max-width: 34rem; padding: clamp(var(--space-8), 5vw, var(--space-20)) clamp(var(--space-6), 5vw, var(--space-20)) clamp(var(--space-8), 5vw, var(--space-16)) clamp(var(--space-4), 2vw, var(--space-8)); }
 .work-volume-kicker, .work-volume-page-label { color: var(--volume-teal); font-family: var(--font-mono); font-size: var(--text-micro); letter-spacing: .16em; line-height: 1.5; }
 .work-volume-cover-copy h3 { max-width: 10ch; margin-block: var(--space-5); color: var(--color-white); font-size: var(--text-display); line-height: .96; letter-spacing: -.065em; }
@@ -194,6 +194,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   letter-spacing: .18em;
+  word-spacing: .25em;
 }
 .our-work-reader-guide-intro h3 {
   max-width: 10ch;
