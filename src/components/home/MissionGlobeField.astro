@@ -51,17 +51,17 @@
       </g>
       <path d="M340 307c19-13 39-16 59-7 12 6 19 17 21 30-13 16-30 24-50 23-18-1-30-13-37-28Z" fill="url(#mission-gulf-glow)" filter="url(#mission-soft-glow)"/>
       <g class="mission-great-circle-arcs" fill="none" stroke="url(#mission-route-gradient)" stroke-linecap="round" filter="url(#mission-soft-glow)">
-        <path d="M348 327 Q365 294 369 315" stroke-width="2.1"/>
-        <path d="M369 315 Q382 293 389 321" stroke-width="1.8"/>
-        <path d="M389 321 Q411 299 414 330" stroke-width="1.8"/>
-        <path d="M348 327 Q370 360 384 344" stroke-width="1.7"/>
-        <path d="M384 344 Q402 365 401 343" stroke-width="1.5"/>
-        <path d="M401 343 Q426 342 414 330" stroke-width="1.4"/>
+        <path d="M188 168 Q278 82 392 322" stroke-width="2.1"/>
+        <path d="M306 212 Q342 235 392 322" stroke-width="1.8"/>
+        <path d="M430 266 Q425 296 392 322" stroke-width="1.8"/>
+        <path d="M348 327 Q365 294 392 322" stroke-width="1.7"/>
+        <path d="M369 315 Q382 293 392 322" stroke-width="1.5"/>
+        <path d="M411 337 Q401 350 392 322" stroke-width="1.4"/>
       </g>
       <g fill="var(--brand-teal-light)" stroke="var(--brand-teal)" stroke-width="2" filter="url(#mission-soft-glow)">
-        <circle cx="348" cy="327" r="4"/><circle cx="369" cy="315" r="3.4"/>
-        <circle cx="389" cy="321" r="3.2"/><circle cx="401" cy="343" r="3.5"/>
-        <circle cx="414" cy="330" r="3.2"/><circle cx="384" cy="344" r="3.1"/>
+        <circle cx="188" cy="168" r="4"/><circle cx="306" cy="212" r="3.4"/>
+        <circle cx="430" cy="266" r="3.2"/><circle cx="348" cy="327" r="3.5"/>
+        <circle cx="369" cy="315" r="3.2"/><circle cx="411" cy="337" r="3.1"/>
       </g>
     </g>
     <circle cx="320" cy="320" r="214" fill="none" stroke="var(--brand-teal-light)" stroke-opacity=".78" stroke-width="1.5"/>
@@ -336,18 +336,6 @@
       missionRegionPolygons
         .filter((polygon) => polygon.role === 'gcc')
         .forEach(drawPolygon);
-
-      // Bahrain is geographically tiny at this scale. Its true location is
-      // retained by the interactive marker; this restrained island glint keeps
-      // the island nation legible on the rendered surface.
-      context.save();
-      context.fillStyle = brandColor('--brand-teal-light');
-      context.shadowColor = brandRgba('--brand-teal', 0.72);
-      context.shadowBlur = 5;
-      context.beginPath();
-      context.ellipse(px(50.55), py(26.07), 2.1, 3.2, -0.18, 0, Math.PI * 2);
-      context.fill();
-      context.restore();
 
       // Fine deterministic surface grain keeps the ocean and land from feeling
       // like flat vector fills. This is generated locally and uploaded once.
