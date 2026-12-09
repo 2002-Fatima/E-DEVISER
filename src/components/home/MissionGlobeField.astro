@@ -49,14 +49,14 @@
         <path d="M372 344 389 337 404 346 410 361 401 374 384 371Z"/>
         <path d="M411 376 429 369 445 378 449 395 435 405 419 398Z"/>
       </g>
-      <path d="M340 307c19-13 39-16 59-7 12 6 19 17 21 30-13 16-30 24-50 23-18-1-30-13-37-28Z" fill="url(#mission-gulf-glow)" filter="url(#mission-soft-glow)"/>
+      <path d="M288 307c19-13 39-16 59-7 12 6 19 17 21 30-13 16-30 24-50 23-18-1-30-13-37-28Z" fill="url(#mission-gulf-glow)" filter="url(#mission-soft-glow)"/>
       <g class="mission-great-circle-arcs" fill="none" stroke="url(#mission-route-gradient)" stroke-linecap="round" filter="url(#mission-soft-glow)">
-        <path d="M188 168 Q278 82 392 322" stroke-width="2.1"/>
-        <path d="M306 212 Q342 235 392 322" stroke-width="1.8"/>
-        <path d="M430 266 Q425 296 392 322" stroke-width="1.8"/>
-        <path d="M348 327 Q365 294 392 322" stroke-width="1.7"/>
-        <path d="M369 315 Q382 293 392 322" stroke-width="1.5"/>
-        <path d="M411 337 Q401 350 392 322" stroke-width="1.4"/>
+        <path d="M188 168 Q248 228 320 320" stroke-width="2.1"/>
+        <path d="M306 212 Q322 260 320 320" stroke-width="1.8"/>
+        <path d="M430 266 Q372 300 320 320" stroke-width="1.8"/>
+        <path d="M348 327 Q332 312 320 320" stroke-width="1.7"/>
+        <path d="M369 315 Q344 300 320 320" stroke-width="1.5"/>
+        <path d="M411 337 Q360 346 320 320" stroke-width="1.4"/>
       </g>
       <g fill="var(--brand-teal-light)" stroke="var(--brand-teal)" stroke-width="2" filter="url(#mission-soft-glow)">
         <circle cx="188" cy="168" r="4"/><circle cx="306" cy="212" r="3.4"/>
@@ -117,11 +117,8 @@
       const lambda = lon * Math.PI / 180;
       return [Math.cos(phi) * Math.sin(lambda), Math.sin(phi), Math.cos(phi) * Math.cos(lambda)];
     }));
-    const targetVector = new Float32Array([
-      Math.cos(25.4 * Math.PI / 180) * Math.sin(51.2 * Math.PI / 180),
-      Math.sin(25.4 * Math.PI / 180),
-      Math.cos(25.4 * Math.PI / 180) * Math.cos(51.2 * Math.PI / 180),
-    ]);
+    // E Deviser is the central network node; the globe is oriented as a global overview.
+    const targetVector = new Float32Array([0, 0, 1]);
 
     const vertexSource = [
       'attribute vec2 aPosition;',
@@ -199,11 +196,11 @@
       `  color+=vec3(${brandRgb('--brand-blue')})*routeLight*0.72;`,
       `  color+=vec3(${brandRgb('--brand-teal-light')})*countryLight*signalReveal*0.72;`,
       `  color+=vec3(${brandRgb('--brand-teal-light')})*pulseLight*0.62;`,
-      '  vec3 gulf=uTarget;',
-      '  float gulfDistance=acos(clamp(dot(world,gulf),-1.0,1.0));',
-      '  float convergence=(1.0-smoothstep(0.012,0.085,gulfDistance))*smoothstep(0.78,0.98,uReveal);',
+      '  vec3 missionCore=uTarget',
+      '  float coreDistance=acos(clamp(dot(world,missionCore),-1.0,1.0));',
+      '  float convergence=(1.0-smoothstep(0.012,0.085,coreDistance))*smoothstep(0.78,0.98,uReveal);',
       '  float convergenceBreath=0.94+0.06*sin(uTime*1.1);',
-      '  float convergenceHalo=(1.0-smoothstep(0.07,0.22,gulfDistance))*convergence;',
+      '  float convergenceHalo=(1.0-smoothstep(0.07,0.22,coreDistance))*convergence;',
       `  color+=vec3(${brandRgb('--brand-teal')})*convergence*convergenceBreath*0.42;`,
       `  color+=vec3(${brandRgb('--brand-navy')})*convergenceHalo*0.10;`,
       '  float edge=pow(1.0-max(dot(normal,-rd),0.0),2.4);',
@@ -394,7 +391,7 @@
     let height = 0;
     let dpr = 1;
     let elapsed = 0;
-    let rotation = -50 * Math.PI / 180;
+    let rotation = 0;
     let raf = 0;
     let last = 0;
     let visible = true;
@@ -420,7 +417,7 @@
       const radius = Math.min(width, height) * 0.455;
       const cx = width * 0.5;
       const cy = height * 0.49;
-      const target = project(25.4, 51.2, cx, cy, radius, rotation);
+      const target = project(0, 0, cx, cy, radius, rotation);
       if (core) {
         core.style.left = (target.x / width * 100) + '%';
         core.style.top = (target.y / height * 100) + '%';
@@ -474,7 +471,7 @@
       const delta = Math.min(48, time - last);
       last = time;
       elapsed += delta / 1000;
-      rotation = -50 * Math.PI / 180 + Math.sin(elapsed * 0.12) * 0.012;
+      rotation = Math.sin(elapsed * 0.12) * 0.012;
       render();
       raf = requestAnimationFrame(tick);
     };
