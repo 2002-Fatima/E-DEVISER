@@ -46,7 +46,7 @@ const { volume, title, images } = Astro.props;
             decoding="async"
           />
           <figcaption>
-            <span>{volume}.{String(index + 1).padStart(2, '0')}</span>
+            <span>{volume}.{String(i + 1).padStart(2, '0')}</span>
             <span>{title} archive</span>
           </figcaption>
         </figure>
