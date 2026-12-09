@@ -22,7 +22,7 @@ import '../../styles/components/our-work-volume.css';
     <div class="work-volume" data-work-volume="forums-events">
       <div class="work-volume-cover" data-volume-cover>
         <div class="work-volume-cover-art" aria-hidden="true">
-          <Picture src={aiFutureSummit} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 50vw" formats={['avif', 'webp']} alt="" loading="lazy" decoding="async" />
+          <Picture src={aiFutureSummit} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 50vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="" loading="lazy" decoding="async" />
           <span class="work-volume-cover-wash"></span>
           <span class="work-volume-cover-index">03</span>
           <span class="work-volume-cover-rule"></span>
@@ -64,7 +64,7 @@ import '../../styles/components/our-work-volume.css';
               <span class="work-volume-page-foot">FORUMS &amp; EVENTS · FEATURED FORUM</span>
             </div>
             <figure class="work-volume-page-media work-volume-page-media--hero">
-              <Picture src={aiFutureSummit} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 55vw" formats={['avif', 'webp']} alt="The Patriot AI Future Summit" loading="lazy" decoding="async" />
+              <Picture src={aiFutureSummit} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 55vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="The Patriot AI Future Summit" loading="lazy" decoding="async" />
               <figcaption><span>03.01</span> The Patriot AI Future Summit</figcaption>
             </figure>
           </article>
@@ -79,11 +79,11 @@ import '../../styles/components/our-work-volume.css';
             </div>
             <div class="work-volume-page-gallery work-volume-page-gallery--editorial">
               <figure>
-                <Picture src={edtechForum} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="The Patriot EdTech Forum" loading="lazy" decoding="async" />
+                <Picture src={edtechForum} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="The Patriot EdTech Forum" loading="lazy" decoding="async" />
                 <figcaption><span>03.02</span> The Patriot EdTech Forum</figcaption>
               </figure>
               <figure>
-                <Picture src={forumPanel} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="Panel discussion at the EdTech Forum" loading="lazy" decoding="async" />
+                <Picture src={forumPanel} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="Panel discussion at the EdTech Forum" loading="lazy" decoding="async" />
                 <figcaption><span>03.03</span> Panel discussion</figcaption>
               </figure>
             </div>
@@ -98,11 +98,11 @@ import '../../styles/components/our-work-volume.css';
             </div>
             <div class="work-volume-page-gallery work-volume-page-gallery--editorial">
               <figure>
-                <Picture src={forumGuest} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="Guest perspective at the EdTech Forum" loading="lazy" decoding="async" />
+                <Picture src={forumGuest} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="Guest perspective at the EdTech Forum" loading="lazy" decoding="async" />
                 <figcaption><span>03.04</span> Guest perspective</figcaption>
               </figure>
               <figure>
-                <Picture src={forumGroup} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="Participants gathered at the EdTech Forum" loading="lazy" decoding="async" />
+                <Picture src={forumGroup} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="Participants gathered at the EdTech Forum" loading="lazy" decoding="async" />
                 <figcaption><span>03.05</span> People in the room</figcaption>
               </figure>
             </div>
