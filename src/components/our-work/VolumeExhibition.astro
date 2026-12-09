@@ -1,0 +1,55 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  volume: string;
+  title: string;
+  images: ImageMetadata[];
+}
+
+const { volume, title, images } = Astro.props;
+---
+
+<details class="work-volume-exhibition">
+  <summary class="work-volume-exhibition-toggle">
+    <span class="work-volume-exhibition-toggle-copy">
+      <span class="work-volume-exhibition-kicker">THE ARCHIVE · VOL. {volume}</span>
+      <span class="work-volume-exhibition-toggle-title">View image exhibition</span>
+    </span>
+    <span class="work-volume-exhibition-count">
+      {images.length} photographs <span aria-hidden="true">↗</span>
+    </span>
+  </summary>
+
+  <div class="work-volume-exhibition-content">
+    <header class="work-volume-exhibition-heading">
+      <div>
+        <p class="work-volume-exhibition-kicker">THE COLLECTION · VOL. {volume}</p>
+        <h3>{title}</h3>
+      </div>
+      <span class="work-volume-exhibition-total">{String(images.length).padStart(2, '0')} IMAGES</span>
+    </header>
+
+    <div class="work-volume-exhibition-grid">
+      {images.map((image, i) => (
+        <figure class="work-volume-exhibition-card">
+          <Picture
+            src={image}
+            widths={[320, 640, 960]}
+            sizes="(max-width: 36rem) 50vw, (max-width: 64rem) 50vw, 33vw"
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            alt={`Photograph ${i + 1} from E Deviser's ${title} archive`}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <span>{volume}.{String(i + 1).padStart(2, '0')}</span>
+            <span>{title}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</details>

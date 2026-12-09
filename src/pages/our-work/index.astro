@@ -31,8 +31,16 @@ const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Our Work' }];
   <InTheFieldVolume />
   <ArchiveSection />
   <WorkClosingSection />
+  <dialog class="work-image-lightbox" data-work-lightbox id="work-image-lightbox" aria-labelledby="work-lightbox-caption">
+    <button class="work-image-lightbox-close" type="button" data-work-lightbox-close aria-label="Close image preview">×</button>
+    <figure>
+      <img data-work-lightbox-image alt="" />
+      <figcaption id="work-lightbox-caption" data-work-lightbox-caption></figcaption>
+    </figure>
+  </dialog>
 </MainLayout>
 
 <script>
   import '../../scripts/work-volume';
+  import '../../scripts/work-image-lightbox';
 </script>
