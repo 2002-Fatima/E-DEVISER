@@ -1,12 +1,24 @@
 ---
 import { Picture } from 'astro:assets';
 import SectionWrapper from '../ui/SectionWrapper.astro';
-import qstpCampus from '../../assets/our-work/vol-01/ff.jpeg';
+import qstpCampus from '../../assets/our-work/exhibitions/vol-01/Incubation & Ecosytem.jpeg';
 import anqaheFounders from '../../assets/our-work/vol-01/WhatsApp Image 2026-12-07 at 7.35.15 PM.jpeg';
 import anqaheForum from '../../assets/our-work/vol-01/new.jpeg';
 import googleCloudSummit from '../../assets/our-work/vol-01/gh.jpeg';
 import paklaunchDoha from '../../assets/our-work/vol-01/oo.jpeg';
+import VolumeExhibition from './VolumeExhibition.astro';
+import type { ImageMetadata } from 'astro';
 import '../../styles/components/our-work-volume.css';
+
+const exhibitionImages = Object.entries(
+  import.meta.glob<{ default: ImageMetadata }>(
+    '../../assets/our-work/exhibitions/vol-01/*.{jpeg,jpg,png,webp,avif}',
+    { eager: true },
+  ),
+)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, image]) => image.default);
+
 ---
 
 <SectionWrapper background="luminous" spacing="none" class="our-work-section our-work-volume-section">
@@ -118,5 +130,7 @@ import '../../styles/components/our-work-volume.css';
         </div>
       </div>
     </div>
+
+    <VolumeExhibition volume="01" title="Incubation &amp; Ecosystem" images={exhibitionImages} />
   </section>
 </SectionWrapper>
