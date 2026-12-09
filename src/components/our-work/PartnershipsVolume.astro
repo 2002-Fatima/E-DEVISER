@@ -1,5 +1,10 @@
 ---
+import { Picture } from 'astro:assets';
 import SectionWrapper from '../ui/SectionWrapper.astro';
+import baykarConversation from '../../assets/our-work/vol-02/baykar-conversation.webp';
+import nicatInvestorGroup from '../../assets/our-work/vol-02/investor-group-nicat.webp';
+import nutechLeadership from '../../assets/our-work/vol-02/nutech-leadership.webp';
+import primeMinistersHouse from '../../assets/our-work/vol-02/prime-ministers-house.webp';
 import '../../styles/components/our-work-volume.css';
 ---
 
@@ -16,7 +21,7 @@ import '../../styles/components/our-work-volume.css';
     <div class="work-volume" data-work-volume="partnerships">
       <div class="work-volume-cover" data-volume-cover>
         <div class="work-volume-cover-art" aria-hidden="true">
-          <img src="/media/baykar-conversation.webp" width="960" height="415" alt="" loading="lazy" decoding="async" />
+          <Picture src={baykarConversation} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 50vw" formats={['avif', 'webp']} alt="" loading="lazy" decoding="async" />
           <span class="work-volume-cover-wash"></span>
           <span class="work-volume-cover-index">02</span>
           <span class="work-volume-cover-rule"></span>
@@ -58,7 +63,7 @@ import '../../styles/components/our-work-volume.css';
               <span class="work-volume-page-foot">PARTNERSHIPS · INDUSTRY ENGAGEMENT</span>
             </div>
             <figure class="work-volume-page-media work-volume-page-media--hero">
-              <img src="/media/baykar-conversation.webp" width="960" height="415" alt="Documented conversation with Baykar representatives" loading="lazy" decoding="async" />
+              <Picture src={baykarConversation} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 55vw" formats={['avif', 'webp']} alt="Documented conversation with Baykar representatives" loading="lazy" decoding="async" />
               <figcaption><span>02.01</span> Baykar conversation</figcaption>
             </figure>
           </article>
@@ -71,8 +76,8 @@ import '../../styles/components/our-work-volume.css';
               <p>This volume records an engagement with the NICAT investor group as part of that broader ecosystem dialogue.</p>
               <span class="work-volume-page-foot">PARTNERSHIPS · ECOSYSTEM ENGAGEMENT</span>
             </div>
-            <figure class="work-volume-page-media">
-              <img src="/media/investor-group-nicat.webp" width="960" height="869" alt="NICAT investor group engagement" loading="lazy" decoding="async" />
+            <figure class="work-volume-page-media work-volume-page-media--hero">
+              <Picture src={nicatInvestorGroup} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 55vw" formats={['avif', 'webp']} alt="NICAT investor group engagement" loading="lazy" decoding="async" />
               <figcaption><span>02.02</span> NICAT investor group</figcaption>
             </figure>
           </article>
@@ -85,13 +90,13 @@ import '../../styles/components/our-work-volume.css';
               <p>They are documented engagements, presented with their context rather than overstated as formal agreements.</p>
               <span class="work-volume-page-foot">PARTNERSHIPS · INSTITUTIONAL DIALOGUE</span>
             </div>
-            <div class="work-volume-page-gallery">
+            <div class="work-volume-page-gallery work-volume-page-gallery--editorial">
               <figure>
-                <img src="/media/nutech-leadership.webp" width="960" height="869" alt="NUtech leadership engagement" loading="lazy" decoding="async" />
+                <Picture src={nutechLeadership} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="NUtech leadership engagement" loading="lazy" decoding="async" />
                 <figcaption><span>02.03</span> NUtech leadership</figcaption>
               </figure>
               <figure>
-                <img src="/media/prime-ministers-house.webp" width="960" height="869" alt="Documented engagement at the Prime Minister's House" loading="lazy" decoding="async" />
+                <Picture src={primeMinistersHouse} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="Documented engagement at the Prime Minister's House" loading="lazy" decoding="async" />
                 <figcaption><span>02.04</span> Prime Minister's House</figcaption>
               </figure>
             </div>
@@ -111,4 +116,3 @@ import '../../styles/components/our-work-volume.css';
     </div>
   </section>
 </SectionWrapper>
-
