@@ -33,10 +33,16 @@ const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Our Work' }];
   <WorkClosingSection />
   <dialog class="work-image-lightbox" data-work-lightbox id="work-image-lightbox" aria-labelledby="work-lightbox-caption">
     <button class="work-image-lightbox-close" type="button" data-work-lightbox-close aria-label="Close image preview">×</button>
+    <button class="work-image-lightbox-nav work-image-lightbox-previous" type="button" data-work-lightbox-previous aria-label="Previous image" disabled>
+      <span aria-hidden="true">‹</span>
+    </button>
     <figure>
       <img data-work-lightbox-image alt="" />
       <figcaption id="work-lightbox-caption" data-work-lightbox-caption></figcaption>
     </figure>
+    <button class="work-image-lightbox-nav work-image-lightbox-next" type="button" data-work-lightbox-next aria-label="Next image" disabled>
+      <span aria-hidden="true">›</span>
+    </button>
   </dialog>
 </MainLayout>
 
