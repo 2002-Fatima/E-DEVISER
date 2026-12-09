@@ -21,7 +21,7 @@ import '../../styles/components/our-work-volume.css';
     <div class="work-volume" data-work-volume="partnerships">
       <div class="work-volume-cover" data-volume-cover>
         <div class="work-volume-cover-art" aria-hidden="true">
-          <Picture src={baykarConversation} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 50vw" formats={['avif', 'webp']} alt="" loading="lazy" decoding="async" />
+          <Picture src={baykarConversation} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 50vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="" loading="lazy" decoding="async" />
           <span class="work-volume-cover-wash"></span>
           <span class="work-volume-cover-index">02</span>
           <span class="work-volume-cover-rule"></span>
@@ -63,7 +63,7 @@ import '../../styles/components/our-work-volume.css';
               <span class="work-volume-page-foot">PARTNERSHIPS · INDUSTRY ENGAGEMENT</span>
             </div>
             <figure class="work-volume-page-media work-volume-page-media--hero">
-              <Picture src={baykarConversation} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 55vw" formats={['avif', 'webp']} alt="Documented conversation with Baykar representatives" loading="lazy" decoding="async" />
+              <Picture src={baykarConversation} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 55vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="Documented conversation with Baykar representatives" loading="lazy" decoding="async" />
               <figcaption><span>02.01</span> Baykar conversation</figcaption>
             </figure>
           </article>
@@ -77,7 +77,7 @@ import '../../styles/components/our-work-volume.css';
               <span class="work-volume-page-foot">PARTNERSHIPS · ECOSYSTEM ENGAGEMENT</span>
             </div>
             <figure class="work-volume-page-media work-volume-page-media--hero">
-              <Picture src={nicatInvestorGroup} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 55vw" formats={['avif', 'webp']} alt="NICAT investor group engagement" loading="lazy" decoding="async" />
+              <Picture src={nicatInvestorGroup} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 55vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="NICAT investor group engagement" loading="lazy" decoding="async" />
               <figcaption><span>02.02</span> NICAT investor group</figcaption>
             </figure>
           </article>
@@ -92,11 +92,11 @@ import '../../styles/components/our-work-volume.css';
             </div>
             <div class="work-volume-page-gallery work-volume-page-gallery--editorial">
               <figure>
-                <Picture src={nutechLeadership} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="NUtech leadership engagement" loading="lazy" decoding="async" />
+                <Picture src={nutechLeadership} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="NUtech leadership engagement" loading="lazy" decoding="async" />
                 <figcaption><span>02.03</span> NUtech leadership</figcaption>
               </figure>
               <figure>
-                <Picture src={primeMinistersHouse} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="Documented engagement at the Prime Minister's House" loading="lazy" decoding="async" />
+                <Picture src={primeMinistersHouse} widths={[320, 640, 960]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="Documented engagement at the Prime Minister's House" loading="lazy" decoding="async" />
                 <figcaption><span>02.04</span> Prime Minister's House</figcaption>
               </figure>
             </div>
