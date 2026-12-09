@@ -1,4 +1,4 @@
-<div class="mission-globe-field" data-mission-globe role="group" aria-label="Interactive globe showing E Deviser connecting the six GCC countries through a shared learning mission">
+<div class="mission-globe-field" data-mission-globe role="group" aria-label="Globe showing E Devisers connected learning expansion across Pakistan, the GCC, the United States and Europe">
   <svg class="mission-globe-art" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
     <defs>
       <radialGradient id="mission-ocean" cx="34%" cy="27%" r="78%">
@@ -69,26 +69,14 @@
     <circle cx="551" cy="225" r="3.5" fill="var(--brand-teal-light)" filter="url(#mission-soft-glow)"/>
   </svg>
   <div class="mission-globe-atmosphere" aria-hidden="true"></div>
-  <p class="mission-globe-heading" aria-hidden="true">ONE REGION <span>·</span> ONE SHARED FUTURE</p>
+  <p class="mission-globe-heading" aria-hidden="true">ONE CONNECTED LEARNING FUTURE</p>
   <canvas class="mission-globe-canvas" data-mission-globe-canvas aria-hidden="true"></canvas>
-  <div class="mission-globe-country-controls" data-mission-globe-controls role="group" aria-label="Explore GCC countries">
-    <button type="button" data-gcc-index="0" aria-pressed="false" aria-label="Saudi Arabia"><span>SA</span></button>
-    <button type="button" data-gcc-index="1" aria-pressed="false" aria-label="Kuwait"><span>KW</span></button>
-    <button type="button" data-gcc-index="2" aria-pressed="false" aria-label="Bahrain"><span>BH</span></button>
-    <button type="button" data-gcc-index="3" aria-pressed="false" aria-label="Qatar"><span>QA</span></button>
-    <button type="button" data-gcc-index="4" aria-pressed="false" aria-label="United Arab Emirates"><span>AE</span></button>
-    <button type="button" data-gcc-index="5" aria-pressed="false" aria-label="Oman"><span>OM</span></button>
-  </div>
-  <button class="mission-globe-core" type="button" data-gcc-core aria-label="Show the shared GCC learning mission">
+  <button class="mission-globe-core" type="button" data-mission-core aria-label="E Deviser: connecting learning and expanding impact">
     <span class="mission-globe-core__halo" aria-hidden="true"></span>
     <img src="/brand/edeviser-mark.png" alt="" width="837" height="420" loading="lazy" decoding="async" />
     <span class="mission-globe-core__wordmark">E DEVISER</span>
   </button>
-  <div class="mission-globe-interaction" aria-live="polite" aria-atomic="true">
-    <span class="mission-globe-interaction__pulse"></span>
-    <span data-mission-globe-label>SIX GCC COUNTRIES · ONE SHARED LEARNING MISSION</span>
-  </div>
-  <p class="mission-globe-caption" aria-hidden="true">SAUDI ARABIA · KUWAIT · BAHRAIN · QATAR · UAE · OMAN</p>
+  <p class="mission-globe-caption" aria-hidden="true">CONNECTING LEARNING. EXPANDING IMPACT.</p>
 </div>
 
 <script>
@@ -114,36 +102,15 @@
       powerPreference: 'high-performance',
       premultipliedAlpha: false,
     });
-    if (!canvas || !gl) {
-      // Preserve country selection when WebGL is unavailable. The static SVG
-      // remains visible, while the controls still expose the regional context.
-      const controls = Array.from(field.querySelectorAll<HTMLButtonElement>('[data-gcc-index]'));
-      const label = field.querySelector<HTMLElement>('[data-mission-globe-label]');
-      const reset = () => {
-        field.dataset.activeCountry = 'all';
-        if (label) label.textContent = 'SIX GCC COUNTRIES · ONE SHARED LEARNING MISSION';
-        controls.forEach((button) => button.setAttribute('aria-pressed', 'false'));
-      };
-      controls.forEach((button) => {
-        const select = () => {
-          field.dataset.activeCountry = button.getAttribute('aria-label') || 'all';
-          if (label) label.textContent = (button.getAttribute('aria-label') || 'COUNTRY') + ' · CONNECTED TO THE GCC';
-          controls.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-        };
-        button.addEventListener('click', select);
-        button.addEventListener('focus', select);
-      });
-      field.querySelector<HTMLButtonElement>('[data-gcc-core]')?.addEventListener('click', reset);
-      return;
-    }
+    if (!canvas || !gl) return;
 
     const countries = [
-      { code: 'SA', label: 'SAUDI ARABIA', lat: 24.7, lon: 46.7 },
-      { code: 'KW', label: 'KUWAIT', lat: 29.3, lon: 47.5 },
-      { code: 'BH', label: 'BAHRAIN', lat: 26.1, lon: 50.6 },
-      { code: 'QA', label: 'QATAR', lat: 25.3, lon: 51.5 },
-      { code: 'AE', label: 'UNITED ARAB EMIRATES', lat: 24.4, lon: 54.4 },
-      { code: 'OM', label: 'OMAN', lat: 23.6, lon: 58.5 },
+      { lat: 30.3753, lon: 69.3451 }, // Pakistan
+      { lat: 24.7136, lon: 46.6753 }, // Saudi Arabia
+      { lat: 25.2854, lon: 51.5310 }, // Qatar
+      { lat: 24.4539, lon: 54.3773 }, // United Arab Emirates
+      { lat: 38.9072, lon: -77.0369 }, // United States
+      { lat: 50.1109, lon: 8.6821 }, // Central Europe
     ];
     const countryVectors = new Float32Array(countries.flatMap(({ lat, lon }) => {
       const phi = lat * Math.PI / 180;
@@ -432,12 +399,9 @@
     gl.uniform3fv(uniforms.target, targetVector);
     gl.clearColor(0, 0, 0, 0);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const controls = Array.from(field.querySelectorAll('[data-gcc-index]'));
-    const label = field.querySelector('[data-mission-globe-label]');
-    const core = field.querySelector('[data-gcc-core]');
+    const core = field.querySelector('[data-mission-core]');
     const abort = new AbortController();
     const listeners = { signal: abort.signal };
-    const labelOffsets = [[-0.20,-0.12],[-0.09,-0.21],[0.10,-0.20],[0.22,-0.08],[0.19,0.15],[-0.12,0.22]];
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -461,11 +425,6 @@
 
     const setActive = (index) => {
       active = index;
-      field.dataset.activeCountry = index >= 0 ? countries[index].code : 'all';
-      if (label) label.textContent = index >= 0
-        ? countries[index].label + ' · CONNECTED TO THE GCC'
-        : 'SIX GCC COUNTRIES · ONE SHARED LEARNING MISSION';
-      controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
       render();
     };
 
@@ -473,20 +432,6 @@
       const radius = Math.min(width, height) * 0.455;
       const cx = width * 0.5;
       const cy = height * 0.49;
-      countries.forEach((country, index) => {
-        const point = project(country.lat, country.lon, cx, cy, radius, rotation);
-        const button = controls[index];
-        const offset = labelOffsets[index];
-        const x = point.x + offset[0] * radius;
-        const y = point.y + offset[1] * radius;
-        button.style.left = (x / width * 100) + '%';
-        button.style.top = (y / height * 100) + '%';
-        button.style.setProperty('--country-leader-length', Math.hypot(point.x - x, point.y - y) + 'px');
-        button.style.setProperty('--country-leader-angle', Math.atan2(point.y - y, point.x - x) + 'rad');
-        const signalReveal = reducedMotion.matches ? 1 : Math.max(0, Math.min(1, (elapsed - index * 0.16) / 0.72));
-        button.style.opacity = String(signalReveal);
-        button.hidden = point.z <= 0.01;
-      });
       const target = project(25.4, 51.2, cx, cy, radius, rotation);
       if (core) {
         core.style.left = (target.x / width * 100) + '%';
@@ -558,15 +503,6 @@
       raf = requestAnimationFrame(tick);
     };
 
-    controls.forEach((button, index) => {
-      button.addEventListener('pointerenter', () => setActive(index), listeners);
-      button.addEventListener('focus', () => setActive(index), listeners);
-      button.addEventListener('click', () => setActive(index), listeners);
-      button.addEventListener('pointerleave', () => {
-        if (document.activeElement !== button) setActive(-1);
-      }, listeners);
-      button.addEventListener('blur', () => setActive(-1), listeners);
-    });
     core?.addEventListener('click', () => setActive(-1), listeners);
     core?.addEventListener('focus', () => setActive(-1), listeners);
 
