@@ -9,13 +9,13 @@ import VolumeExhibition from './VolumeExhibition.astro';
 import type { ImageMetadata } from 'astro';
 
 const exhibitionImages = Object.entries(
-  import.meta.glob<{ default: ImageMetadata }>(
+  import.meta.glob<ImageMetadata>(
     '../../assets/our-work/exhibitions/vol-04/*.{jpeg,jpg,png,webp,avif}',
-    { eager: true },
+    { eager: true, import: 'default' },
   ),
 )
   .sort(([a], [b]) => a.localeCompare(b))
-  .map(([, image]) => image.default);
+  .map(([, image]) => image);
 import '../../styles/components/our-work-volume.css';
 ---
 
