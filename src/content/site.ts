@@ -47,7 +47,7 @@ export const site = {
   footerText:
     'E Deviser builds intelligent systems for complex problems with a focus on learning and decision-making.',
   missionStatement:
-    'To improve learning outcomes for 10 million learners across the GCC by 2030.',
+    'Better learning outcomes for 10 million learners by 2030.',
   contactEmail: '',
   contactFormEndpoint: '',
 };

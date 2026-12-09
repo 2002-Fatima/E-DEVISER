@@ -862,3 +862,11 @@
   .mission-globe-core img { width: 1.8rem; height: 1.4rem; }
   .mission-globe-core__wordmark { font-size: 0.46rem; letter-spacing: 0.06em; }
 }
+
+
+/* Keep Global as supporting context beneath the two primary mission metrics. */
+.home-mission-meta-value--supporting {
+  color: var(--color-text-muted);
+  font-size: clamp(var(--text-base), 2.2vw, var(--text-xl));
+  font-weight: var(--weight-medium);
+}
