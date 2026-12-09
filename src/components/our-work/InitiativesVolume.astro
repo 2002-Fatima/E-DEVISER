@@ -22,7 +22,7 @@ import '../../styles/components/our-work-volume.css';
     <div class="work-volume" data-work-volume="initiatives">
       <div class="work-volume-cover" data-volume-cover>
         <div class="work-volume-cover-art" aria-hidden="true">
-          <Picture src={qstpCampus} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 50vw" formats={['avif', 'webp']} alt="" loading="lazy" decoding="async" />
+          <Picture src={qstpCampus} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 50vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="" loading="lazy" decoding="async" />
           <span class="work-volume-cover-wash"></span>
           <span class="work-volume-cover-index">01</span>
           <span class="work-volume-cover-rule"></span>
@@ -63,7 +63,7 @@ import '../../styles/components/our-work-volume.css';
               <span class="work-volume-page-foot">INCUBATION &amp; ECOSYSTEM · QATAR</span>
             </div>
             <figure class="work-volume-page-media work-volume-page-media--hero">
-              <Picture src={qstpCampus} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 55vw" formats={['avif', 'webp']} alt="E Deviser team outside the QSTP Incubation Center in Qatar" loading="lazy" decoding="async" />
+              <Picture src={qstpCampus} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 55vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="E Deviser team outside the QSTP Incubation Center in Qatar" loading="lazy" decoding="async" />
               <figcaption><span>01.01</span> E Deviser at Qatar Science &amp; Technology Park</figcaption>
             </figure>
           </article>
@@ -77,11 +77,11 @@ import '../../styles/components/our-work-volume.css';
             </div>
             <div class="work-volume-page-gallery work-volume-page-gallery--editorial">
               <figure>
-                <Picture src={anqaheFounders} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="Two E Deviser founders at the ANQAHE Forum in Doha" loading="lazy" decoding="async" />
+                <Picture src={anqaheFounders} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="Two E Deviser founders at the ANQAHE Forum in Doha" loading="lazy" decoding="async" />
                 <figcaption><span>01.02</span> E Deviser founders at ANQAHE</figcaption>
               </figure>
               <figure>
-                <Picture src={anqaheForum} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="A keynote session at the ANQAHE Forum in Doha" loading="lazy" decoding="async" />
+                <Picture src={anqaheForum} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="A keynote session at the ANQAHE Forum in Doha" loading="lazy" decoding="async" />
                 <figcaption><span>01.03</span> A forum session in Doha</figcaption>
               </figure>
             </div>
@@ -96,11 +96,11 @@ import '../../styles/components/our-work-volume.css';
             </div>
             <div class="work-volume-page-gallery work-volume-page-gallery--editorial">
               <figure>
-                <Picture src={googleCloudSummit} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="E Deviser team member at the Google Cloud Summit in Doha" loading="lazy" decoding="async" />
+                <Picture src={googleCloudSummit} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="E Deviser team member at the Google Cloud Summit in Doha" loading="lazy" decoding="async" />
                 <figcaption><span>01.04</span> Team E Deviser at Google Cloud Summit, Doha</figcaption>
               </figure>
               <figure>
-                <Picture src={paklaunchDoha} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} alt="Paklaunch Doha Meetup event display" loading="lazy" decoding="async" />
+                <Picture src={paklaunchDoha} widths={[320, 640]} sizes="(max-width: 48rem) 100vw, 28vw" formats={['avif', 'webp']} fallbackFormat="webp" alt="Paklaunch Doha Meetup event display" loading="lazy" decoding="async" />
                 <figcaption><span>01.05</span> Team E Deviser at Paklaunch Doha Meetup</figcaption>
               </figure>
             </div>
