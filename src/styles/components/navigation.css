@@ -19,6 +19,10 @@
   content: "";
 }
 
+.site-header .header-inner {
+  --container-width: var(--container-wide);
+}
+
 .header-inner {
   display: flex;
   min-height: 4.75rem;
