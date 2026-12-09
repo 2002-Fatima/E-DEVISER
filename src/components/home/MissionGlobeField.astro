@@ -117,8 +117,17 @@
       const lambda = lon * Math.PI / 180;
       return [Math.cos(phi) * Math.sin(lambda), Math.sin(phi), Math.cos(phi) * Math.cos(lambda)];
     }));
-    // E Deviser is the central network node; the globe is oriented as a global overview.
-    const targetVector = new Float32Array([0, 0, 1]);
+    // Conceptual expansion routes converge on the Gulf hub, with E Deviser
+    // presented as the network's central intelligence node.
+    const hubLat = 25.4;
+    const hubLon = 51.2;
+    const hubPhi = hubLat * Math.PI / 180;
+    const hubLambda = hubLon * Math.PI / 180;
+    const targetVector = new Float32Array([
+      Math.cos(hubPhi) * Math.sin(hubLambda),
+      Math.sin(hubPhi),
+      Math.cos(hubPhi) * Math.cos(hubLambda),
+    ]);
 
     const vertexSource = [
       'attribute vec2 aPosition;',
@@ -176,25 +185,34 @@
       `  color+=vec3(${brandRgb('--brand-teal')})*min(coastline,1.0)*0.12;`,
       '  float spec=pow(max(dot(reflect(-light,normal),-rd),0.0),42.0);',
       `  color+=vec3(${brandRgb('--brand-teal-light')})*spec*0.22;`,
-      '  float routeLight=0.0; float countryLight=0.0; float pulseLight=0.0;',
+      '  float routeLight=0.0; float routeHalo=0.0; float countryLight=0.0; float pulseLight=0.0; float nodeHalo=0.0;',
       '  vec3 target=uTarget;',
       '  for(int i=0;i<6;i++){',
       '    vec3 origin=uCountries[i];',
       '    float d=routeDistance(world,origin,target);',
-      '    float focus=(uFocus<0)?1.0:((uFocus==i)?1.55:0.22);',
+      '    float focus=(uFocus<0)?1.0:((uFocus==i)?1.55:0.30);',
       '    float signalReveal=smoothstep(0.035+float(i)*0.045,0.24+float(i)*0.045,uReveal);',
       '    float routeReveal=smoothstep(0.22+float(i)*0.055,0.52+float(i)*0.055,uReveal);',
-      '    routeLight=max(routeLight,(1.0-smoothstep(0.0045,0.012,d))*focus*routeReveal);',
+      '    routeHalo=max(routeHalo,(1.0-smoothstep(0.010,0.032,d))*focus*routeReveal);',
+      '    routeLight=max(routeLight,(1.0-smoothstep(0.0028,0.008,d))*focus*routeReveal);',
       '    float cd=acos(clamp(dot(world,origin),-1.0,1.0));',
       '    countryLight=max(countryLight,(1.0-smoothstep(0.010,0.036,cd))*focus*signalReveal);',
-      '    float pulseT=mod(uTime*0.13+float(i)/6.0,1.0);',
+      '    nodeHalo=max(nodeHalo,(1.0-smoothstep(0.025,0.070,cd))*focus*signalReveal);',
+      '    float pulseT=mod(uTime*0.085+float(i)*0.165,1.0);',
       '    vec3 pulsePoint=sphericalMix(origin,target,pulseT);',
+      '    vec3 trailPoint=sphericalMix(origin,target,max(0.0,pulseT-0.055));',
       '    float pd=acos(clamp(dot(world,pulsePoint),-1.0,1.0));',
-      '    pulseLight=max(pulseLight,(1.0-smoothstep(0.006,0.020,pd))*routeReveal);',
+      '    float trailD=acos(clamp(dot(world,trailPoint),-1.0,1.0));',
+      '    float pulseHead=1.0-smoothstep(0.004,0.018,pd);',
+      '    float pulseTail=(1.0-smoothstep(0.003,0.014,trailD))*smoothstep(0.0,0.18,pulseT);',
+      '    pulseLight=max(pulseLight,max(pulseHead,pulseTail*0.52)*routeReveal);',
       '  }',
       '  float signalReveal=smoothstep(0.06,0.34,uReveal);',
-      `  color+=vec3(${brandRgb('--brand-blue')})*routeLight*0.72;`,
-      `  color+=vec3(${brandRgb('--brand-teal-light')})*countryLight*signalReveal*0.72;`,
+      `  color+=vec3(${brandRgb('--brand-blue')})*routeHalo*0.18;`,
+      `  color+=vec3(${brandRgb('--brand-teal')})*routeLight*0.42;`,
+      `  color+=vec3(${brandRgb('--brand-blue')})*routeLight*0.54;`,
+      `  color+=vec3(${brandRgb('--brand-teal')})*nodeHalo*0.16;`,
+      `  color+=vec3(${brandRgb('--brand-teal-light')})*countryLight*signalReveal*0.88;`,
       `  color+=vec3(${brandRgb('--brand-teal-light')})*pulseLight*0.62;`,
       '  vec3 missionCore=uTarget;',
       '  float coreDistance=acos(clamp(dot(world,missionCore),-1.0,1.0));',
