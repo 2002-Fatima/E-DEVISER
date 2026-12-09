@@ -710,17 +710,31 @@
   overflow: hidden;
   background: var(--color-surface-soft);
 }
+.work-volume-exhibition-card {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-content: start;
+}
+.work-volume-exhibition-card picture {
+  display: grid;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  padding: clamp(var(--space-2), 1vw, var(--space-3));
+  background: var(--color-surface-soft);
+}
 .work-volume-exhibition-card img {
   display: block;
   width: 100%;
+  height: 100%;
   max-width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
   cursor: zoom-in;
-  transition: transform var(--motion-base) var(--ease-standard);
 }
 .work-volume-exhibition-card:hover img {
-  transform: scale(1.025);
+  filter: contrast(1.025);
 }
 .work-volume-exhibition-card figcaption {
   display: flex;
@@ -754,4 +768,20 @@
   .work-volume-exhibition-heading { align-items: flex-start; flex-direction: column; }
   .work-volume-exhibition-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
   .work-volume-exhibition-card figcaption { flex-direction: column; gap: var(--space-1); }
+}
+
+
+/* Exhibition images stay fully visible inside consistent editorial frames. */
+.work-volume-exhibition-card,
+.work-volume-exhibition-card picture,
+.work-volume-exhibition-card img { box-sizing: border-box; }
+.work-volume-exhibition-card picture { overflow: hidden; }
+.work-volume-exhibition-card figcaption {
+  min-height: 2.6rem;
+  align-items: center;
+  justify-content: flex-start;
+}
+.work-image-lightbox-close {
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
 }
