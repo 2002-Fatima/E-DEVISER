@@ -11,13 +11,13 @@ import type { ImageMetadata } from 'astro';
 import '../../styles/components/our-work-volume.css';
 
 const exhibitionImages = Object.entries(
-  import.meta.glob<{ default: ImageMetadata }>(
+  import.meta.glob<ImageMetadata>(
     '../../assets/our-work/exhibitions/vol-01/*.{jpeg,jpg,png,webp,avif}',
-    { eager: true },
+    { eager: true, import: 'default' },
   ),
 )
   .sort(([a], [b]) => a.localeCompare(b))
-  .map(([, image]) => image.default);
+  .map(([, image]) => image);
 
 ---
 
