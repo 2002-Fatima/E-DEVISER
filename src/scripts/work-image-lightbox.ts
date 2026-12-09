@@ -63,6 +63,11 @@ const initializeWorkLightbox = () => {
     open(target);
   });
 
+  elements.close.addEventListener('click', (event) => {
+    event.preventDefault();
+    elements.dialog.close();
+  });
+
   elements.dialog.addEventListener('click', (event) => {
     if (event.target === elements.dialog) elements.dialog.close();
   });
