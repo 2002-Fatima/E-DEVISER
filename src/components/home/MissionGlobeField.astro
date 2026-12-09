@@ -196,7 +196,7 @@
       `  color+=vec3(${brandRgb('--brand-blue')})*routeLight*0.72;`,
       `  color+=vec3(${brandRgb('--brand-teal-light')})*countryLight*signalReveal*0.72;`,
       `  color+=vec3(${brandRgb('--brand-teal-light')})*pulseLight*0.62;`,
-      '  vec3 missionCore=uTarget',
+      '  vec3 missionCore=uTarget;',
       '  float coreDistance=acos(clamp(dot(world,missionCore),-1.0,1.0));',
       '  float convergence=(1.0-smoothstep(0.012,0.085,coreDistance))*smoothstep(0.78,0.98,uReveal);',
       '  float convergenceBreath=0.94+0.06*sin(uTime*1.1);',
