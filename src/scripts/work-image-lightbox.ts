@@ -33,7 +33,7 @@ const initializeWorkLightbox = () => {
   };
 
   document.querySelectorAll<HTMLImageElement>(
-    '.work-volume-page-media img, .work-volume-page-gallery img',
+    '.work-volume-page-media img, .work-volume-page-gallery img, .work-volume-exhibition img',
   ).forEach((trigger) => {
     trigger.tabIndex = 0;
     trigger.setAttribute('role', 'button');
