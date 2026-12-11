@@ -856,3 +856,39 @@
 @media (prefers-reduced-motion: reduce) {
   .work-image-lightbox-nav { transition: none; }
 }
+
+/* Editorial image framing is consistent across all four volume collections. */
+.work-volume-page-media {
+  box-sizing: border-box;
+  padding: clamp(var(--space-2), .8vw, var(--space-3));
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+.work-volume-page-media picture {
+  inset: clamp(var(--space-2), .8vw, var(--space-3));
+  width: auto;
+  height: auto;
+}
+
+.work-volume-page-media figcaption {
+  inset-inline: clamp(var(--space-2), .8vw, var(--space-3));
+  bottom: clamp(var(--space-2), .8vw, var(--space-3));
+}
+
+/* Keep every person in the Baykar group photograph inside the frame. */
+.work-volume-page-media--uncropped img {
+  object-fit: contain;
+  background: var(--color-surface-subtle);
+}
+
+/* Vol. 02 — center the editorial copy beside its image. */
+.work-volume[data-work-volume="partnerships"] .work-volume-page-copy {
+  justify-content: center;
+  align-self: stretch;
+}
+
+.work-volume[data-work-volume="partnerships"] .work-volume-page-foot {
+  margin-block-start: var(--space-8);
+}
